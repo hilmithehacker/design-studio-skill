@@ -1,0 +1,82 @@
+# Contoh SEMUA ANGKA DAN WILAYAH FIKTIF. Grid 12x8; at = [kolom, baris, lebar, tinggi]
+theme: consult-ink
+org: Lab Kota Pesisir (contoh)
+pages:
+- layout: cover
+  style: burst
+  title: "Kota Pesisir Tangguh 2045"
+  subtitle: "Arah penanganan rob dan penataan kawasan, dari data menuju program"
+  meta: "Paparan contoh · data ilustratif · Desember 2026"
+- layout: toc
+  title: "Isi Paparan"
+  lead: "Lima bagian, satu keputusan: prioritaskan kawasan utara lebih dulu."
+  items:
+    - ["Kondisi dan sebaran risiko", 3, "Peta paparan per kelurahan"]
+    - ["Akar masalah", 5, "Pohon pendorong dan matriks risiko"]
+    - ["Konsep dan strategi", 6, "Rumah visi dan lima pilar"]
+    - ["Program dan peta jalan", 7, "Tahapan 2027–2045"]
+    - ["Tata kelola", 8, "Peran, jadwal, dan pemantauan"]
+- title: "Rob paling berat menumpuk di deret kelurahan utara"
+  kicker: "Kondisi eksisting"
+  subtitle: "Persentase luas terdampak per kelurahan, data ilustratif"
+  source: "Sumber: data fiktif untuk contoh tata letak. Ganti dengan data resmi."
+  blocks:
+    - {type: map, at: [0,0,8,8], geojson: wilayah_fiktif.geojson, legend: "Luas terdampak (%)", unit: "%",
+       callouts: [["Kel. T","Permukiman padat"],["Kel. U","Tambak beralih"],["Kel. M","Kawasan industri"],["Kel. D","Relatif aman"]]}
+    - {type: kpi, at: [8,0,2,2], style: dark, label: "Warga terpapar", value: "48,2 rb", delta: "+12% sejak 2020", good: false, icon: users, deco: rings}
+    - {type: kpi, at: [10,0,2,2], label: "Luas genangan", value: "612 ha", delta: "+9%", good: false, spark: [410,452,498,540,575,612]}
+    - {type: chart, at: [8,2,4,3], kind: barh, title: "Lima kelurahan teratas", categories: ["Kel. T","Kel. U","Kel. R","Kel. V","Kel. S"], values: [71,68,67,66,61], highlight: 0}
+    - {type: progress, at: [8,5,4,3], title: "Layanan terganggu", items: [["Jalan lingkungan",72,route],["Air bersih",54,droplets],["Sekolah",31,school],["Faskes",22,hospital]]}
+- title: "Kinerja kawasan turun serentak: fisik, layanan, dan nilai lahan"
+  kicker: "Dasbor ringkas"
+  head: band
+  source: "Sumber: data fiktif untuk contoh."
+  blocks:
+    - {type: kpi, at: [0,0,3,2], label: "Laju penurunan tanah", value: "8,4 cm", delta: "per tahun", good: false, icon: waves, spark: [5,5.8,6.4,7,7.9,8.4]}
+    - {type: kpi, at: [3,0,3,2], label: "Rumah rusak", value: "3.180", delta: "+17%", good: false, icon: house, spark: [20,22,24,27,29,32]}
+    - {type: kpi, at: [6,0,3,2], label: "Cakupan drainase", value: "41%", delta: "+4 poin", icon: droplets, spark: [30,33,35,37,39,41]}
+    - {type: kpi, at: [9,0,3,2], style: accent, label: "Kebutuhan dana", value: "Rp1,2 T", icon: banknote, deco: burst}
+    - {type: chart, at: [0,2,5,3], kind: line, title: "Genangan vs. anggaran (indeks)", categories: ["2021","2022","2023","2024","2025"], series: [{name: Genangan, values: [100,112,126,141,158]},{name: Anggaran, values: [100,104,103,109,115]}]}
+    - {type: chart, at: [5,2,4,3], kind: donut, title: "Penggunaan lahan terdampak", categories: ["Permukiman","Tambak","Industri","Lainnya"], values: [46,31,15,8], center: "612 ha"}
+    - {type: gauge, at: [9,2,3,3], title: "Capaian SPM", items: [[41,"Drainase"],[68,"Air minum"]]}
+    - {type: table, at: [0,5,9,3], title: "Perbandingan opsi penanganan", widths: [2.6,1,1,1,1.3], rows: [["Opsi","Efektivitas","Biaya","Dampak sosial","Kelayakan"],["Tanggul laut","ball:4","ball:4","ball:2","sedang"],["Polder dan pompa","ball:3","ball:3","ball:3","tinggi"],["Sabuk mangrove","ball:2","ball:1","ball:4","tinggi"]]}
+    - {type: quote, at: [9,5,3,3], style: dark, text: "Pompa tanpa perawatan hanya menunda banjir.", by: "Catatan lokakarya (ilustratif)"}
+- title: "Tiga pendorong risiko saling menguatkan, jadi intervensi harus serentak"
+  kicker: "Diagnosis"
+  source: "Sumber: analisis contoh."
+  blocks:
+    - {type: tree, at: [0,0,7,5], title: "Pohon pendorong", root: "Risiko rob meningkat", branches: [["Bahaya",["Penurunan tanah","Kenaikan muka laut"]],["Paparan",["Permukiman di sempadan","Alih fungsi tambak"]],["Kerentanan",["Drainase tidak terawat","Pendapatan rentan"]]]}
+    - {type: heat, at: [7,0,5,5], title: "Matriks risiko", points: [[4,4],[4,3],[3,3],[2,4],[2,2],[3,1]]}
+    - {type: items, at: [0,5,12,3], cols: 3, boxed: true, items: [["Penurunan tanah","Ekstraksi air tanah berlebih","mountain"],["Kenaikan muka laut","Pasang makin tinggi","waves"],["Permukiman sempadan","Bangunan di bawah HWL","house"],["Alih fungsi tambak","Penyangga alami hilang","fish"],["Drainase tersumbat","Sedimen dan sampah","trash-2"],["Ekonomi rentan","Upah harian terputus","wallet"]]}
+- title: "Lima pilar mengubah respons darurat menjadi ketahanan jangka panjang"
+  kicker: "Konsep"
+  source: "Kerangka contoh."
+  blocks:
+    - {type: house, at: [0,0,8,8], vision: "Pesisir aman, produktif, dan adil", mission: "Menurunkan risiko sambil menjaga penghidupan warga", base: "Fondasi: data spasial terbuka · pembiayaan campuran · partisipasi warga",
+       pillars: [["Lindungi","Tanggul, polder, pompa","shield"],["Pulihkan","Mangrove dan ruang air","sprout"],["Tata","Zonasi dan relokasi bertahap","map"],["Hidupkan","Ekonomi pesisir baru","briefcase"],["Kelola","Operasi dan pemantauan","settings"]]}
+    - {type: cycle, at: [8,0,4,5], title: "Siklus kerja", center: "Adaptif", items: [["Petakan","map"],["Rancang","pencil-ruler"],["Bangun","hard-hat"],["Pantau","radio-tower"]]}
+    - {type: tags, at: [8,5,4,3], style: dark, title: "Selaras dengan", items: ["SDG 11","SDG 13","RTRW","RPJMD","RDTR","KLHS","Kajian risiko"]}
+- title: "Program dimulai dari yang murah dan cepat, lalu naik ke infrastruktur besar"
+  kicker: "Peta jalan"
+  source: "Jadwal indikatif contoh."
+  blocks:
+    - {type: chevrons, at: [0,0,12,3], phases: [["1 · Darurat","2027–2029",["Perbaikan pompa","Keruk saluran","Peringatan dini"]],["2 · Konsolidasi","2030–2034",["Polder kawasan","Sabuk mangrove","Peraturan zonasi"]],["3 · Transformasi","2035–2039",["Tanggul terpadu","Hunian adaptif","Air perpipaan"]],["4 · Mandiri","2040–2045",["Ekonomi biru","Pembiayaan sendiri","Pemantauan terbuka"]]]}
+    - {type: timeline, at: [0,3,7,5], title: "Tonggak capaian", items: [["2027","Peta risiko","Basis data satu peta"],["2030","Polder I","Tiga kelurahan"],["2035","Air pipa","Cakupan 90%"],["2045","Tangguh","Genangan turun 70%"]]}
+    - {type: gantt, at: [7,3,5,5], title: "Tiga tahun pertama", periods: ["S1","S2","S3","S4","S5","S6"], now: 1, rows: [["Studi DED",1,2],["Normalisasi",2,4],["Pompa",2,3],["Perda zonasi",3,5],["Mangrove",3,6],["Evaluasi",6,6]]}
+- title: "Prioritaskan aksi berdampak tinggi yang bisa jalan tahun depan"
+  kicker: "Keputusan"
+  source: "Penilaian contoh."
+  blocks:
+    - {type: matrix, at: [0,0,5,5], title: "Dampak × kemudahan", quads: ["Rencanakan","Kerjakan dulu","Tunda","Sambil jalan"], points: [[.82,.86,"Pompa"],[.7,.72,"Peringatan dini"],[.25,.8,"Tanggul laut"],[.78,.3,"Papan info"],[.2,.22,"Reklamasi"]]}
+    - {type: funnel, at: [5,0,3,5], title: "Penyaringan", items: [["usulan warga","124"],["lolos tata ruang","71"],["layak teknis","32"],["prioritas","12"]]}
+    - {type: stats, at: [8,0,4,5], title: "Paket prioritas", items: [["12","program prioritas",target],["Rp240 M","anggaran 2027",banknote],["9","kelurahan sasaran",map-pin],["18 rb","warga terlindungi",shield-check]]}
+    - {type: items, at: [0,5,9,3], cols: 3, boxed: color, items: [["Setujui paket cepat","Masukkan ke RKPD 2028","check"],["Bentuk tim polder","Lintas OPD dan warga","users"],["Buka data","Dasbor genangan publik","globe"]]}
+    - {type: people, at: [9,5,3,3], title: "Penanggung jawab", items: [["Bappeda","Koordinator"],["Dinas PU","Teknis"],["BPBD","Darurat"]]}
+- layout: divider
+  number: "05"
+  title: "Tata kelola dan pemantauan"
+  subtitle: "Siapa mengerjakan apa, dan bagaimana kemajuan diukur"
+- layout: closing
+  title: "Mulai dari utara, mulai tahun depan."
+  subtitle: "Diskusi: paket prioritas, pembagian peran, dan jadwal musrenbang."
+  contacts: [["mail","tim@contoh.id"],["globe","contoh.id/pesisir"],["map-pin","Semarang (contoh)"]]

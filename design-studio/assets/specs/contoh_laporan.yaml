@@ -1,0 +1,53 @@
+# CONTOH. Semua angka FIKTIF — ganti dengan data asli bersumber.
+theme: atlas-planner
+size: A4
+meta: {title: Contoh laporan, footer: "Contoh kajian · data ilustratif", seed: 8}
+pages:
+  - type: cover
+    variant: field
+    kicker: Kajian kawasan · Contoh
+    title: "Berjalan kaki seharusnya tidak butuh keberanian"
+    subtitle: "Audit konektivitas pejalan kaki di sekitar simpul transit Kawasan Contoh"
+    meta: "Studio Perencanaan Wilayah dan Kota · Data fiktif"
+    year: "2027"
+  - type: toc
+    items:
+      - {title: "Apa yang menghambat orang berjalan", note: Temuan audit, page: 3}
+      - {title: "Di mana harus mulai", note: Prioritas segmen, page: 4}
+      - {title: "Langkah dua belas bulan", note: Rencana aksi, page: 5}
+  - type: content
+    kicker: Ringkasan eksekutif
+    title: "Tiga putus sambung membuat jarak 400 meter terasa jauh"
+    lead: "Masalah utamanya bukan panjang perjalanan, melainkan putusnya jalur di titik yang paling ramai."
+    kpis:
+      - {value: "41%", label: Segmen tanpa trotoar menerus}
+      - {value: "3", label: Titik penyeberangan berisiko}
+      - {value: "12 mnt", label: Waktu tempuh rata-rata ke halte}
+    body:
+      - "Audit dilakukan pada segmen dalam radius 400 meter dari halte utama. Setiap segmen dinilai dari kemenerusan jalur, lebar efektif, peneduh, dan keamanan menyeberang."
+      - "Segmen dengan skor terendah berada di antara pasar dan sekolah, dua tujuan yang paling sering didatangi pejalan kaki pada pagi hari."
+      - "Perbaikan kecil yang berurutan memberi manfaat lebih cepat daripada satu proyek besar. Urutan pekerjaan mengikuti jumlah pengguna dan tingkat risiko."
+      - "Seluruh angka pada dokumen contoh ini fiktif dan hanya menunjukkan cara menyajikannya."
+    callout: "Mulai dari tempat orang sudah berjalan, bukan dari tempat yang paling mudah dibangun."
+    source: "Data ilustratif, bukan hasil survei"
+  - type: content
+    kicker: Prioritas
+    title: "Segmen Pasar–Sekolah mendesak ditangani lebih dulu"
+    chart:
+      caption: "Pejalan kaki pada jam puncak pagi (orang)"
+      categories: [Pasar–Sekolah, Halte–Pasar, Sekolah–Permukiman, Halte–Kantor]
+      values: [612, 438, 271, 154]
+      highlight: Pasar–Sekolah
+    table:
+      columns: [Segmen, Masalah utama, Tindakan, Waktu]
+      rows:
+        - [Pasar–Sekolah, Trotoar terputus, "Sambung trotoar 1,8 m", "0–6 bulan"]
+        - [Halte–Pasar, Menyeberang tanpa jeda, Penyeberangan sebidang, "0–6 bulan"]
+        - [Sekolah–Permukiman, Tanpa peneduh, Pohon dan lampu, "6–12 bulan"]
+        - [Halte–Kantor, Parkir di trotoar, Bolar dan penertiban, "6–12 bulan"]
+    callout: "Dua tindakan pertama menjangkau arus pejalan kaki terbesar."
+    source: "Data ilustratif"
+  - type: chapter
+    number: "03"
+    title: "Dua belas bulan pertama"
+    subtitle: "Pekerjaan kecil yang hasilnya terasa setiap pagi"

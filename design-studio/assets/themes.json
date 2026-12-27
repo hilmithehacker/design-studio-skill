@@ -1,0 +1,922 @@
+{
+ "obsidian-crimson": {
+  "name": "Obsidian Crimson",
+  "use": "consulting, strategi, board",
+  "bg": "#FFFFFF",
+  "surface": "#F3F4F6",
+  "ink": "#0F172A",
+  "muted": "#475569",
+  "accent": "#B91C1C",
+  "accent2": "#64748B",
+  "dark": "#111827",
+  "highlight": "#EA580C",
+  "head": "Bricolage Grotesque",
+  "body": "Plus Jakarta Sans",
+  "motif": "bar",
+  "series": [
+   "#B91C1C",
+   "#64748B",
+   "#EA580C",
+   "#111827",
+   "#B8C0CC",
+   "#475569"
+  ]
+ },
+ "navy-advisory": {
+  "name": "Navy Advisory",
+  "use": "consulting klasik, due diligence",
+  "bg": "#FFFFFF",
+  "surface": "#F4F6F9",
+  "ink": "#0B1F3A",
+  "muted": "#4A5A73",
+  "accent": "#1F5AA6",
+  "accent2": "#6B7F9E",
+  "dark": "#0B1F3A",
+  "highlight": "#00A3A1",
+  "head": "Source Serif 4",
+  "body": "Libre Franklin",
+  "motif": "bar",
+  "series": [
+   "#1F5AA6",
+   "#6B7F9E",
+   "#00A3A1",
+   "#0B1F3A",
+   "#B8C0CC",
+   "#4A5A73"
+  ]
+ },
+ "cobalt-civic": {
+  "name": "Cobalt Civic",
+  "use": "laporan kajian, kota, kebijakan",
+  "bg": "#FAFBFD",
+  "surface": "#EDF4FC",
+  "ink": "#0A1931",
+  "muted": "#45546E",
+  "accent": "#1649B8",
+  "accent2": "#047857",
+  "dark": "#0A1931",
+  "highlight": "#D97706",
+  "head": "Instrument Serif",
+  "body": "Plus Jakarta Sans",
+  "motif": "arc",
+  "series": [
+   "#1649B8",
+   "#047857",
+   "#D97706",
+   "#0A1931",
+   "#B8C0CC",
+   "#45546E"
+  ]
+ },
+ "teknokrat-nusantara": {
+  "name": "Teknokrat Nusantara",
+  "use": "paparan pemerintah, RPJMD, musrenbang",
+  "bg": "#FFFFFF",
+  "surface": "#F5F3EE",
+  "ink": "#14213D",
+  "muted": "#4F5B6E",
+  "accent": "#14366B",
+  "accent2": "#9A6B00",
+  "dark": "#14213D",
+  "highlight": "#C8961E",
+  "head": "Libre Franklin",
+  "body": "Libre Franklin",
+  "motif": "stripes",
+  "series": [
+   "#14366B",
+   "#9A6B00",
+   "#C8961E",
+   "#14213D",
+   "#B8C0CC",
+   "#4F5B6E"
+  ]
+ },
+ "atlas-planner": {
+  "name": "Atlas Planner",
+  "use": "PWK, tata ruang, peta, studio",
+  "bg": "#F7F4EC",
+  "surface": "#ECE6D8",
+  "ink": "#1F2A24",
+  "muted": "#55615A",
+  "accent": "#2F6B4F",
+  "accent2": "#B4532A",
+  "dark": "#1F2A24",
+  "highlight": "#C9902C",
+  "head": "Fraunces",
+  "body": "Figtree",
+  "motif": "contour",
+  "series": [
+   "#2F6B4F",
+   "#B4532A",
+   "#C9902C",
+   "#1F2A24",
+   "#B8C0CC",
+   "#55615A"
+  ]
+ },
+ "pesisir-monsoon": {
+  "name": "Pesisir Monsoon",
+  "use": "banjir, rob, iklim, pesisir",
+  "bg": "#F4F8F9",
+  "surface": "#E3EEF0",
+  "ink": "#08313A",
+  "muted": "#43606A",
+  "accent": "#0E7490",
+  "accent2": "#C2410C",
+  "dark": "#08313A",
+  "highlight": "#22B8CF",
+  "head": "Bricolage Grotesque",
+  "body": "Figtree",
+  "motif": "contour",
+  "series": [
+   "#0E7490",
+   "#C2410C",
+   "#22B8CF",
+   "#08313A",
+   "#B8C0CC",
+   "#43606A"
+  ]
+ },
+ "mangrove-esg": {
+  "name": "Mangrove ESG",
+  "use": "keberlanjutan, lingkungan, ESG",
+  "bg": "#FBFCF8",
+  "surface": "#EEF3E6",
+  "ink": "#14251A",
+  "muted": "#4C5F50",
+  "accent": "#166534",
+  "accent2": "#8A6D1D",
+  "dark": "#14251A",
+  "highlight": "#84CC16",
+  "head": "Newsreader",
+  "body": "Manrope",
+  "motif": "arc",
+  "series": [
+   "#166534",
+   "#8A6D1D",
+   "#84CC16",
+   "#14251A",
+   "#B8C0CC",
+   "#4C5F50"
+  ]
+ },
+ "terracotta-warisan": {
+  "name": "Terracotta Warisan",
+  "use": "budaya, heritage, kampung, permukiman",
+  "bg": "#FBF6F0",
+  "surface": "#F2E6D9",
+  "ink": "#3A1F14",
+  "muted": "#6E5246",
+  "accent": "#A8431F",
+  "accent2": "#2F5D50",
+  "dark": "#3A1F14",
+  "highlight": "#E0A030",
+  "head": "Cormorant Garamond",
+  "body": "Figtree",
+  "motif": "arc",
+  "series": [
+   "#A8431F",
+   "#2F5D50",
+   "#E0A030",
+   "#3A1F14",
+   "#B8C0CC",
+   "#6E5246"
+  ]
+ },
+ "bauhaus-swiss": {
+  "name": "Bauhaus Swiss",
+  "use": "poster, pameran, portofolio",
+  "bg": "#F4EDE1",
+  "surface": "#EADFCB",
+  "ink": "#091834",
+  "muted": "#48546B",
+  "accent": "#1D4ED8",
+  "accent2": "#BE123C",
+  "dark": "#091834",
+  "highlight": "#F59E0B",
+  "head": "Space Grotesk",
+  "body": "Space Grotesk",
+  "motif": "blocks",
+  "series": [
+   "#1D4ED8",
+   "#BE123C",
+   "#F59E0B",
+   "#091834",
+   "#B8C0CC",
+   "#48546B"
+  ]
+ },
+ "mono-akademik": {
+  "name": "Mono Akademik",
+  "use": "skripsi, sidang, jurnal, seminar",
+  "bg": "#FFFFFF",
+  "surface": "#F5F5F4",
+  "ink": "#1C1917",
+  "muted": "#57534E",
+  "accent": "#1E3A8A",
+  "accent2": "#78716C",
+  "dark": "#1C1917",
+  "highlight": "#B45309",
+  "head": "Source Serif 4",
+  "body": "Source Serif 4",
+  "motif": "rule",
+  "series": [
+   "#1E3A8A",
+   "#78716C",
+   "#B45309",
+   "#1C1917",
+   "#B8C0CC",
+   "#57534E"
+  ]
+ },
+ "newsprint-editorial": {
+  "name": "Newsprint Editorial",
+  "use": "majalah, opini, longform",
+  "bg": "#F6F2EA",
+  "surface": "#EBE4D6",
+  "ink": "#171412",
+  "muted": "#5A524B",
+  "accent": "#9F1239",
+  "accent2": "#334155",
+  "dark": "#171412",
+  "highlight": "#CA8A04",
+  "head": "Newsreader",
+  "body": "Libre Franklin",
+  "motif": "rule",
+  "series": [
+   "#9F1239",
+   "#334155",
+   "#CA8A04",
+   "#171412",
+   "#B8C0CC",
+   "#5A524B"
+  ]
+ },
+ "venture-electric": {
+  "name": "Venture Electric",
+  "use": "pitch deck startup, produk",
+  "bg": "#FFFFFF",
+  "surface": "#F2F1FF",
+  "ink": "#110E2E",
+  "muted": "#4D4A6B",
+  "accent": "#4F35D9",
+  "accent2": "#0F766E",
+  "dark": "#110E2E",
+  "highlight": "#EA6A0C",
+  "head": "Sora",
+  "body": "Figtree",
+  "motif": "blocks",
+  "series": [
+   "#4F35D9",
+   "#0F766E",
+   "#EA6A0C",
+   "#110E2E",
+   "#B8C0CC",
+   "#4D4A6B"
+  ]
+ },
+ "night-data": {
+  "name": "Night Data",
+  "use": "dashboard, teknologi, presentasi gelap",
+  "bg": "#0B1120",
+  "surface": "#152035",
+  "ink": "#F1F5F9",
+  "muted": "#A8B5C8",
+  "accent": "#38BDF8",
+  "accent2": "#A78BFA",
+  "dark": "#050914",
+  "highlight": "#FBBF24",
+  "head": "Space Grotesk",
+  "body": "Manrope",
+  "motif": "dots",
+  "series": [
+   "#38BDF8",
+   "#A78BFA",
+   "#FBBF24",
+   "#F472B6",
+   "#94A3B8",
+   "#34D399"
+  ]
+ },
+ "sakura-lembut": {
+  "name": "Sakura Lembut",
+  "use": "sosial, pendidikan, komunitas, pengmas",
+  "bg": "#FFFAF9",
+  "surface": "#FBEDEC",
+  "ink": "#331C24",
+  "muted": "#6D525B",
+  "accent": "#B03060",
+  "accent2": "#3F7D6D",
+  "dark": "#331C24",
+  "highlight": "#F0A04B",
+  "head": "Fraunces",
+  "body": "Plus Jakarta Sans",
+  "motif": "dots",
+  "series": [
+   "#B03060",
+   "#3F7D6D",
+   "#F0A04B",
+   "#331C24",
+   "#B8C0CC",
+   "#6D525B"
+  ]
+ },
+ "emerald-summit": {
+  "name": "Emerald Summit",
+  "use": "konferensi, teknologi, company profile",
+  "bg": "#FFFFFF",
+  "surface": "#F1F5F3",
+  "ink": "#0E2A22",
+  "muted": "#47605A",
+  "accent": "#0F6B52",
+  "accent2": "#2E9C7C",
+  "dark": "#0B4F3E",
+  "highlight": "#8FE3C0",
+  "head": "Plus Jakarta Sans",
+  "body": "Inter",
+  "motif": "burst",
+  "series": [
+   "#0F6B52",
+   "#2E9C7C",
+   "#7CCBAE",
+   "#0B3B30",
+   "#C7E9DC",
+   "#E0A526"
+  ],
+  "grad": [
+   "#05472F",
+   "#0E9F6E"
+  ]
+ },
+ "cobalt-annual": {
+  "name": "Cobalt Annual",
+  "use": "annual report, sekolah, institusi",
+  "bg": "#FFFFFF",
+  "surface": "#EFF2F9",
+  "ink": "#101A3A",
+  "muted": "#4A5578",
+  "accent": "#1F3FA8",
+  "accent2": "#5B7BD5",
+  "dark": "#1B3590",
+  "highlight": "#9DB7FF",
+  "head": "Inter",
+  "body": "Inter",
+  "motif": "orbit",
+  "series": [
+   "#1F3FA8",
+   "#5B7BD5",
+   "#9DB7FF",
+   "#12235F",
+   "#D5DFF8",
+   "#F2A33A"
+  ],
+  "grad": [
+   "#0B2A8A",
+   "#2563EB",
+   "#22B8CF"
+  ]
+ },
+ "azure-industrial": {
+  "name": "Azure Industrial",
+  "use": "korporat, logistik, manufaktur, brosur",
+  "bg": "#FFFFFF",
+  "surface": "#EEF4FB",
+  "ink": "#0B2447",
+  "muted": "#44597A",
+  "accent": "#0B57B7",
+  "accent2": "#1E90D6",
+  "dark": "#07438F",
+  "highlight": "#E23B3B",
+  "head": "Sora",
+  "body": "Inter",
+  "motif": "wave",
+  "series": [
+   "#0B57B7",
+   "#1E90D6",
+   "#7FC4F0",
+   "#07336B",
+   "#CBE3F8",
+   "#E23B3B"
+  ]
+ },
+ "maroon-report": {
+  "name": "Maroon Report",
+  "use": "laporan tahunan, keuangan",
+  "bg": "#FBF9F6",
+  "surface": "#F1ECE6",
+  "ink": "#2A0E13",
+  "muted": "#6B4A50",
+  "accent": "#8E1230",
+  "accent2": "#C23A5B",
+  "dark": "#5E0B1C",
+  "highlight": "#F08AA0",
+  "head": "Plus Jakarta Sans",
+  "body": "DM Sans",
+  "motif": "cut",
+  "series": [
+   "#8E1230",
+   "#C23A5B",
+   "#E58AA0",
+   "#4A0714",
+   "#F3CBD4",
+   "#C58A2A"
+  ]
+ },
+ "tangerine-board": {
+  "name": "Tangerine Board",
+  "use": "dashboard bento, kinerja, e-commerce",
+  "bg": "#FFFFFF",
+  "surface": "#F4F2F0",
+  "ink": "#171514",
+  "muted": "#5C5551",
+  "accent": "#C2410C",
+  "accent2": "#EA6A0C",
+  "dark": "#1B1918",
+  "highlight": "#FFB08A",
+  "head": "Manrope",
+  "body": "Manrope",
+  "motif": "dots",
+  "series": [
+   "#F4622A",
+   "#FF9466",
+   "#FFC2A6",
+   "#1B1918",
+   "#8C8480",
+   "#FFE1D2"
+  ],
+  "grad": [
+   "#C2410C",
+   "#F59E0B"
+  ]
+ },
+ "crimson-exec": {
+  "name": "Crimson Exec",
+  "use": "laporan direksi, dashboard padat",
+  "bg": "#FFFFFF",
+  "surface": "#F6F3F3",
+  "ink": "#1A0B0B",
+  "muted": "#5F4A4A",
+  "accent": "#A80F14",
+  "accent2": "#D9363B",
+  "dark": "#76070B",
+  "highlight": "#FF9A9C",
+  "head": "Inter",
+  "body": "Inter",
+  "motif": "arc",
+  "series": [
+   "#A80F14",
+   "#D9363B",
+   "#F08A8D",
+   "#4C0306",
+   "#D8CFCF",
+   "#2F7D46"
+  ],
+  "grad": [
+   "#6E0F1F",
+   "#C0263B"
+  ]
+ },
+ "studio-prisma": {
+  "name": "Studio Prisma",
+  "use": "poster studio PWK, RTRW/RDTR, pameran",
+  "bg": "#F5FAFD",
+  "surface": "#FFFFFF",
+  "ink": "#10243E",
+  "muted": "#46586E",
+  "accent": "#0A6FB4",
+  "accent2": "#0F9F9A",
+  "dark": "#075A93",
+  "highlight": "#FFC23D",
+  "head": "Plus Jakarta Sans",
+  "body": "Inter",
+  "motif": "burst",
+  "series": [
+   "#0A6FB4",
+   "#0F9F9A",
+   "#F28C28",
+   "#D93A4A",
+   "#8E4FB0",
+   "#4CA64C"
+  ],
+  "grad": [
+   "#075A93",
+   "#0F9F9A",
+   "#4CA64C"
+  ]
+ },
+ "consult-ink": {
+  "name": "Consult Ink",
+  "use": "toolkit konsultan, framework padat",
+  "bg": "#FFFFFF",
+  "surface": "#F2F4F7",
+  "ink": "#0A1E3F",
+  "muted": "#4B5870",
+  "accent": "#0D4C92",
+  "accent2": "#0E8C86",
+  "dark": "#08213F",
+  "highlight": "#14B8A6",
+  "head": "Source Serif 4",
+  "body": "Source Sans 3",
+  "motif": "bar",
+  "series": [
+   "#0D4C92",
+   "#0E8C86",
+   "#6FA8DC",
+   "#08213F",
+   "#B8C6D9",
+   "#D98E04"
+  ],
+  "grad": [
+   "#0B1F3A",
+   "#1D5C96"
+  ]
+ },
+ "aurora-teal": {
+  "name": "Aurora Teal",
+  "use": "pitch, smart city, inovasi",
+  "bg": "#F4FAFA",
+  "surface": "#FFFFFF",
+  "ink": "#0E2A33",
+  "muted": "#47626B",
+  "accent": "#00796B",
+  "accent2": "#5B4BC4",
+  "dark": "#123C47",
+  "highlight": "#FFC857",
+  "grad": [
+   "#0B8F87",
+   "#3D6FD1",
+   "#7A4FC9"
+  ],
+  "look": "soft",
+  "head": "Plus Jakarta Sans",
+  "body": "Inter",
+  "motif": "burst",
+  "series": [
+   "#00796B",
+   "#5B4BC4",
+   "#E07A1F",
+   "#D6486A",
+   "#2E86C1"
+  ]
+ },
+ "sunset-coral": {
+  "name": "Sunset Coral",
+  "use": "pitch deck hangat, start-up",
+  "bg": "#FFF8F4",
+  "surface": "#FFFFFF",
+  "ink": "#3A1520",
+  "muted": "#7A4E55",
+  "accent": "#C0392F",
+  "accent2": "#A3365C",
+  "dark": "#7E2440",
+  "highlight": "#FFD879",
+  "grad": [
+   "#F6A23A",
+   "#E5533D",
+   "#9C2F62"
+  ],
+  "look": "soft",
+  "head": "Plus Jakarta Sans",
+  "body": "Inter",
+  "motif": "burst",
+  "series": [
+   "#C0392F",
+   "#E8762C",
+   "#A3365C",
+   "#D99A1B",
+   "#6D2E5B"
+  ]
+ },
+ "amber-audit": {
+  "name": "Amber Audit",
+  "use": "audit, evaluasi, ESG",
+  "bg": "#FFFBF2",
+  "surface": "#FFFFFF",
+  "ink": "#2E2008",
+  "muted": "#6E5A36",
+  "accent": "#A85A00",
+  "accent2": "#8A4B10",
+  "dark": "#7A4300",
+  "highlight": "#FFD46B",
+  "grad": [
+   "#B85C0E",
+   "#E3A012"
+  ],
+  "look": "soft",
+  "head": "Poppins",
+  "body": "Inter",
+  "motif": "burst",
+  "series": [
+   "#A85A00",
+   "#E3A012",
+   "#7A4300",
+   "#C87B2A",
+   "#5F6B2D"
+  ]
+ },
+ "lime-retail": {
+  "name": "Lime Retail",
+  "use": "annual report segar",
+  "bg": "#F6F9F8",
+  "surface": "#FFFFFF",
+  "ink": "#14222B",
+  "muted": "#4C5F69",
+  "accent": "#1F7A3D",
+  "accent2": "#1B5FB8",
+  "dark": "#14508F",
+  "highlight": "#C8F05A",
+  "grad": [
+   "#6BBE45",
+   "#1F8FC4",
+   "#1E55B0"
+  ],
+  "look": "glass",
+  "head": "Plus Jakarta Sans",
+  "body": "Inter",
+  "motif": "burst",
+  "series": [
+   "#1F7A3D",
+   "#1B5FB8",
+   "#6BBE45",
+   "#14A3B8",
+   "#F2A71B"
+  ]
+ },
+ "mint-clinic": {
+  "name": "Mint Clinic",
+  "use": "kesehatan, riset, sains",
+  "bg": "#F5F7F7",
+  "surface": "#FFFFFF",
+  "ink": "#1E2427",
+  "muted": "#56646A",
+  "accent": "#14776F",
+  "accent2": "#34404A",
+  "dark": "#2C3237",
+  "highlight": "#7FE0D4",
+  "grad": [
+   "#4DBDB0",
+   "#14776F"
+  ],
+  "look": "flat",
+  "head": "Inter",
+  "body": "Inter",
+  "motif": "burst",
+  "series": [
+   "#14776F",
+   "#34404A",
+   "#4DBDB0",
+   "#7B8D95",
+   "#C2577A"
+  ]
+ },
+ "berry-violet": {
+  "name": "Berry Violet",
+  "use": "kreatif, event, sosial",
+  "bg": "#FAF7FD",
+  "surface": "#FFFFFF",
+  "ink": "#24123D",
+  "muted": "#5D4E73",
+  "accent": "#6A2FB5",
+  "accent2": "#B0306F",
+  "dark": "#3B1A6B",
+  "highlight": "#FFCF5C",
+  "grad": [
+   "#4A2A9E",
+   "#8E3CB8",
+   "#D9467A"
+  ],
+  "look": "soft",
+  "head": "Poppins",
+  "body": "Inter",
+  "motif": "burst",
+  "series": [
+   "#6A2FB5",
+   "#B0306F",
+   "#2F6FD0",
+   "#E08A1E",
+   "#158F82"
+  ]
+ },
+ "cobalt-pro": {
+  "name": "Cobalt Pro",
+  "use": "product, SaaS, teknologi",
+  "bg": "#FFFFFF",
+  "surface": "#F1F4F9",
+  "ink": "#101828",
+  "muted": "#4A5568",
+  "accent": "#0B63CE",
+  "accent2": "#0891B2",
+  "dark": "#0A3D86",
+  "highlight": "#8FD3FF",
+  "grad": [
+   "#0B63CE",
+   "#1E9BE9"
+  ],
+  "look": "flat",
+  "head": "Inter",
+  "body": "Inter",
+  "motif": "burst",
+  "series": [
+   "#0B63CE",
+   "#1E9BE9",
+   "#0A3D86",
+   "#0891B2",
+   "#64748B"
+  ]
+ },
+ "sky-industrial": {
+  "name": "Sky Industrial",
+  "use": "company profile industri",
+  "bg": "#FFFFFF",
+  "surface": "#F2F6F9",
+  "ink": "#17212B",
+  "muted": "#526171",
+  "accent": "#1F6F99",
+  "accent2": "#37424D",
+  "dark": "#23506B",
+  "highlight": "#A8DCEF",
+  "grad": [
+   "#2B7FA9",
+   "#7FC4DC"
+  ],
+  "look": "soft",
+  "head": "Plus Jakarta Sans",
+  "body": "Inter",
+  "motif": "burst",
+  "series": [
+   "#1F6F99",
+   "#6BB7D3",
+   "#37424D",
+   "#E2A72E",
+   "#2E8B78"
+  ]
+ },
+ "forest-gold": {
+  "name": "Forest Gold",
+  "use": "lingkungan, kehutanan, pertanian",
+  "bg": "#F7F8F2",
+  "surface": "#FFFFFF",
+  "ink": "#17261A",
+  "muted": "#4F6152",
+  "accent": "#2F6B3A",
+  "accent2": "#8A6A12",
+  "dark": "#1E4429",
+  "highlight": "#E9C45A",
+  "grad": [
+   "#1E4429",
+   "#3F7D3A",
+   "#9BAA2E"
+  ],
+  "look": "soft",
+  "head": "Plus Jakarta Sans",
+  "body": "Inter",
+  "motif": "burst",
+  "series": [
+   "#2F6B3A",
+   "#8A6A12",
+   "#1F7A8C",
+   "#A8552F",
+   "#6C8F3D"
+  ]
+ },
+ "clay-rose": {
+  "name": "Clay Rose",
+  "use": "heritage, budaya, kampung",
+  "bg": "#FBF6F2",
+  "surface": "#FFFFFF",
+  "ink": "#33201C",
+  "muted": "#6F5750",
+  "accent": "#A4472F",
+  "accent2": "#7A5560",
+  "dark": "#6E2F22",
+  "highlight": "#F4C095",
+  "grad": [
+   "#8F3B2A",
+   "#C96F4A",
+   "#E2A06B"
+  ],
+  "look": "flat",
+  "head": "Poppins",
+  "body": "Inter",
+  "motif": "burst",
+  "series": [
+   "#A4472F",
+   "#7A5560",
+   "#C98A3A",
+   "#4F7A6A",
+   "#8C4A6B"
+  ]
+ },
+ "indigo-peach": {
+  "name": "Indigo Peach",
+  "use": "strategi, konsultan modern",
+  "bg": "#F8F8FD",
+  "surface": "#FFFFFF",
+  "ink": "#161A3A",
+  "muted": "#4E5274",
+  "accent": "#3B3FA8",
+  "accent2": "#B4532F",
+  "dark": "#23275F",
+  "highlight": "#FFB38A",
+  "grad": [
+   "#23275F",
+   "#4A4FC4",
+   "#E08566"
+  ],
+  "look": "glass",
+  "head": "Plus Jakarta Sans",
+  "body": "Inter",
+  "motif": "burst",
+  "series": [
+   "#3B3FA8",
+   "#B4532F",
+   "#2C8C99",
+   "#D19A2A",
+   "#8A4FA0"
+  ]
+ },
+ "graphite-lime": {
+  "name": "Graphite Lime",
+  "use": "data, dashboard, tegas",
+  "bg": "#F6F7F4",
+  "surface": "#FFFFFF",
+  "ink": "#15181A",
+  "muted": "#555C61",
+  "accent": "#3F6212",
+  "accent2": "#27303A",
+  "dark": "#1B2025",
+  "highlight": "#C6F135",
+  "grad": [
+   "#1B2025",
+   "#344047",
+   "#4D6B1F"
+  ],
+  "look": "flat",
+  "head": "Inter",
+  "body": "Inter",
+  "motif": "burst",
+  "series": [
+   "#3F6212",
+   "#27303A",
+   "#84A815",
+   "#0E7490",
+   "#9CA3AF"
+  ]
+ },
+ "pesisir-rob": {
+  "name": "Pesisir Rob",
+  "use": "kajian pesisir, banjir, iklim",
+  "bg": "#F2F8FA",
+  "surface": "#FFFFFF",
+  "ink": "#0C2B3A",
+  "muted": "#48626F",
+  "accent": "#066A8C",
+  "accent2": "#B25E16",
+  "dark": "#084A63",
+  "highlight": "#FFD166",
+  "grad": [
+   "#06384F",
+   "#067A9E",
+   "#2FB4B0"
+  ],
+  "look": "soft",
+  "head": "Plus Jakarta Sans",
+  "body": "Inter",
+  "motif": "burst",
+  "series": [
+   "#066A8C",
+   "#2FA39F",
+   "#B25E16",
+   "#C0435A",
+   "#5A78C9"
+  ]
+ },
+ "emas-nusantara": {
+  "name": "Emas Nusantara",
+  "use": "pemerintahan daerah, Bappeda",
+  "bg": "#FBF8F0",
+  "surface": "#FFFFFF",
+  "ink": "#201A10",
+  "muted": "#655A45",
+  "accent": "#8C5B0A",
+  "accent2": "#8E2C24",
+  "dark": "#3A1F16",
+  "highlight": "#F2C14E",
+  "grad": [
+   "#5A1E18",
+   "#8E2C24",
+   "#C9862B"
+  ],
+  "look": "soft",
+  "head": "Plus Jakarta Sans",
+  "body": "Inter",
+  "motif": "burst",
+  "series": [
+   "#8C5B0A",
+   "#8E2C24",
+   "#2F6658",
+   "#C9862B",
+   "#4C5A8A"
+  ]
+ }
+}

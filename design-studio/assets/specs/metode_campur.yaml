@@ -1,0 +1,16 @@
+# DATA ILUSTRATIF. Contoh halaman metode: sebagian terbuka, sebagian berbingkai.
+theme: cobalt-civic
+org: Studio Contoh
+pages:
+- title: Dua persil setara berbeda harga karena paparan
+  grid: [12, 8]
+  blocks:
+  - {type: pasangan_risiko, at: [0, 0, 7, 5], gap: selisih, note: Skema, bukan data}
+  - {type: penampang, at: [7, 0, 5, 5], title: Penurunan tanah memperluas genangan, note: Tanpa skala}
+  - {type: ukur_variabel, at: [0, 5, 6, 3], zona: zona rawan, unit: persil, objek: [[landmark, Pusat kota], [store, Pasar], [waves, Sungai]]}
+  - {type: desain_batas, at: [6, 5, 6, 3], batas: batas zona rawan}
+- title: Model diuji di lokasi yang belum dikenalnya
+  grid: [12, 8]
+  blocks:
+  - {type: tangga_model, at: [0, 0, 7, 8], title: Urutan pemilihan, models: [[Linier, garis lurus, lurus], [GAM, lengkung halus, lengkung], [Forest, rata-rata pohon, pohon], [SVR, margin kernel, kernel], [Boosting, bertahap, boost]]}
+  - {type: cv_spasial, at: [7, 0, 5, 8], box: true, style: card, note: Ilustrasi}

@@ -1,0 +1,25 @@
+# Poster studio A1. SEMUA ANGKA DAN WILAYAH FIKTIF.
+theme: studio-prisma
+size: A1
+org: Studio Wilayah (contoh)
+pages:
+- layout: poster
+  title: "Judul Rencana Kawasan Pesisir 20 Tahun"
+  subtitle: "Ringkasan analisis, konsep, dan program dalam satu lembar"
+  team: "Kelompok Studio\nAnggota 1 · Anggota 2 · Anggota 3\nAnggota 4 · Anggota 5"
+  source: "Sumber: contoh. Seluruh data dan batas wilayah pada poster contoh ini fiktif."
+  grid: [12, 16]
+  blocks:
+    - {type: chart, at: [0,0,3,3], style: card, title: "Kemampuan lahan", icon: layers, kind: donut, categories: ["Tinggi","Sedang","Rendah"], values: [21,58,21], center: "SKL"}
+    - {type: progress, at: [0,3,3,3], title: "Sarana prasarana", icon: school, items: [["Air minum",68,droplets],["Drainase",41,waves],["Sekolah",83,school],["Faskes",57,hospital]]}
+    - {type: chart, at: [3,0,3,3], title: "Proyeksi penduduk (ribu)", icon: users, kind: bar, categories: ["2026","2031","2036","2041","2046"], values: [1093,1190,1295,1402,1517], highlight: 4}
+    - {type: items, at: [3,3,3,3], title: "Kelembagaan", icon: landmark, items: [["Perencanaan berjalan","Dokumen tersedia","check"],["Koordinasi sektoral","Antar-OPD terbatas","triangle-alert"],["Fiskal terbatas","Butuh pembiayaan campuran","wallet"]]}
+    - {type: map, at: [6,0,6,6], title: "Temuan pola spasial", icon: map, geojson: wilayah_fiktif.geojson, legend: "Indeks risiko", unit: "", callouts: [["Kel. U","Risiko tertinggi"],["Kel. H","Simpul layanan"]]}
+    - {type: text, at: [0,6,6,2], style: tint, title: "Potensi", icon: sprout, lead: "Lahan produktif dan akses regional", body: "Jalur utama, dermaga, dan tambak aktif menjadi modal awal pengembangan ekonomi setempat.", deco: waves}
+    - {type: text, at: [6,6,6,2], style: dark, title: "Masalah", icon: triangle-alert, lead: "Genangan, kesenjangan layanan, dan biaya terbatas", body: "Ketiganya paling terasa di bagian utara, tempat penduduk paling padat.", deco: rings}
+    - {type: house, at: [0,8,8,5], title: "Konsep, tujuan, dan kebijakan", icon: lightbulb, vision: "Pesisir tangguh dan layak huni", mission: "Layanan dasar terjangkau dan pembangunan sesuai daya dukung", base: "Dasar: daya dukung lahan · pengurangan risiko · keterhubungan antarpusat",
+       pillars: [["Ekonomi","Usaha lokal bertumbuh","briefcase"],["Ketahanan","Ruang diatur menurut risiko","shield"],["Layanan","Akses dasar merata","users"],["Pusat","Hierarki kegiatan jelas","network"],["Mobilitas","Simpul saling terhubung","bus"]]}
+    - {type: iso, at: [8,8,4,5], title: "Ilustrasi kawasan rencana", icon: building-2, water: true, n: 6}
+    - {type: gantt, at: [0,13,5,3], title: "Indikasi program", icon: calendar, periods: ["I","II","III","IV"], rows: [["Polder",1,2],["Mangrove",1,3],["Hunian",2,4],["Transit",3,4]]}
+    - {type: table, at: [5,13,4,3], title: "Rencana pola ruang (ha)", icon: ruler, widths: [2.2,1,1], rows: [["Peruntukan","2026","2046"],["Lindung","420","610"],["Permukiman","980","1.050"],["Industri","310","390"],["Budi daya","1.240","900"]]}
+    - {type: stats, at: [9,13,3,3], style: accent, title: "Target 2046", icon: target, vertical: true, items: [["30%","ruang terbuka hijau",trees],["90%","air perpipaan",droplets],["-70%","luas genangan",waves]]}
