@@ -6,40 +6,32 @@ An all-purpose **editorial & visual design skill** for Claude and any AI agent t
 
 ---
 
-## Visual Showcase & Example Outputs
+## Visual Showcase
 
-All previews below were generated directly by the `design-studio` scripts (`assets/gallery/`):
+Selected examples generated with `design-studio` (`assets/gallery/`):
 
-### 1. Consulting & Data-Dense Slide Decks
-Full-bleed covers, spatial choropleths, KPI callouts, driver trees, risk matrices, and roadmaps—all exported as **editable `.pptx`** shapes and text.
-![Consulting and data-dense slide deck](design-studio/assets/gallery/deck.jpg)
-
-### 2. Multi-Style Layouts & Visual Variety
-Mixes editorial, bento, Swiss grid, glass, and narrative-panel layouts across a single deck so consecutive slides never feel repetitive.
-![Multi-style deck layouts](design-studio/assets/gallery/multi_gaya.jpg)
-
-### 3. Covers, Infographics & Thematic Maps
-Showcases custom cover engines (`burst`, `orbit`, `cut`, `iso`, `mosaic`, `year`, `glass`), funnel/waffle/radar/scatter charts, and multi-layer thematic maps (`sitemap`).
-![Covers, infographics, and thematic maps](design-studio/assets/gallery/visual_lengkap.jpg)
-
-### 4. Studio & Planning Posters (A1 / A4)
-High-density single-sheet planning posters combining demographic projections, spatial risk maps, infrastructure gauges, and policy matrices.
-![Studio planning poster](design-studio/assets/gallery/poster.jpg)
-
-### 5. Long-Form Reports & Annual Publications
-Isometric cover art paired with clean A4/A3 report pages, metric summaries, and structured callouts (`build_pages.py` → PDF/HTML).
-![Long-form annual report](design-studio/assets/gallery/laporan.jpg)
-
-### 6. Theme Switching & Layout Variations
-Explore **36 built-in color themes** with automatic contrast auditing (`themes.py`) and generate multiple style variations (`variants.py`) before committing to a final direction.
-
-| 36 Built-in Themes (`tema.jpg`) | Layout Variations (`variasi.jpg`) |
-| :---: | :---: |
-| ![Theme comparison](design-studio/assets/gallery/tema.jpg) | ![Layout variations](design-studio/assets/gallery/variasi.jpg) |
-
-### 7. Connectors & Flow Arrows
-16 purpose-built arrow and connector styles (`panah.py`, types A–P) matched to actual data relationships.
-![Arrows and connectors](design-studio/assets/gallery/panah.jpg)
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="design-studio/assets/gallery/deck.jpg" width="420" alt="Consulting & Data-Dense Decks" /><br />
+      <sub><b>Consulting & Data-Dense Decks</b> — editable PPTX with maps, KPIs & roadmaps</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="design-studio/assets/gallery/poster.jpg" width="420" alt="Studio & Planning Posters" /><br />
+      <sub><b>Studio & Planning Posters</b> — high-density A1/A4 single-sheet layouts</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="design-studio/assets/gallery/visual_lengkap.jpg" width="420" alt="Covers, Infographics & Maps" /><br />
+      <sub><b>Covers, Infographics & Maps</b> — custom covers, charts & thematic maps</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="design-studio/assets/gallery/laporan.jpg" width="420" alt="Long-Form Reports" /><br />
+      <sub><b>Long-Form Reports</b> — A4/A3 PDF & HTML annual publications</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
