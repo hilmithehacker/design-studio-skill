@@ -31,12 +31,12 @@ def check(path):
                 add("ERROR", f"objek keluar kanvas ({sh.name})")
             if not sh.has_text_frame or not sh.text_frame.text.strip(): continue
             tx = sh.text_frame.text; texts.append(tx)
-            if tx.startswith("Sumber"): has_source = True
+            if tx.startswith(("Source", "Sumber")): has_source = True
             runs = [r for p in sh.text_frame.paragraphs for r in p.runs if r.font.size]
             if not runs: continue
             r = runs[0]; size = r.font.size.pt; fam = r.font.name or ""
             if fam.lower() in DEFAULT_FONTS: add("CEK", f"font bawaan {fam}")
-            if size < 9 and not tx.startswith("Sumber") and not re.search(r"(·\s*)?\d+$", tx): add("CEK", f"teks {size:g} pt terlalu kecil: '{tx[:40]}'")
+            if size < 9 and not tx.startswith(("Source", "Sumber")) and not re.search(r"(·\s*)?\d+$", tx): add("CEK", f"teks {size:g} pt terlalu kecil: '{tx[:40]}'")
             need = lines_needed(tx, fam, size, bool(r.font.bold), Emu(sh.width).pt) * size * 1.15
             if not sh.rotation and need > Emu(sh.height).pt * 1.12 and need - Emu(sh.height).pt > size*.6:
                 add("ERROR", f"teks meluap: '{tx[:50]}'")

@@ -4,7 +4,7 @@ from blocks import panel, col, on, REGISTRY
 from canvas import mix
 import fx, maps
 
-def nf(v): return (f"{v:,.1f}" if v != int(v) else f"{int(v):,}").replace(",", "X").replace(".", ",").replace("X", ".")
+def nf(v): return (f"{v:,.1f}" if v != int(v) else f"{int(v):,}")
 
 def feats(b):
     d = maps.load(b.get("data") or b["geojson"])["features"]
@@ -83,7 +83,7 @@ def storymap(c, x, y, w, h, b):
     for i in range(n):
         c.rect(lx + i * sw, ly, sw - .02, .13 * k, fill=colors[i]); c.text(lx + i * sw - .03, ly + .14 * k, sw, .18 * k, f"≥{nf(bounds[i])}", 9, "#10161F", fit=False)
     nx = x + mw - .24 * k; c.poly([(nx, y + .1), (nx + .09 * k, y + .4 * k), (nx, y + .33 * k), (nx - .09 * k, y + .4 * k)], fill=c.t["dark"])
-    c.text(nx - .12 * k, y + .42 * k, .24 * k, .18 * k, "U", 9, "#10161F", True, False, "c", fit=False)
+    c.text(nx - .12 * k, y + .42 * k, .24 * k, .18 * k, "N", 9, "#10161F", True, False, "c", fit=False)
     if fxx != 1:
         kmin = 111.32 / scale; L = max([v for v in (.5, 1, 2, 5, 10, 20, 50, 100) if v / kmin <= 1.1 * k] or [.5]); ln = L / kmin
         sx, sy = x + mw - ln - .15, y + h - .16 * k
@@ -92,13 +92,13 @@ def storymap(c, x, y, w, h, b):
     # panel baca-peta: temuan dihitung dari data
     sx = x + mw + .14; med = sorted(vals)[len(vals) // 2]; hi = order[0]; lo = order[-1]
     cnt = sum(v >= br[-1] for v in vals); label = b.get("label", vf)
-    c.text(sx, y, side, .24 * k, "CARA MEMBACA PETA", 9, c.t["accent"], True, track=1.1)
-    c.text(sx, y + .26 * k, side, .78 * k, f"{names[hi]} mencatat {label.lower()} tertinggi ({nf(vals[hi])}{(' ' + unit) if unit else ''}); terendah {names[lo]} ({nf(vals[lo])}).", 12.5, ink, True, True, min_size=9)
+    c.text(sx, y, side, .24 * k, "HOW TO READ THE MAP", 9, c.t["accent"], True, track=1.1)
+    c.text(sx, y + .26 * k, side, .78 * k, f"{names[hi]} has the highest {label.lower()} ({nf(vals[hi])}{(' ' + unit) if unit else ''}); lowest is {names[lo]} ({nf(vals[lo])}).", 12.5, ink, True, True, min_size=9)
     c.text(sx, y + 1.08 * k, side * .34, .46 * k, f"{cnt}", 30, c.t["accent"], True, True, valign="m", min_size=14)
-    c.text(sx + side * .36, y + 1.08 * k, side * .64, .46 * k, f"dari {len(vals)} wilayah berada di kelas teratas (≥{nf(br[-1])})", 9.5, mut, valign="m", min_size=8)
+    c.text(sx + side * .36, y + 1.08 * k, side * .64, .46 * k, f"of {len(vals)} areas are in the top class (≥{nf(br[-1])})", 9.5, mut, valign="m", min_size=8)
     ry = y + 1.66 * k; m = min(b.get("rank", 7), len(order)); rh = (y + h - ry - .24 * k) / max(m, 1)
     if rh > .15 * k:
-        c.text(sx, ry, side, .2 * k, f"{m} tertinggi · median {nf(med)}", 9, mut, True)
+        c.text(sx, ry, side, .2 * k, f"highest {m} · median {nf(med)}", 9, mut, True)
         for q, i in enumerate(order[:m]):
             yy = ry + .24 * k + q * rh; bw = (side - 1.55 * k) * vals[i] / (vals[hi] or 1)
             c.text(sx, yy, 1.05 * k, rh, names[i], 9, ink, q < len(top), valign="m", min_size=8)
@@ -115,7 +115,7 @@ def multiples(c, x, y, w, h, b):
         P = projector(fs, px + .08, y + .32 * k, cw - .16, h - .95 * k)[0]; draw(c, fs, P, vals, br, colors)
         i = max(range(len(vals)), key=vals.__getitem__); c.oval(*P(centroid(fs[i][1])), .06 * k, fill=c.t["highlight"], line="#10161F", lw=1)
         for q in range(4): c.rect(px + cw / 2 - .6 * k + q * .3 * k, y + h - .56 * k, .28 * k, .1 * k, fill=colors[q])
-        c.text(px + .04, y + h - .42 * k, cw - .08, .4 * k, f"rentang {nf(min(vals))}–{nf(max(vals))}\ntertinggi: {fs[i][0].get(b.get('name', 'name'), i + 1)}", 9, mut, False, False, "c", min_size=8)
+        c.text(px + .04, y + h - .42 * k, cw - .08, .4 * k, f"range {nf(min(vals))}–{nf(max(vals))}\nhighest: {fs[i][0].get(b.get('name', 'name'), i + 1)}", 9, mut, False, False, "c", min_size=8)
 
 def flowmap(c, x, y, w, h, b):
     """nodes {nama:[lon,lat]}, flows [[dari, ke, nilai]], optional geojson/data sebagai dasar"""

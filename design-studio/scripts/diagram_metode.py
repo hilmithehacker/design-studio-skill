@@ -16,7 +16,7 @@ def _grad(c, sp, color): fx.grad(sp, [mix(color, "#000000", .28), color], 0); re
 @reg
 def pasangan_risiko(c, x, y, w, h, b):
     """labels [aman, terpapar], nilai [1.0, .7], gap (label selisih): dua objek setara + batang nilai"""
-    x, y, w, h, ink, mut = _area(c, x, y, w, h, b); lb = b.get("labels", ["Aman", "Terpapar"])
+    x, y, w, h, ink, mut = _area(c, x, y, w, h, b); lb = b.get("labels", ["Safe", "Exposed"])
     v = b.get("nilai", [1, .7]); base = y + h - .42; s = min(w * .18, h * .4)
     c.rect(x, base, w, .07, fill=mix(c.t["bg"], ink, .2))
     for i, hx in enumerate((x + w * .04, x + w * .3)):
@@ -35,13 +35,13 @@ def pasangan_risiko(c, x, y, w, h, b):
         c.text(bx - .2, base + .12, bw + .4, .28, lb[i], 10, mut, True, align="c")
     gh = top * (1 - v[1] / v[0])
     c.rect(x + w * .8, base - top * v[0] / max(v), bw, gh, line=col(c, 1), lw=1.5, r=.06)
-    c.text(x + w * .8, base - top, bw, max(gh, .3), b.get("gap", "selisih"), 10, col(c, 1), True, align="c", valign="m")
+    c.text(x + w * .8, base - top, bw, max(gh, .3), b.get("gap", "gap"), 10, col(c, 1), True, align="c", valign="m")
 
 @reg
 def penampang(c, x, y, w, h, b):
     """surface [0..1 ketinggian tanah kiri->kanan], water (0..1), labels [tanah, air, semula]"""
     x, y, w, h, ink, mut = _area(c, x, y, w, h, b)
-    zs = b.get("surface", [.62, .6, .48, .36, .29, .24]); wl = b.get("water", .42); lb = b.get("labels", ["", "genangan", "permukaan semula"])
+    zs = b.get("surface", [.62, .6, .48, .36, .29, .24]); wl = b.get("water", .42); lb = b.get("labels", ["", "flooding", "original ground"])
     pts = [(x + w * i / (len(zs) - 1), y + h * (1 - z)) for i, z in enumerate(zs)]; wy = y + h * (1 - wl)
     wet = [(max(px, x), max(py, wy)) for px, py in pts]
     c.poly([(px, wy) for px, py in pts if py > wy] + [p for p in wet[::-1] if p[1] > wy], fill="#4C93C4", alpha=.6)
@@ -57,7 +57,7 @@ def penampang(c, x, y, w, h, b):
 @reg
 def desain_batas(c, x, y, w, h, b):
     """labels [dalam, luar], batas, seed: titik dua sisi batas (skema desain diskontinuitas)"""
-    x, y, w, h, ink, mut = _area(c, x, y, w, h, b); lb = b.get("labels", ["di dalam", "di luar"]); r = random.Random(b.get("seed", 9))
+    x, y, w, h, ink, mut = _area(c, x, y, w, h, b); lb = b.get("labels", ["inside", "outside"]); r = random.Random(b.get("seed", 9))
     top, hh = y + .34, h - .8
     for i, (n, num) in enumerate(zip(lb, b.get("jumlah", [26, 50]))):
         px = x + i * w / 2; k = col(c, i)
@@ -76,7 +76,7 @@ def cv_spasial(c, x, y, w, h, b):
         a, d = r.random(), r.random()
         if (a - .5) ** 2 / .27 + (d - .5) ** 2 / .25 < 1: pts.append((a, d))
     gw = (w - .3) / 2
-    for m, t in enumerate(b.get("judul", ["Pembagian acak", "Pembagian spasial"])):
+    for m, t in enumerate(b.get("judul", ["Random split", "Spatial split"])):
         px = x + m * (gw + .3)
         c.text(px, y, gw, .28, t, 11.5, col(c, 1 - m), True, True)
         c.rect(px, y + .36, gw, h - .36, fill=mix(c.t["bg"], ink, .05), r=.1)

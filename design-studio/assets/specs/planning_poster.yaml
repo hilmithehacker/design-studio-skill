@@ -1,0 +1,126 @@
+# All figures and places are fictional sample data.
+theme: studio-prisma
+size: A1
+org: Regional Studio (sample)
+pages:
+- layout: poster
+  title: 20-Year Coastal District Plan
+  subtitle: Analysis, concept and program on one sheet
+  team: 'Studio Team
+
+    Member 1 · Member 2 · Member 3
+
+    Member 4 · Member 5'
+  source: 'Source: sample. All data and boundaries on this poster are fictional.'
+  grid: [12, 16]
+  blocks:
+  - type: chart
+    at: [0, 0, 3, 3]
+    style: card
+    title: Land capability
+    icon: layers
+    kind: donut
+    categories: [High, Medium, Low]
+    values: [21, 58, 21]
+    center: Class
+  - type: progress
+    at: [0, 3, 3, 3]
+    title: Facilities and utilities
+    icon: school
+    items:
+    - [Drinking water, 68, droplets]
+    - [Drainage, 41, waves]
+    - [School, 83, school]
+    - [Clinics, 57, hospital]
+  - type: chart
+    at: [3, 0, 3, 3]
+    title: Population projection (thousand)
+    icon: users
+    kind: bar
+    categories: ['2026', '2031', '2036', '2041', '2046']
+    values: [1093, 1190, 1295, 1402, 1517]
+    highlight: 4
+  - type: items
+    at: [3, 3, 3, 3]
+    title: Institutions
+    icon: landmark
+    items:
+    - [Planning in place, Documents available, check]
+    - [Sector coordination, Agencies work apart, triangle-alert]
+    - [Tight budget, Needs blended finance, wallet]
+  - type: map
+    at: [6, 0, 6, 6]
+    title: Spatial pattern findings
+    icon: map
+    geojson: fictional_region.geojson
+    legend: Risk index
+    unit: ''
+    callouts:
+    - [Vil. U, Highest risk]
+    - [Vil. H, Service hub]
+  - type: text
+    at: [0, 6, 6, 2]
+    style: tint
+    title: Strengths
+    icon: sprout
+    lead: Productive land and regional access
+    body: Main roads, a jetty and active fishponds give the local economy a starting base.
+    deco: waves
+  - type: text
+    at: [6, 6, 6, 2]
+    style: dark
+    title: Problems
+    icon: triangle-alert
+    lead: Flooding, service gaps and limited funds
+    body: All three hit hardest in the north, where density is highest.
+    deco: rings
+  - type: house
+    at: [0, 8, 8, 5]
+    title: Concept, goals and policy
+    icon: lightbulb
+    vision: A resilient, livable coast
+    mission: Affordable basic services and growth within land capacity
+    base: 'Basis: land capacity · risk reduction · links between centers'
+    pillars:
+    - [Economy, Local business grows, briefcase]
+    - [Resilience, Land use follows risk, shield]
+    - [Services, Equal basic access, users]
+    - [Center, Clear activity hierarchy, network]
+    - [Mobility, Connected hubs, bus]
+  - type: iso
+    at: [8, 8, 4, 5]
+    title: Plan illustration
+    icon: building-2
+    water: true
+    n: 6
+  - type: gantt
+    at: [0, 13, 5, 3]
+    title: Indicative program
+    icon: calendar
+    periods: [I, II, III, IV]
+    rows:
+    - [Polder, 1, 2]
+    - [Mangroves, 1, 3]
+    - [Housing, 2, 4]
+    - [Transit, 3, 4]
+  - type: table
+    at: [5, 13, 4, 3]
+    title: Land use plan (ha)
+    icon: ruler
+    widths: [2.2, 1, 1]
+    rows:
+    - [Use, '2026', '2046']
+    - [Protected, '420', '610']
+    - [Housing, '980', '1,050']
+    - [Industry, '310', '390']
+    - [Cultivation, '1,240', '900']
+  - type: stats
+    at: [9, 13, 3, 3]
+    style: accent
+    title: 2046 target
+    icon: target
+    vertical: true
+    items:
+    - [30%, public green space, trees]
+    - [90%, piped water, droplets]
+    - [-70%, flooded area, waves]

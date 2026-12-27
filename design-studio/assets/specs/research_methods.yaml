@@ -1,0 +1,44 @@
+# All figures and places are fictional sample data.
+theme: cobalt-civic
+org: Example Studio
+pages:
+- title: 'Two equal parcels, two prices: exposure makes the difference'
+  grid: [12, 8]
+  blocks:
+  - type: pasangan_risiko
+    at: [0, 0, 7, 5]
+    gap: selisih
+    note: Diagram
+    bukan data: null
+  - type: penampang
+    at: [7, 0, 5, 5]
+    title: Subsidence widens the flooded area
+    note: Not to scale
+  - type: ukur_variabel
+    at: [0, 5, 6, 3]
+    zona: risk zone
+    unit: parcels
+    objek:
+    - [landmark, City center]
+    - [store, Market]
+    - [waves, River]
+  - type: desain_batas
+    at: [6, 5, 6, 3]
+    batas: risk zone boundary
+- title: The model is tested on places it has never seen
+  grid: [12, 8]
+  blocks:
+  - type: tangga_model
+    at: [0, 0, 7, 8]
+    title: Selection order
+    models:
+    - [Linear, straight line, lurus]
+    - [GAM, smooth curve, lengkung]
+    - [Forest, tree average, pohon]
+    - [SVR, kernel margin, kernel]
+    - [Boosting, stepwise, boost]
+  - type: cv_spasial
+    at: [7, 0, 5, 8]
+    box: true
+    style: card
+    note: Illustration

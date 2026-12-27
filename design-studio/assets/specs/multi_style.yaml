@@ -1,0 +1,280 @@
+# All figures and places are fictional sample data.
+theme: pesisir-rob
+org: Example Studio
+pages:
+- layout: cover
+  style: center
+  title: 'A City Ready
+
+    for Water'
+  subtitle: An evidence-based adaptation plan for the coast
+  meta: Sample · fictional data
+- layout: cover
+  style: right
+  title: 'Reshaping the
+
+    Waterfront'
+  subtitle: Development direction for coastal housing
+  meta: Sample · fictional data
+  scene: coast
+- layout: cover
+  style: masthead
+  title: When floods become routine
+  subtitle: What the data says about the hardest-hit areas
+  meta: Sample · fictional data
+  masthead: City Space
+  teasers: [Risk map by village, Root causes of service gaps, Three policy options]
+- layout: cover
+  style: typo
+  title: 'A Coast That
+
+    Holds'
+  subtitle: From map to decision
+  meta: Sample · fictional data
+  word: COAST
+- layout: cover
+  style: band
+  title: Integrated Coastal District
+  subtitle: A phased masterplan for homes and livelihoods
+  meta: Sample · fictional data
+  align: center
+- layout: cover
+  style: mapart
+  title: 'Urban Vulnerability
+
+    Atlas'
+  subtitle: A map series for planners
+  meta: Sample · fictional data
+  align: right
+- layout: bento
+  gaya: clean
+  title: Risk concentrates in a handful of villages
+  grid: [12, 6]
+  blocks:
+  - at: [0, 0, 12, 6]
+    type: storymap
+    geojson: sample_villages.geojson
+    value: risiko
+    name: nama
+    label: Risk score
+    unit: poin
+    top: 3
+  takeaway: Start with the top-scoring villages, then extend along the flood corridor.
+  source: 'Source: fictional sample data'
+- layout: bento
+  gaya: editorial
+  title: The symptom is flooding; the cause runs much deeper
+  grid: [12, 6]
+  blocks:
+  - at: [0, 0, 6, 6]
+    type: iceberg
+    title: The problem iceberg
+    above: [Flooded main road, Business comes to a halt, Skin disease rises]
+    below: [Groundwater-driven subsidence, Drains without maintenance, Plans not yet adaptive, Agency data kept apart]
+  - at: [6, 0, 6, 6]
+    type: fishbone
+    title: Cause-and-effect diagram
+    effect: Recurring tidal flood
+    bones:
+    - - Nature
+      - [High tides, Rainfall]
+    - - Land
+      - [Land conversion, Subsidence]
+    - - Infrastructure
+      - [Too few pumps, Siltation]
+    - - Institutions
+      - [Coordination, Budget]
+- layout: bento
+  gaya: panel
+  title: Four approaches have to move together
+  grid: [12, 6]
+  blocks:
+  - at: [0, 0, 6, 3]
+    type: venn
+    title: Where solutions meet
+    sets:
+    - [Physical, 'Sea wall, pumps, drains']
+    - [Social, Community alert groups]
+    - [Ecology, Mangrove belt]
+    center: Resilient
+  - at: [6, 0, 6, 3]
+    type: flywheel
+    title: Improvement wheel
+    center: Cycle
+    steps:
+    - [Monitor, Sensors and citizen reports]
+    - [Analysis, Updated risk map]
+    - [Act, Priority programs]
+    - [Review, Measure impact]
+  - at: [0, 3, 12, 3]
+    type: swimlane
+    title: Early warning flow
+    lanes: [Residents, Village office, Disaster Agency]
+    steps:
+    - [0, 0, Report flooding]
+    - [1, 1, Verify]
+    - [2, 2, Risk analysis]
+    - [2, 3, Issue warning]
+    - [1, 4, Spread it]
+    - [0, 5, Evacuate]
+  subtitle: None is enough on its own.
+  points: [Protect the most exposed first, Involve residents from monitoring on, Measure results every high-tide season]
+  stat: ['4', interlocking approaches]
+- layout: bento
+  gaya: blok
+  title: Policy options and where they rank
+  grid: [12, 6]
+  blocks:
+  - at: [0, 0, 5, 6]
+    type: matrix2x2
+    title: Priority matrix
+    axes: [Ease of delivery, Impact]
+    quads:
+    - [Major projects, Phase them in]
+    - [Do first, 'Fast, high impact']
+    - [Defer, Low value]
+    - [Supporting, If budget remains]
+    points:
+    - [Pumps, 78, 82]
+    - [Sea wall, 25, 88]
+    - [Mangroves, 66, 64]
+    - [Relocation, 14, 52]
+    - [Education, 85, 38]
+  - at: [5, 0, 7, 3]
+    type: beforeafter
+    title: The change we want
+    rows:
+    - [Drainage, Cleaned when floods hit, Routine schedule and sensors]
+    - [Data, Scattered across agencies, One shared map]
+    - [Residents, Waiting for aid, Helping to monitor]
+  - at: [5, 3, 7, 3]
+    type: journey
+    title: What residents go through
+    stages:
+    - [Warning, 2, Information arrives late]
+    - [Evacuate, 3, Some routes cut off]
+    - [Coping, 2, Clean water scarce]
+    - [Recovery, 3, Aid unevenly shared]
+    - [After, 4, Strong mutual help]
+- layout: bento
+  gaya: swiss
+  title: A stepped path to a resilient district
+  grid: [12, 6]
+  blocks:
+  - at: [0, 0, 7, 4]
+    type: stairs
+    title: Capacity ladder
+    steps:
+    - ['2027', Basics, 'Data, rules and a team', layers]
+    - ['2028', Test, Two pilot villages, target]
+    - ['2029', Scale up, Priority corridor, map]
+    - ['2030', Self-run, Managed by residents, users]
+  - at: [7, 0, 5, 4]
+    type: pyramid
+    title: Intervention hierarchy
+    levels:
+    - [Avoid, Limit building on subsiding land]
+    - [Protect, Sea wall and pumps]
+    - [Accommodate, Stilt houses]
+    - [Restore, Coastal ecosystem]
+  - at: [0, 4, 12, 2]
+    type: chevrons
+    phases:
+    - - Prepare
+      - Months 1–3
+      - [Database]
+    - - Agree
+      - Months 4–6
+      - [Residents' forum]
+    - - Build
+      - Months 7–18
+      - [First projects]
+    - - Maintain
+      - Ongoing
+      - [Fees and schedule]
+  points: [Each step has an entry condition, Yearly review before moving up]
+- layout: bento
+  gaya: majalah
+  title: Data layers and flows that shape risk
+  grid: [12, 6]
+  blocks:
+  - at: [0, 0, 6, 6]
+    type: isostack
+    title: Overlay analysis
+    layers:
+    - [Flooding, Extent and frequency of flooding]
+    - [Population, Density per block]
+    - [Infrastructure, 'Roads, pumps, drains']
+    - [Land use, 'Housing, ponds, industry']
+  - at: [6, 0, 6, 6]
+    type: flowmap
+    title: Daily commuter flow (thousand)
+    geojson: sample_villages.geojson
+    nodes:
+      North: [110.3592, -6.9375]
+      Center: [110.4024, -6.9926]
+      East: [110.4803, -6.9673]
+      South: [110.3635, -7.0387]
+    flows:
+    - [North, Center, 18]
+    - [East, Center, 11]
+    - [South, Center, 7]
+    - [North, East, 4]
+- layout: bento
+  gaya: garis
+  title: Three indicators, three different patterns
+  grid: [12, 6]
+  blocks:
+  - at: [0, 0, 12, 6]
+    type: multiples
+    geojson: sample_villages.geojson
+    name: nama
+    fields:
+    - [risiko, Risk score]
+    - [layanan, Service coverage (%)]
+    - [padat, Density (people/ha)]
+  takeaway: 'One map cannot set priorities: read all three together.'
+- layout: bento
+  gaya: kaca
+  title: The waterfront we want to shape
+  grid: [12, 6]
+  blocks:
+  - at: [0, 0, 8, 4]
+    type: scene
+    title: Waterfront sketch
+    kind: coast
+    caption: Homes, mangroves and boats share the shore
+  - at: [8, 0, 4, 4]
+    type: items
+    title: Design principles
+    items:
+    - [Room for water, Retention ponds double as public space]
+    - [Raised homes, Flood-safe ground floors]
+    - [Continuous access, Linked evacuation routes]
+  - at: [0, 4, 4, 2]
+    type: scene
+    kind: streets
+  - at: [4, 4, 4, 2]
+    type: scene
+    kind: hills
+  - at: [8, 4, 4, 2]
+    type: scene
+    kind: city
+- layout: klasik
+  slide:
+    layout: matrix
+    takeaway: Pumps and sea walls both score high; pumps are easier to deliver first.
+    title: Two quick actions sit in the priority quadrant
+    x_axis: Ease
+    y_axis: Impact
+    quadrants: [Major projects, Do first, Defer, Supporting]
+    points:
+    - label: Pumps
+      x: 0.8
+      y: 0.8
+    - label: Sea wall
+      x: 0.25
+      y: 0.85
+    - label: Education
+      x: 0.85
+      y: 0.35

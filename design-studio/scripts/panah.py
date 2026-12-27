@@ -64,7 +64,7 @@ def blok(k, x, y, panjang, lebar, warna, arah="kanan", batang=.58, kepala_=None,
 
 
 def chevron(k, x, y, lebar, tinggi, warna, n=3):
-    """B. Chevron bertingkat, makin pekat ke arah tujuan. (x, y) = kiri tengah."""
+    """B. Stepped chevrons, makin pekat ke arah tujuan. (x, y) = kiri tengah."""
     w = lebar / (n + .7)
     t, h = w * .62, tinggi / 2
     f, o = k.grad(warna[0], warna[1], x, y - h, x + lebar, y + h), ""
@@ -85,7 +85,7 @@ def lengkung(k, x, y1, y2, warna, sisi="kiri", tebal=22, jauh=54):
 
 
 def kerucut(k, sumber, lebar_sumber, tujuan, warna, leher=56):
-    """D. Beberapa sumber bergabung jadi satu panah. sumber = [(cx, y_bawah)], tujuan = (cx, y_ujung)."""
+    """D. Several sources merging jadi satu panah. sumber = [(cx, y_bawah)], tujuan = (cx, y_ujung)."""
     cx, yb = tujuan
     y0 = sumber[0][1]
     ym = y0 + (yb - y0) * .74
@@ -98,7 +98,7 @@ def kerucut(k, sumber, lebar_sumber, tujuan, warna, leher=56):
 
 
 def rantai(k, x, y, lebar, tinggi, daftar_warna, gigi=28):
-    """E. Rantai chevron sebagai kotak proses. daftar_warna = [(c1,c2), ...]; teks ditaruh di atasnya."""
+    """E. Chevron chain sebagai kotak proses. daftar_warna = [(c1,c2), ...]; teks ditaruh di atasnya."""
     n = len(daftar_warna)
     w, o = (lebar - gigi) / n, ""
     for i, (c1, c2) in enumerate(daftar_warna):
@@ -110,7 +110,7 @@ def rantai(k, x, y, lebar, tinggi, daftar_warna, gigi=28):
 
 
 def simpul(k, cx, cy, warna, r=24):
-    """F. Simpul bulat di sambungan dua kartu bertumpuk."""
+    """F. Round nodes di sambungan dua kartu bertumpuk."""
     f = k.grad(warna[0], warna[1], cx - r, cy - r, cx + r, cy + r)
     return (f"<circle cx='{cx}' cy='{cy}' r='{r+6}' fill='#fff' opacity='.92'/><circle cx='{cx}' cy='{cy}' r='{r}' fill='{f}' {BAYANG}/>"
             + _garis(f"M{cx-r*.45} {cy-r*.18}L{cx} {cy+r*.28}L{cx+r*.45} {cy-r*.18}", "#fff", r * .2, "stroke-linecap='round'"))
@@ -149,7 +149,7 @@ def cabang(k, x0, cy, tujuan, daftar_warna, warna_pangkal, tebal=18):
 
 
 def busur(k, cx, cy, r, daftar_warna, tebal=30, celah=32):
-    """K. Busur melingkar. Hanya untuk hubungan yang memang timbal balik atau berulang."""
+    """K. Circular arcs. Hanya untuk hubungan yang memang timbal balik atau berulang."""
     o, n = "", len(daftar_warna)
     for i, (c1, c2) in enumerate(daftar_warna):
         a0 = -84 + i * 360 / n
@@ -176,7 +176,7 @@ def tangga(k, x, y_dasar, lebar, tinggi, daftar_warna, warna_panah):
 
 
 def jalan(k, x0, x1, ys, warna, tebal=26, awal=None, akhir=None):
-    """M. Jalan berkelok melewati baris di ketinggian ys."""
+    """M. Winding road melewati baris di ketinggian ys."""
     d, kanan = f"M{x0 if awal is None else awal} {ys[0]}", True
     for a, b in zip(ys, ys[1:]):
         x, ext = (x1, (b - a) / 2) if kanan else (x0, -(b - a) / 2)
@@ -190,7 +190,7 @@ def jalan(k, x0, x1, ys, warna, tebal=26, awal=None, akhir=None):
 
 
 def pita_tahapan(k, x, y, lebar, tinggi, daftar_warna):
-    """N. Satu baris proses bersegmen dengan kepala panah di segmen terakhir."""
+    """N. A one-line process bersegmen dengan kepala panah di segmen terakhir."""
     n, o = len(daftar_warna), ""
     w = lebar / n
     for i, (c1, c2) in enumerate(daftar_warna):
@@ -246,21 +246,21 @@ def _gelap(k, x, y, w, h): return k.grad(N, B, x, y, x + w, y + h)
 
 
 def _A(k):
-    return (_box(14, 30, 104, 44, "Faktor 1") + _box(14, 96, 104, 44, "Faktor 2") + _box(14, 162, 104, 44, "Faktor 3")
-            + blok(k, 134, 118, 90, 184, (C, B)) + _box(238, 30, 116, 176, "Inti", _gelap(k, 238, 30, 116, 176), "#fff"))
+    return (_box(14, 30, 104, 44, "Factor 1") + _box(14, 96, 104, 44, "Factor 2") + _box(14, 162, 104, 44, "Factor 3")
+            + blok(k, 134, 118, 90, 184, (C, B)) + _box(238, 30, 116, 176, "Core", _gelap(k, 238, 30, 116, 176), "#fff"))
 
 
-def _B(k): return _box(18, 78, 104, 80, "Asal", _gelap(k, 18, 78, 104, 80), "#fff") + chevron(k, 140, 118, 122, 132, (C, B)) + _box(276, 30, 80, 176, "Hasil")
+def _B(k): return _box(18, 78, 104, 80, "Origin", _gelap(k, 18, 78, 104, 80), "#fff") + chevron(k, 140, 118, 122, 132, (C, B)) + _box(276, 30, 80, 176, "Result")
 
 
 def _C(k):
-    o = "".join(_box(70, 14 + i*76, 230, 58, f"Langkah {i+1}", k.grad(a, b, 70, 0, 300, 0), "#fff") for i, (a, b) in enumerate(TIGA))
+    o = "".join(_box(70, 14 + i*76, 230, 58, f"Step {i+1}", k.grad(a, b, 70, 0, 300, 0), "#fff") for i, (a, b) in enumerate(TIGA))
     return o + lengkung(k, 70, 44, 116, (N, B), "kiri", 20, 48) + lengkung(k, 300, 120, 192, (B, K), "kanan", 20, 48)
 
 
 def _D(k):
-    o = "".join(_box(14 + i*120, 6, 100, 54, f"Sumber {i+1}") for i in range(3))
-    return o + kerucut(k, [(64, 62), (184, 62), (304, 62)], 80, (184, 178), (C, N)) + _box(24, 186, 320, 46, "Gabungan", _gelap(k, 24, 186, 320, 46), "#fff")
+    o = "".join(_box(14 + i*120, 6, 100, 54, f"Source {i+1}") for i in range(3))
+    return o + kerucut(k, [(64, 62), (184, 62), (304, 62)], 80, (184, 178), (C, N)) + _box(24, 186, 320, 46, "Combined", _gelap(k, 24, 186, 320, 46), "#fff")
 
 
 def _E(k):
@@ -269,38 +269,38 @@ def _E(k):
 
 
 def _F(k):
-    o = "".join(_box(34, 8 + i*82, 300, 58, s) for i, s in enumerate(["Kondisi", "Hambatan", "Dampak"]))
+    o = "".join(_box(34, 8 + i*82, 300, 58, s) for i, s in enumerate(["Condition", "Barrier", "Impact"]))
     return o + simpul(k, 184, 78, (N, B), 23) + simpul(k, 184, 160, (B, K), 23)
 
 
 def _G(k):
-    return (_box(14, 8, 340, 54, "Luas") + corong(k, 184, 66, 112, 320, 132, (C, B)) + _box(108, 116, 152, 44, "Fokus", _gelap(k, 108, 116, 152, 44), "#fff")
-            + corong(k, 184, 164, 210, 132, 320, (B, C)) + _box(14, 214, 340, 22, "", PU) + _t(184, 230, "Turunan", 13, N, 800))
+    return (_box(14, 8, 340, 54, "Broad") + corong(k, 184, 66, 112, 320, 132, (C, B)) + _box(108, 116, 152, 44, "Focus", _gelap(k, 108, 116, 152, 44), "#fff")
+            + corong(k, 184, 164, 210, 132, 320, (B, C)) + _box(14, 214, 340, 22, "", PU) + _t(184, 230, "Derived", 13, N, 800))
 
 
 def _H(k):
     o = tulang(k, 65, 6, 228, (N, K))
     for i, y in enumerate((34, 98, 162)):
-        o += _bulat(65, y, str(i+1)) + _box(120, y - 25, 234, 50, f"Tahap {i+1}")
+        o += _bulat(65, y, str(i+1)) + _box(120, y - 25, 234, 50, f"Stage {i+1}")
     return o
 
 
-def _I(k): return _box(18, 14, 150, 62, "Awal") + _box(200, 162, 150, 62, "Tujuan", _gelap(k, 200, 162, 150, 62), "#fff") + siku(k, 180, 45, 275, 157, (C, N))
+def _I(k): return _box(18, 14, 150, 62, "Start") + _box(200, 162, 150, 62, "Goal", _gelap(k, 200, 162, 150, 62), "#fff") + siku(k, 180, 45, 275, 157, (C, N))
 
 
 def _J(k):
-    o = _box(10, 86, 100, 66, "Induk", _gelap(k, 10, 86, 100, 66), "#fff") + cabang(k, 112, 119, [(228, 44), (228, 120), (228, 196)], [N, B, K], B)
-    return o + "".join(_box(232, 20 + i*76, 126, 48, f"Bagian {i+1}") for i in range(3))
+    o = _box(10, 86, 100, 66, "Parent", _gelap(k, 10, 86, 100, 66), "#fff") + cabang(k, 112, 119, [(228, 44), (228, 120), (228, 196)], [N, B, K], B)
+    return o + "".join(_box(232, 20 + i*76, 126, 48, f"Part {i+1}") for i in range(3))
 
 
 def _K(k):
-    o = busur(k, 184, 118, 86, TIGA) + "<circle cx='184' cy='118' r='52' fill='#fff' " + BAYANG + "/>" + _t(184, 123, "Siklus", 17, N, 800)
-    return o + _t(318, 42, "rencana") + _t(184, 232, "pelaksanaan") + _t(52, 42, "evaluasi")
+    o = busur(k, 184, 118, 86, TIGA) + "<circle cx='184' cy='118' r='52' fill='#fff' " + BAYANG + "/>" + _t(184, 123, "Cycle", 17, N, 800)
+    return o + _t(318, 42, "plan") + _t(184, 232, "deliver") + _t(52, 42, "review")
 
 
 def _L(k):
     o = tangga(k, 18, 226, 324, 168, TIGA, (C, K))
-    return o + "".join(_t(x, y, s, 15, "#fff", 800) for x, y, s in [(69, 186, "Dasar"), (177, 160, "Lanjut"), (285, 134, "Capaian")])
+    return o + "".join(_t(x, y, s, 15, "#fff", 800) for x, y, s in [(69, 186, "Basic"), (177, 160, "Next"), (285, 134, "Outcome")])
 
 
 def _M(k):
@@ -310,32 +310,32 @@ def _M(k):
 
 def _N(k):
     o = pita_tahapan(k, 10, 96, 344, 46, [("#B9DDF5", "#7CC4EC"), ("#54B8E8", B), (B, "#0B4F8C"), (K, K2)])
-    return o + "".join(_t(50 + i*86 - (6 if i == 3 else 0), 125, s, 14, "#fff", 800) for i, s in enumerate(["Data", "Olah", "Uji", "Hasil"]))
+    return o + "".join(_t(50 + i*86 - (6 if i == 3 else 0), 125, s, 14, "#fff", 800) for i, s in enumerate(["Data", "Process", "Test", "Result"]))
 
 
 def _O(k):
-    o = f"<rect x='12' y='20' width='172' height='196' rx='16' fill='{_gelap(k, 12, 20, 172, 196)}'/>" + _t(92, 124, "Masalah", 17, "#fff", 800)
-    return o + _box(184, 20, 172, 196) + _t(276, 124, "Jawaban", 17, N, 800) + takik(k, 184, 20, 216, (N, B))
+    o = f"<rect x='12' y='20' width='172' height='196' rx='16' fill='{_gelap(k, 12, 20, 172, 196)}'/>" + _t(92, 124, "Problem", 17, "#fff", 800)
+    return o + _box(184, 20, 172, 196) + _t(276, 124, "Answer", 17, N, 800) + takik(k, 184, 20, 216, (N, B))
 
 
-def _P(k): return _box(14, 10, 186, 54, "Dasar") + pita_lipat(k, 30, 66, 162, 252, (C, B)) + _box(262, 128, 96, 70, "Hasil", k.grad(K, K2, 262, 128, 358, 198), "#fff")
+def _P(k): return _box(14, 10, 186, 54, "Basic") + pita_lipat(k, 30, 66, 162, 252, (C, B)) + _box(262, 128, 96, 70, "Result", k.grad(K, K2, 262, 128, 358, 198), "#fff")
 
 
 KATALOG = [
-    ("A", "Blok gradasi", "Banyak hal menuju satu inti", _A), ("B", "Chevron bertingkat", "Peralihan besar, terasa bergerak", _B),
-    ("C", "Lengkung samping", "Langkah berurutan bergantian sisi", _C), ("D", "Pita mengerucut", "Beberapa sumber bergabung", _D),
-    ("E", "Rantai chevron", "Panah sekaligus kotak proses", _E), ("F", "Simpul bulat", "Ringkas, di antara kartu bertumpuk", _F),
-    ("G", "Corong", "Menyempit lalu melebar", _G), ("H", "Tulang alur", "Satu panah merangkai semua", _H),
-    ("I", "Siku membulat", "Objek yang tidak sejajar", _I), ("J", "Cabang tiga", "Satu dipecah (sejajar, bukan urutan)", _J),
-    ("K", "Busur melingkar", "Hanya hubungan berulang", _K), ("L", "Tangga naik", "Capaian bertahap", _L),
-    ("M", "Jalan berkelok", "Urutan panjang, jadwal", _M), ("N", "Pita tahapan", "Satu baris proses", _N),
-    ("O", "Takik antarpanel", "Dua panel besar bersambung", _O), ("P", "Pita lipat", "Turun lalu belok kanan", _P),
+    ("A", "Gradient blocks", "Many things into one core", _A), ("B", "Stepped chevrons", "A big shift with motion", _B),
+    ("C", "Side curves", "Sequential steps on alternating sides", _C), ("D", "Tapering ribbons", "Several sources merging", _D),
+    ("E", "Chevron chain", "Arrows that double as process boxes", _E), ("F", "Round nodes", "Compact, between stacked cards", _F),
+    ("G", "Funnel", "Narrows then widens", _G), ("H", "Flow spine", "One arrow ties it together", _H),
+    ("I", "Rounded elbow", "Objects not aligned", _I), ("J", "Three-way branch", "One split into peers, not a sequence", _J),
+    ("K", "Circular arcs", "Repeating relations only", _K), ("L", "Rising steps", "Staged progress", _L),
+    ("M", "Winding road", "Long sequences and schedules", _M), ("N", "Stage ribbon", "A one-line process", _N),
+    ("O", "Panel notch", "Two large joined panels", _O), ("P", "Folded ribbon", "Down then right", _P),
 ]
 
 
 def papan(bagian):
     """bagian 0 = A-H, 1 = I-P; hasil SVG 1600x900."""
-    k, o = Kanvas(), _t(32, 58, "Pilihan bentuk panah: " + ("A-H", "I-P")[bagian], 34, N, 800, "start")
+    k, o = Kanvas(), _t(32, 58, "Arrow shape options: " + ("A-H", "I-P")[bagian], 34, N, 800, "start")
     for i, (h, nama, guna, fn) in enumerate(KATALOG[bagian*8:bagian*8+8]):
         x, y = 32 + (i % 4) * 392, 96 + (i // 4) * 394
         o += f"<rect x='{x}' y='{y}' width='368' height='372' rx='18' fill='#F6FAFD'/><circle cx='{x+32}' cy='{y+32}' r='18' fill='{N}'/>"

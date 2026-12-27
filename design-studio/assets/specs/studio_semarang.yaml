@@ -1,0 +1,203 @@
+# Studio templates (scripts/build_studio.py). Boundaries, satellite image and photos are real;
+# every statistic not derived from the boundaries is ILLUSTRATIVE. Replace with your own data.
+theme: cobalt-civic
+source: "Sample layout. Figures are illustrative."
+pages:
+- template: cover
+  kicker: "Regional profile 2026"
+  title: "Semarang\nbetween land\nand sea"
+  title_lines: 3
+  subtitle: "Where the city grows, where it floods, and what to do first."
+  image: ../examples/s2_semarang.jpg
+  geojson: ../examples/centraljava_adm2.geojson
+  focus_area: "Semarang City"
+  focus_note: "385 km² from boundary geometry"
+  stats:
+    - {value: "35", label: "regencies and cities", trend: [35,35,35,35,35]}
+    - {value: "1.66 M", label: "residents (illustrative)", trend: [1.50,1.55,1.57,1.62,1.66]}
+    - {value: "612 ha", label: "flood-prone (illustrative)", trend: [420,455,500,548,612]}
+  source: "Contains modified Copernicus Sentinel data 2026. Boundaries: BPS via geoBoundaries. Stats marked illustrative are not real."
+- template: map_dashboard
+  kicker: "Area comparison"
+  title: "The capital is small on the map and heavy in demand"
+  subtitle: "Land area of 35 regencies and cities in Central Java"
+  geojson: ../examples/centraljava_adm2.geojson
+  unit: "km²"
+  legend: "Area class (km²)"
+  callouts: [["Semarang City","provincial capital"],["Grobogan","second largest"],["Cilacap","largest"],["Magelang City","smallest"]]
+  kpis:
+    - {icon: users, label: "Residents, capital city", value: "1.66 M", note: "+2.4% a year (illustrative)", trend: [1.38,1.42,1.47,1.50,1.57,1.62,1.66]}
+    - {icon: building-2, label: "Built-up share", value: "58%", note: "up 11 points since 2016 (illustrative)", trend: [47,48,50,52,54,56,58]}
+    - {icon: waves, label: "Flood-prone land", value: "612 ha", note: "mostly northern shore (illustrative)", trend: [420,430,455,480,500,548,612]}
+  rank_title: "Seven largest (km²)"
+  donut: {title: "Land cover, capital (illustrative)", labels: ["Built-up","Green","Water","Other"], values: [58,24,8,10], center: "385", center_label: "km²"}
+  takeaway: "The capital covers one sixth of the area of Cilacap, so growth has to go up and inward."
+  source: "Boundaries: BPS via geoBoundaries (CC BY 3.0 IGO). Areas computed; other figures illustrative."
+- template: trend
+  kicker: "Dynamics"
+  title: "Flood exposure rises faster than protection"
+  subtitle: "Index, 2016 = 40"
+  years: [2016,2018,2020,2022,2024,2026,2028,2030]
+  ymax: 120
+  forecast_from: 5
+  series:
+    - {name: "Exposed assets", values: [40,46,55,61,72,84,96,110]}
+    - {name: "Protection capacity", values: [36,39,42,47,50,54,58,62]}
+  notes:
+    - {at: 2, value: "+38%", text: "exposure since 2016"}
+    - {at: 5, value: "30 pts", text: "protection gap today"}
+  chain_title: "What drives the gap"
+  chain:
+    - {icon: droplets, title: "Groundwater use", text: "Extraction lowers the land a few centimetres each year."}
+    - {icon: waves, title: "Higher tides", text: "Sea water reaches streets that used to stay dry."}
+    - {icon: building-2, title: "Dense shoreline", text: "More homes and industry sit inside the exposed zone."}
+    - {icon: wallet, title: "Thin budget", text: "Pumps and dikes are funded year by year."}
+  gauge: {title: "Drainage coverage", value: 41, label: "of priority blocks", note: "Six in ten blocks still depend on open channels that silt up each rainy season."}
+  minis:
+    - {value: "8.4 cm", label: "land subsidence a year", trend: [5,5.6,6,6.9,7.4,8,8.4]}
+    - {value: "3,180", label: "buildings affected", trend: [1800,2000,2150,2400,2700,2900,3180]}
+    - {value: "Rp1.2 tn", label: "funding need to 2030", trend: [0.4,0.5,0.6,0.7,0.9,1.0,1.2]}
+- template: framework
+  kicker: "Method"
+  title: "From six data sources to three decisions"
+  subtitle: "Analysis framework"
+  heads: ["Inputs","Analysis","Decisions"]
+  inputs:
+    - [satellite, "Satellite imagery", "Sentinel-2, 10 m"]
+    - [mountain, "Elevation", "DEM and subsidence"]
+    - [users, "Population", "Census blocks"]
+    - [banknote, "Land value", "Transaction records"]
+    - [route, "Road network", "Access and service"]
+    - [cloud-rain, "Rain and tide", "Station series"]
+  hubs:
+    - {icon: layers, title: "Hazard mapping", text: "Where water goes, how deep and how often."}
+    - {icon: scale, title: "Exposure and value", text: "Who and what sits in the way."}
+    - {icon: network, title: "Access analysis", text: "Which places lose service first."}
+  outputs:
+    - {icon: map-pinned, title: "Priority zones", text: "Ranked blocks for the first two years.", value: "12 blocks", trend: [3,5,6,9,10,12]}
+    - {icon: coins, title: "Investment package", text: "Phased works with cost and owner.", value: "Rp240 bn", trend: [30,45,55,70,85,100]}
+    - {icon: shield-check, title: "Zoning rules", text: "What may be built, and how.", value: "4 rules", trend: [1,2,2,3,3,4]}
+  steps:
+    - ["Collect", "Open and agency data"]
+    - ["Clean", "Projection, gaps, outliers"]
+    - ["Model", "Hazard, value and access"]
+    - ["Validate", "Field checks and residents"]
+    - ["Decide", "Priorities and budget"]
+- template: layers
+  kicker: "Overlay analysis"
+  title: "Four layers explain where to act first"
+  subtitle: "Sample district, fictional geometry"
+  geojson: fictional_region.geojson
+  layers:
+    - {kind: choropleth, icon: waves, title: "Flood depth", text: "Darker villages flood deeper and longer."}
+    - {kind: points, icon: school, title: "Public facilities", text: "Schools, clinics and pumps at risk."}
+    - {kind: network, icon: route, title: "Road network", text: "Links that cut off whole blocks."}
+    - {kind: base, icon: map, title: "Administrative base", text: "22 villages, the unit of budgeting."}
+  radar:
+    title: "Capacity profile"
+    axes: ["Drainage","Access","Housing","Economy","Green","Readiness"]
+    series:
+      - {name: "North", values: [34,52,40,70,22,30]}
+      - {name: "South", values: [72,80,66,54,68,61]}
+  matrix:
+    title: "Risk score by zone"
+    cols: ["Water","Homes","Roads","Income"]
+    rows: [["North coast",[92,78,66,71]],["Old town",[70,64,48,38]],["East",[58,45,52,44]],["West",[41,36,30,33]],["Hills",[12,18,24,27]]]
+  source: "Fictional district for demonstration."
+- template: flows
+  kicker: "Land-use change"
+  title: "Ponds and paddy fields are turning into built-up land"
+  subtitle: "Hectares, illustrative"
+  categories: ["Paddy field","Fish pond","Built-up","Green space","Water"]
+  years: [2016, 2026]
+  matrix:
+    - [1450,0,560,90,0]
+    - [0,520,310,0,170]
+    - [0,0,2150,0,0]
+    - [40,0,180,620,0]
+    - [0,30,0,0,380]
+  big: {label: "Built-up land gained", value: "+1,050", note: "hectares in ten years, about half from paddy fields"}
+  waterfall:
+    title: "How built-up area grew (ha)"
+    steps: [["2016",2150],["From paddy",560],["From ponds",310],["From green",180],["2026",3200]]
+  takeaway: "Protecting ponds matters twice: they hold water and they are the next land to be built on."
+- template: priority
+  kicker: "Prioritisation"
+  title: "Three actions are both urgent and ready to start"
+  subtitle: "Impact against readiness, bubble size shows cost"
+  xlabel: "Readiness to start"
+  ylabel: "Impact on flood risk"
+  quadrants: ["Prepare now","Start first","Drop or delay","Quick wins"]
+  points:
+    - [Sea wall, 22, 82, 90, false]
+    - [Pump repair, 82, 86, 30, true]
+    - [Channel dredging, 70, 68, 24, true]
+    - [Early warning, 88, 60, 8, true]
+    - [Mangrove belt, 42, 66, 34, false]
+    - [Raised roads, 34, 40, 60, false]
+    - [Rain gardens, 76, 30, 10, false]
+    - [Relocation, 14, 26, 70, false]
+  table_title: "Scoring (1 low to 5 high)"
+  criteria: ["Impact","Ready","Cost","Social"]
+  rows:
+    - [Pump repair,[5,5,4,4]]
+    - [Early warning,[3,5,5,5]]
+    - [Channel dredging,[4,4,4,3]]
+    - [Mangrove belt,[4,2,3,5]]
+    - [Sea wall,[5,1,1,2]]
+    - [Rain gardens,[2,4,4,4]]
+    - [Raised roads,[2,2,2,3]]
+    - [Relocation,[2,1,1,1]]
+  takeaway: "Fund pumps, warning and dredging in year one. Use that time to design the mangrove belt and the sea wall."
+- template: roadmap
+  kicker: "Roadmap"
+  title: "Start cheap and fast, then build the large works"
+  subtitle: "Five stages, 2027 to 2045"
+  milestones:
+    - {year: 2027, icon: wrench, title: "Repair", text: "Pumps, gates and channels"}
+    - {year: 2029, icon: radio-tower, title: "Warn", text: "Tide and rain alerts"}
+    - {year: 2032, icon: trees, title: "Restore", text: "Mangrove and retention"}
+    - {year: 2038, icon: shield, title: "Protect", text: "Integrated sea wall"}
+    - {year: 2045, icon: sprout, title: "Thrive", text: "Mixed, walkable waterfront"}
+  gantt:
+    title: "First five years"
+    years: [2027, 2031]
+    tasks:
+      - ["Design study", 2027, 2027, 0]
+      - ["Pump repair", 2027, 2028, 0]
+      - ["Early warning", 2028, 2029, 1]
+      - ["Channel dredging", 2027, 2030, 1]
+      - ["Mangrove planting", 2029, 2031, 2]
+      - ["Zoning revision", 2028, 2028, 2]
+  budget: {title: "Budget mix", labels: ["Works","Nature","Community","Study"], values: [52,22,16,10], center: "Rp240bn", center_label: "five years"}
+- template: budget
+  kicker: "Financing"
+  title: "Half of the money goes to keeping water out"
+  subtitle: "Five-year package, illustrative"
+  treemap:
+    title: "Allocation by programme"
+    unit: "Rp bn"
+    items: [["Sea and river dikes",78,shield],["Pumps and gates",46,waves],["Drainage network",36,droplets],["Mangrove belt",28,trees],["Housing upgrade",22,house],["Roads",14,route],["Early warning",9,radio-tower],["Studies",7,file-text]]
+  columns:
+    title: "Spending per year (Rp bn)"
+    labels: [2027,2028,2029,2030,2031]
+    series:
+      - {name: "Public", values: [30,38,42,36,28]}
+      - {name: "Partners", values: [6,10,16,18,16]}
+  cycle:
+    title: "Yearly review loop"
+    center: "Every\nyear"
+    steps: [["Monitor","Water level, subsidence, assets"],["Evaluate","What worked, what flooded"],["Adjust","Move budget to weak points"],["Report","Publish results to residents"]]
+- template: photo_story
+  kicker: "Field view"
+  title: "The old town shows what a plan has to work with"
+  geojson: ../examples/centraljava_adm2.geojson
+  locate: "Semarang City"
+  photos:
+    - {src: ../examples/oldtown1.jpg, caption: "Canal edge: housing, drainage and heritage share a few metres.", credit: "Photo: Philip Nalangan, CC BY 4.0", focus: [0.45, 0.5]}
+    - {src: ../examples/blenduk.jpg, caption: "Blenduk Church", credit: "Crisco 1492, CC BY-SA 3.0"}
+    - {src: ../examples/becak.jpg, caption: "Circle photo", credit: "@centraljawa, CC BY-SA 4.0"}
+  notes:
+    - ["Keep the canal open", "It is the main drain. Encroachment narrows it and raises flood depth."]
+    - ["Reuse before rebuilding", "Old shells can carry shops and homes if roofs and drains are repaired."]
+    - ["Make walking the default", "Narrow streets already slow traffic. Shade and kerbs complete the job."]

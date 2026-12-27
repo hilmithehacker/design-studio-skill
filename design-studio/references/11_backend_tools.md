@@ -1,43 +1,43 @@
-# Backend dan aset
+# Backends and assets
 
-## ArtCraft (Windows, bila terpasang)
-| Aplikasi | CLI | Port | Flag |
+## ArtCraft (Windows, if installed)
+| App | CLI | Port | Flag |
 |---|---|---|---|
 | DesignCraft | `C:\Program Files\ArtCraft\DesignCraft\designcraft-cli.exe` | 47804 | `--connect` |
 | DeckCraft | `C:\Program Files\ArtCraft\DeckCraft\deckcraft-cli.exe` | 47803 | `--connect` |
 | FigCraft | `figcraft-cli.exe` | 47800 | `--attach` |
 
-Periksa dulu CLI ada dan aplikasi berjalan; nama alat bisa berubah antarversi, baca daftar tool-nya.
-Jebakan yang sudah diketahui:
-1. Jangan *pipe* Unicode lewat PowerShell; tulis `.jsonl` UTF-8 tanpa BOM lalu alihkan lewat `cmd`:
+Check the CLI exists and the app is running; tool names change between versions, so read the tool list.
+Known traps:
+1. Do not pipe Unicode through PowerShell; write UTF-8 `.jsonl` without BOM and redirect through `cmd`:
 ```powershell
 $enc = New-Object System.Text.UTF8Encoding($false)
 [System.IO.File]::WriteAllText($payload, ($lines -join "`n") + "`n", $enc)
 cmd /c "`"$cli`" mcp --connect 47804 < `"$payload`""
 ```
-2. `text.select` menghitung **byte UTF-8** (`$enc.GetByteCount($s)`).
-3. Set `object.stroke {swatch:"[None]"}` sebelum membuat bentuk; untuk satu bingkai, beri `ids:["$0.id"]` lalu reset.
-4. `place_image` di luar `batch`: urutkan batch latar → `place_image` → batch teks.
-5. `render_page` berindeks 0; render semua halaman dan lihat PNG-nya.
-6. Bayangan halus: `object.dropShadow` angle 135, opacity 7–16, distance 2–6, size 6–16. Sudut lengkung: `object.cornerOptions`.
+2. `text.select` counts **UTF-8 bytes** (`$enc.GetByteCount($s)`).
+3. Set `object.stroke {swatch:"[None]"}` before creating shapes; for one frame pass `ids:["$0.id"]` then reset.
+4. `place_image` outside `batch`: background batch → `place_image` → text batch.
+5. `render_page` is 0-indexed; render all pages and look at the PNGs.
+6. Soft shadow: `object.dropShadow` angle 135, opacity 7–16, distance 2–6, size 6–16. Round corners: `object.cornerOptions`.
 
 ## HTML
-`build_pages.py` memakai CSS `@page`; cetak Chrome: margin None, Background graphics aktif.
+`build_pages.py` uses CSS `@page`; printing from Chrome: margins None, Background graphics on.
 
 ## Canva / Figma / Slides
-Bila konektornya ada dan pengguna memintanya, bawa keputusan yang sama (ghost deck, tema, grid) ke sana.
+If the connector exists and the user asks, carry the same decisions (ghost deck, theme, grid) there.
 
-## Aset (cek lisensi tiap kali)
-| Sumber | Lisensi |
+## Assets (check the licence every time)
+| Source | Licence |
 |---|---|
-| lucide.dev | ISC (bagian turunan Feather: MIT) |
+| lucide.dev | ISC (parts from Feather: MIT) |
 | phosphoricons.com, tabler.io/icons, heroicons.com | MIT |
-| undraw.co | lisensi sendiri: bebas pakai tanpa atribusi; dilarang dikemas ulang atau dipakai melatih AI |
-| storyset.com | paket gratis umumnya wajib atribusi |
-| heropatterns.com | CC BY 4.0 (atribusi) |
-| unsplash.com, pexels.com | lisensi sendiri; hati-hati wajah, merek, properti |
-| commons.wikimedia.org | per berkas; sering wajib atribusi |
-| OpenStreetMap | ODbL; cantumkan "© kontributor OpenStreetMap" |
+| undraw.co | own licence: free without attribution; no repackaging or AI training |
+| storyset.com | free tier usually requires attribution |
+| heropatterns.com | CC BY 4.0 (attribution) |
+| unsplash.com, pexels.com | own licences; care with faces, brands, property |
+| commons.wikimedia.org | per file; often requires attribution |
+| OpenStreetMap | ODbL; credit "© OpenStreetMap contributors" |
 | Google Fonts | OFL/Apache |
 
-Foto buatan AI: beri keterangan ilustrasi; jangan dipakai sebagai bukti kondisi lapangan.
+AI-generated photos: label as illustration; never use as evidence of field conditions.

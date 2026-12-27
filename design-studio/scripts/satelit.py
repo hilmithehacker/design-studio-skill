@@ -17,10 +17,13 @@ def ambil(bbox, keluar, mulai="2024-01-01", awan=8):
                                  {"Content-Type": "application/json"})
     f = json.load(urllib.request.urlopen(req, timeout=60))["features"]
     if not f: raise SystemExit("Tidak ada citra; longgarkan --awan atau --mulai")
-    s = min(f, key=lambda x: x["properties"]["eo:cloud_cover"])
-    with rasterio.open(s["assets"]["visual"]["href"]) as d:
-        jendela = from_bounds(*transform_bounds("EPSG:4326", d.crs, *bbox), d.transform)
-        a = d.read(window=jendela, boundless=True)
+    for s in sorted(f, key=lambda x: x["properties"]["eo:cloud_cover"]):  # skip scenes that only cover part of the bbox
+        with rasterio.open(s["assets"]["visual"]["href"]) as d:
+            jendela = from_bounds(*transform_bounds("EPSG:4326", d.crs, *bbox), d.transform)
+            a = d.read(window=jendela, boundless=True)
+        if (a.max(axis=0) == 0).mean() < .01: break
+    else: raise SystemExit("No scene covers the whole bbox; shrink it or relax --awan")
+    if True:
         meta = {"id": s["id"], "tanggal": s["properties"]["datetime"][:10], "awan": s["properties"]["eo:cloud_cover"],
                 "crs": str(d.crs), "transform": list(d.window_transform(jendela))[:6]}
     im = np.clip(np.moveaxis(a, 0, 2) / 255.0, 0, 1) ** .85

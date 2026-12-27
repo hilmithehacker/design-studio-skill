@@ -1,0 +1,21 @@
+# A1 poster with real photos, imagery and boundaries. Credits: ../examples/credits.json
+theme: atlas-planner
+look: soft
+size: A1
+org: design-studio example
+pages:
+- layout: poster
+  title: "Reading Semarang from the air and the street"
+  subtitle: "Area profile on one sheet · imagery, boundaries and field photos"
+  grid: [12, 16]
+  team: "Example poster\nAdvice shown is illustrative"
+  source: "Contains modified Copernicus Sentinel data 2026. Boundaries: BPS / WFP / OCHA via geoBoundaries (CC BY 3.0 IGO). Photos: Philip Nalangan (CC BY 4.0), Crisco 1492 and Midori (CC BY-SA 3.0), @centraljawa (CC BY-SA 4.0)."
+  blocks:
+  - {type: photo, at: [0,0,12,5], src: ../examples/s2_semarang.jpg, caption: "Sentinel-2, 14 October 2026: northern Semarang, harbour, airport and canal network"}
+  - {type: photo, at: [0,5,4,3], src: ../examples/oldtown1.jpg, caption: "Old Town canal"}
+  - {type: photo, at: [4,5,4,3], src: ../examples/blenduk.jpg, caption: "Blenduk Church"}
+  - {type: photo, at: [8,5,4,3], src: ../examples/tugu.jpg, caption: "Tugu Muda"}
+  - {type: map, at: [0,8,8,5], title: "District area across Central Java", geojson: ../examples/centraljava_adm2.geojson, legend: "Area (km²)", unit: "km²", labels: false, callouts: [["Semarang City","Provincial capital"],["Cilacap","Largest"]]}
+  - {type: chart, at: [8,8,4,5], kind: barh, title: "Six largest (km²)", categories: ["Cilacap","Grobogan","Blora","Wonogiri","Brebes","Pati"], values: [2348,2029,1947,1922,1756,1580], highlight: 0}
+  - {type: photo, at: [0,13,5,3], src: ../examples/becak.jpg, caption: "Heritage street"}
+  - {type: items, at: [5,13,7,3], title: "Three questions for a studio team", cols: 1, items: [["Where does water collect?","Overlay canals, elevation and complaints","waves"],["Who walks here?","Count at peak hours before redesigning","map-pin"],["What can be reused?","Survey building condition first","building-2"]]}

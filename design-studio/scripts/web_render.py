@@ -97,19 +97,19 @@ def _pptx(bg, teks, ukuran, path):
         s.shapes.add_picture(str(img), 0, 0, pr.slide_width, pr.slide_height)
         for b in blok:
             if not b["lines"]: continue
-            al = {"center": PP_ALIGN.CENTER, "right": PP_ALIGN.RIGHT, "end": PP_ALIGN.RIGHT}.get(b["align"], PP_ALIGN.LEFT)
+            al = {"center": PP_ALIGN.CENTER, "right": PP_ALIGN.RIGHT, "end": PP_ALIGN.RIGHT, "justify": PP_ALIGN.DISTRIBUTE}.get(b["align"], PP_ALIGN.LEFT)
             top = b["lines"][0]["top"]; kiri = min(l["left"] for l in b["lines"]); kanan = max(l["right"] for l in b["lines"])
             lebih = (kanan - kiri) * .08 + 8
             if al == PP_ALIGN.CENTER: kiri, kanan = kiri - lebih, kanan + lebih
             elif al == PP_ALIGN.RIGHT: kiri -= lebih * 2
-            else: kanan += lebih * 2
+            elif al != PP_ALIGN.DISTRIBUTE: kanan += lebih * 2
             tinggi = b["lines"][-1]["bottom"] - top
             tb = s.shapes.add_textbox(E(kiri), E(top), E(kanan - kiri), E(tinggi)); tf = tb.text_frame
             tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0; tf.word_wrap = True
             jarak = ((b["lines"][1]["top"] - top) if len(b["lines"]) > 1 else None)
             for i, ln in enumerate(b["lines"]):
                 p = tf.paragraphs[0] if i == 0 else tf.add_paragraph(); p.alignment = al
-                if jarak: p.line_spacing = Pt(pt(jarak))
+                if jarak and jarak > 0: p.line_spacing = Pt(pt(jarak))
                 for k, r in enumerate(ln["runs"]):
                     run = p.add_run(); run.text = r["s"].rstrip() if k == len(ln["runs"]) - 1 else r["s"]
                     f = run.font; f.size = Pt(round(pt(r["size"]) * 2) / 2); f.name = r["font"]
@@ -130,6 +130,8 @@ def render(pages, folder, scale=2, pptx=None, nama="hal"):
             pg = br.new_page(viewport={"width": w, "height": hh}, device_scale_factor=scale)
             pg.set_content(h, wait_until="load"); pg.evaluate("document.fonts.ready")
             f = d / f"{nama}-{i}.png"; pg.screenshot(path=str(f)); png.append(f)
+            fill = pg.evaluate("(document.getElementById('ttl')||{dataset:{}}).dataset.fill||''")
+            if fill and float(fill) > 1.1: print(f"hal {i}: judul perlu diringkas (spasi huruf {fill}px)")
             blok = pg.evaluate(JS_TEKS); temuan += [f"hal {i}: {t}" for t in cek(blok, w, hh)]
             if pptx:
                 pg.add_style_tag(content=".t,.t *{color:transparent!important;text-shadow:none!important;-webkit-text-fill-color:transparent!important}")

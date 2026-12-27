@@ -111,7 +111,7 @@ def toc(c, p, doc):
     orn.burst(c, sw - .9 * k, H - .9 * k, .7 * k, mix(t["dark"], on, .25), 32)
     c.text(.45 * k, H * .71, sw - 2.0 * k, H * .24, p.get("lead", ""), 17, on, True, True, min_size=10)
     x = sw + .5 * k; w = W - x - .55 * k
-    c.text(x, .5 * k, w, .8 * k, p.get("title", "Daftar Isi"), 34, t["ink"], True, True)
+    c.text(x, .5 * k, w, .8 * k, p.get("title", "Contents"), 34, t["ink"], True, True)
     it = p["items"]; rh = (H - 1.9 * k) / len(it)
     for i, (name, page, *desc) in enumerate(it):
         y = 1.5 * k + i * rh
@@ -146,15 +146,15 @@ def place(c, p, area):
         mir = str(p.get("mirror", ""))
         if "x" in mir: cx = cols - cx - bw
         if "y" in mir: cy = rows - cy - bh
-        if cx < 0 or cy < 0 or cx + bw > cols or cy + bh > rows: raise SystemExit(f"hal {c.page}: blok {n} ({b['type']}) keluar grid")
+        if cx < 0 or cy < 0 or cx + bw > cols or cy + bh > rows: raise SystemExit(f"page {c.page}: block {n} ({b['type']}) keluar grid")
         for i in range(cx, cx + bw):
             for j in range(cy, cy + bh):
-                if (i, j) in used: raise SystemExit(f"hal {c.page}: blok {n} ({b['type']}) menabrak blok {used[i, j]}")
+                if (i, j) in used: raise SystemExit(f"page {c.page}: block {n} ({b['type']}) overlaps block {used[i, j]}")
                 used[i, j] = n
-        if b["type"] not in blocks.REGISTRY: raise SystemExit(f"tipe blok tidak dikenal: {b['type']}")
+        if b["type"] not in blocks.REGISTRY: raise SystemExit(f"unknown block type: {b['type']}")
         blocks.REGISTRY[b["type"]](c, x0 + cx * (cw + g), y0 + cy * (rh + g), bw * cw + (bw - 1) * g, bh * rh + (bh - 1) * g, b)
     fill = len(used) / (cols * rows)
-    if fill < .8: c.warn.append(f"halaman {c.page} baru terisi {fill:.0%} grid")
+    if fill < .8: c.warn.append(f"page {c.page}: only {fill:.0%} of the grid is filled")
 
 def bento(c, p, doc):
     t, W, H, k = c.t, c.W, c.H, c.k
@@ -171,8 +171,7 @@ def bento(c, p, doc):
             orn.burst(c, W - .75 * k, hh * .5, .48 * k, mix(t["dark"], t["highlight"], .65), 28)
             tx, ink, mut, ty = m, on, mix(on, t["dark"], .15), .14 * k
         else:
-            hh = 1.12 * k; ink, mut, ty, tx = t["ink"], t["muted"], .2 * k, m + .16 * k
-            c.rect(m, .24 * k, .07 * k, .72 * k, fill=t["accent"])
+            hh = 1.12 * k; ink, mut, ty, tx = t["ink"], t["muted"], .2 * k, m
             orn.chevrons(c, W - m - .55 * k, .3 * k, .2 * k, t["accent"])
         tw = W - tx - m - 1.3 * k
         if p.get("kicker"): c.text(tx, ty, tw, .2 * k, p["kicker"].upper(), 9.5, t["highlight"] if head == "band" else t["accent"], True, track=1.2)
@@ -237,7 +236,7 @@ def main():
         PAGES[lay](c, p, doc)
         if p.get("notes"): c.slide.notes_slide.notes_text_frame.text = p["notes"]
     c.save(a.out)
-    print(f"{a.out}: {c.page} halaman, tema {t['id']}")
-    for w in c.warn: print("  CEK:", w)
+    print(f"{a.out}: {c.page} pages, theme {t['id']}")
+    for w in c.warn: print("  CHECK:", w)
 
 if __name__ == "__main__": main()

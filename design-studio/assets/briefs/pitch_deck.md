@@ -1,8 +1,8 @@
 # Brief: pitch deck
-- Produk & pengguna:
-- Masalah (bukti):
-- Traksi (angka asli):
-- Model bisnis, pasar (cara hitung):
-- Tim:
-- Dana yang dicari & penggunaannya:
-Default: 11 halaman, venture-electric. Tanpa data → tulis [data], jangan dikira-kira.
+- Product and users:
+- Problem (evidence):
+- Traction (real figures):
+- Business model, market (how calculated):
+- Team:
+- Funding sought and use:
+Default: 11 pages, venture-electric. No data → write [data], do not guess.

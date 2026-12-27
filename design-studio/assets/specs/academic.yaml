@@ -1,0 +1,35 @@
+# All figures and places are fictional sample data.
+theme: cobalt-civic
+org: Example University
+unit: Example Study Program · Faculty of Engineering
+head: akademik
+pages:
+- layout: cover
+  style: bersih
+  kicker: Research Proposal Seminar
+  title: The Official Research Title, Written in Full Without Cuts or Slogans
+  people:
+  - [Prepared by, Student Name, ID 000000]
+  - [Supervisor, Supervisor Name, 'City, Month 2026']
+- title: Hedonic price framework
+  kicker: Chapter II · Literature review
+  subtitle: Price depends on the property, its location and environmental quality
+  source: Concept diagram
+  grid: [12, 8]
+  blocks:
+  - type: input_inti
+    at: [0, 0, 12, 8]
+    inti: [land price, ln P, per m²]
+    kiri:
+      huruf: S
+      judul: Parcel attributes
+      items: [Parcel area, Shape, Frontage]
+    kanan:
+      huruf: N
+      judul: Location
+      items: [City center, Market, Arterial road, School, Healthcare, River]
+    bawah:
+      huruf: Q
+      judul: Environmental hazards
+      sorot: true
+      items: [Flooding, Elevation, Subsidence, Landslides]

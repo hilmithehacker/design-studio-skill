@@ -144,7 +144,7 @@ class Canvas:
     def icon(self, name, x, y, s, color, lw=None):
         polys = ICONS.get(name)
         if not polys:
-            self.warn.append(f"ikon '{name}' tidak ada (hal {self.page})"); polys = ICONS["circle-check"]
+            self.warn.append(f"icon '{name}' not found (page {self.page})"); polys = ICONS["circle-check"]
         lw = lw or max(.75, s * 72 / 14)
         with self.group():
             for p in polys:
@@ -167,7 +167,7 @@ class Canvas:
             widest = max(measure(l, fam, size, bold) + track * len(l) / 72 for l in lines)
             if len(lines) * size * spacing * 1.2 / 72 <= h + .03 and widest <= w: break
             if size <= lo:
-                self.warn.append(f"teks tidak muat (hal {self.page}): {s[:50]!r}"); break
+                self.warn.append(f"text does not fit (page {self.page}): {s[:50]!r}"); break
             size = max(lo, size - .5)
         tb = self.sh.add_textbox(*(int(v * EMU) for v in (x, y, w, h)))
         tf = tb.text_frame; tf.word_wrap = True; tf.auto_size = None

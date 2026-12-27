@@ -79,6 +79,6 @@ def scene(c, x, y, w, h, b):
     x, y, w, h, ink, mut = panel(c, x, y, w, h, b)
     cap = .24 * c.k if b.get("caption") else 0
     draw(c, x, y, w, h - cap, b.get("kind", "coast"), b.get("seed", 3))
-    if cap: c.text(x, y + h - cap + .03, w, cap - .03, b["caption"] + " (ilustrasi)", 9, mut)
+    if cap: c.text(x, y + h - cap + .03, w, cap - .03, b["caption"] + " (illustration)", 9, mut)
 
 REGISTRY["scene"] = scene

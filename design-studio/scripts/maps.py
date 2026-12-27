@@ -68,7 +68,7 @@ def sitemap(c, x, y, w, h, b):
             c.text(bx + .1, ry, .62 * k, .24 * k, v, 13, c.t["accent"], True, True, valign="m", min_size=9)
             c.text(bx + .76 * k, ry, cw - .82 * k, .24 * k, lab, 9, "#48536A", valign="m", min_size=8)
     lx = x + mw + .14; yy = y + .05
-    c.text(lx, yy, leg - .16, .26 * k, b.get("legend", "Legenda"), 10.5, ink, True); yy += .34 * k
+    c.text(lx, yy, leg - .16, .26 * k, b.get("legend", "Legend"), 10.5, ink, True); yy += .34 * k
     for kind, color, lab in legend:
         if kind == "line": c.rect(lx, yy + .07 * k, .28 * k, .05 * k, fill=color)
         elif kind == "point": c.oval(lx + .14 * k, yy + .09 * k, .07 * k, fill=color)
@@ -76,10 +76,10 @@ def sitemap(c, x, y, w, h, b):
         c.text(lx + .36 * k, yy - .02, leg - .5 * k, .24 * k, lab, 9, ink, valign="m", min_size=8); yy += .28 * k
     ny = y + h - .7 * k
     c.poly([(lx + .1 * k, ny), (lx + .2 * k, ny + .3 * k), (lx + .1 * k, ny + .22 * k), (lx, ny + .3 * k)], fill=ink)
-    c.text(lx - .04, ny + .32 * k, .28 * k, .18 * k, "U", 9, ink, True, False, "c", fit=False)
+    c.text(lx - .04, ny + .32 * k, .28 * k, .18 * k, "N", 9, ink, True, False, "c", fit=False)
     if geo:
         kmin = 111.32 / s; L = max([n for n in (.5, 1, 2, 5, 10, 20, 50, 100) if n / kmin <= .9 * k] or [.5]); ln = L / kmin
         c.rect(lx + .42 * k, y + h - .22 * k, ln / 2, .05 * k, fill=ink); c.rect(lx + .42 * k + ln / 2, y + h - .22 * k, ln / 2, .05 * k, fill="#FFFFFF", line=ink)
-        c.text(lx + .42 * k, y + h - .42 * k, ln + .4, .18 * k, f"0 – {L:g} km".replace(".", ","), 9, ink, fit=False)
+        c.text(lx + .42 * k, y + h - .42 * k, ln + .4, .18 * k, f"0 – {L:g} km", 9, ink, fit=False)
 
 REGISTRY["sitemap"] = sitemap

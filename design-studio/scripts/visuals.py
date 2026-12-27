@@ -5,7 +5,7 @@ from canvas import mix, rgb, measure
 import fx, ornaments as orn
 
 def reg(f): REGISTRY[f.__name__.rstrip("_")] = f; return f
-def nf(v): return (f"{v:,.1f}" if v != int(v) else f"{int(v):,}").replace(",", "X").replace(".", ",").replace("X", ".")
+def nf(v): return (f"{v:,.1f}" if v != int(v) else f"{int(v):,}")
 def soft(c, i, t=.16): return mix(c.t["bg"], col(c, i), t)
 
 @reg
@@ -71,7 +71,7 @@ def mosaic(c, x, y, w, h, b):
     for it in b["items"]:
         sw, sh = it.get("span", [1, 1])
         spot = next(((i, j) for j in range(nr) for i in range(nc) if i + sw <= nc and j + sh <= nr and not any((i + a, j + q) in taken for a in range(sw) for q in range(sh))), None)
-        if not spot: c.warn.append(f"petak tidak muat (hal {c.page})"); continue
+        if not spot: c.warn.append(f"tiles do not fit (page {c.page})"); continue
         i, j = spot; taken |= {(i + a, j + q) for a in range(sw) for q in range(sh)}
         px, py, pw, ph = rect(i, j, sw, sh); fill = col(c, it.get("fill", n)); n += 1; fg = on(c, fill)
         c.rect(px, py, pw, ph, fill=fill)
@@ -166,7 +166,7 @@ def dumbbell(c, x, y, w, h, b):
     x, y, w, h, ink, mut = panel(c, x, y, w, h, b); k = c.k; rows = b["rows"]
     vals = [v for r in rows for v in r[1:3]]; lo, hi = b.get("min", 0), b.get("max", max(vals) * 1.08)
     lw = w * .26; hh = .28 * k; rh = (h - hh) / len(rows); X = lambda v: x + lw + (v - lo) / (hi - lo) * (w - lw - .35 * k)
-    for i, nm in enumerate(b.get("names", ["Awal", "Akhir"])):
+    for i, nm in enumerate(b.get("names", ["Start", "End"])):
         ox = x + lw + i * 1.3 * k; c.oval(ox, y + hh / 2, .06 * k, fill=mix(mut, c.t["surface"], .35) if i == 0 else c.t["accent"])
         c.text(ox + .12 * k, y, 1.1 * k, hh, nm, 9, mut, True, valign="m")
     for i, (lab, a, z) in enumerate(rows):
@@ -280,14 +280,14 @@ def scatter(c, x, y, w, h, b):
     for p in pts:
         px, py = P(p[0], p[1]); c.oval(px, py, .06 * k, fill=c.t["accent"], line="#FFFFFF", lw=.75, alpha=.85)
         if len(p) > 2: c.text(px + .08 * k, py - .1 * k, .9 * k, .2 * k, p[2], 9, ink, fit=False)
-    fx.chip(c, gx + gw - 1.7 * k, gy + .05, f"R² = {r2:.2f}".replace(".", ",") + f"  ·  n = {n}", c.t["dark"], on(c, c.t["dark"]))
+    fx.chip(c, gx + gw - 1.7 * k, gy + .05, f"R² = {r2:.2f}" + f"  ·  n = {n}", c.t["dark"], on(c, c.t["dark"]))
     c.text(gx, y + h - .2 * k, gw, .2 * k, f"{b.get('x', 'X')} →   ·   ↑ {b.get('y', 'Y')}", 9, mut, True, False, "c")
 
 @reg
 def popyramid(c, x, y, w, h, b):
     """groups [..] dari muda ke tua, left [..], right [..]"""
     x, y, w, h, ink, mut = panel(c, x, y, w, h, b); k = c.k; g, L, R = b["groups"], b["left"], b["right"]
-    mx = max(L + R); mid = .7 * k; side = (w - mid) / 2; hh = .28 * k; rh = (h - hh) / len(g); names = b.get("names", ["Laki-laki", "Perempuan"])
+    mx = max(L + R); mid = .7 * k; side = (w - mid) / 2; hh = .28 * k; rh = (h - hh) / len(g); names = b.get("names", ["Male", "Female"])
     c.text(x, y, side, hh, names[0], 10, col(c, 0), True, False, "r", "m"); c.text(x + side + mid, y, side, hh, names[1], 10, col(c, 1), True, False, "l", "m")
     for i, lab in enumerate(g):
         ry = y + h - (i + 1) * rh

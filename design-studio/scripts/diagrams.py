@@ -163,7 +163,7 @@ def iceberg(c, x, y, w, h, b):
     c.poly([(cx - iw * .17, wl), (cx - iw * .08, y + h * .14), (cx - iw * .02, y + h * .19), (cx + iw * .05, y + h * .03), (cx + iw * .19, wl)], fill=mix(c.t["bg"], "#1F7FB8", .12), line="#1F7FB8", lw=1.25)
     c.poly([(cx - iw * .17, wl), (cx + iw * .19, wl), (cx + iw * .42, y + h * .58), (cx + iw * .24, y + h * .9), (cx - iw * .06, y + h * .97), (cx - iw * .4, y + h * .72), (cx - iw * .34, y + h * .5)], fill=mix("#1F7FB8", "#0B2A4A", .45))
     orn.waves(c, x, wl - .04, w, .1, "#1F7FB8", 2, .03, 1.5)
-    for lst, y0, y1, lab, color in ((b["above"], y, wl, "Yang tampak (gejala)", ink), (b["below"], wl, y + h, "Yang tersembunyi (akar)", ink)):
+    for lst, y0, y1, lab, color in ((b["above"], y, wl, "What shows (symptoms)", ink), (b["below"], wl, y + h, "What is hidden (roots)", ink)):
         bx = x + w * .62; c.text(bx, y0 + .05, w * .37, .26 * k, lab.upper(), 9.5, c.t["accent"], True, track=1)
         rh = min(.44 * k, (y1 - y0 - .34 * k) / max(len(lst), 1))
         for i, s in enumerate(lst):
@@ -193,7 +193,7 @@ def isostack(c, x, y, w, h, b):
 @reg
 def beforeafter(c, x, y, w, h, b):
     """names [a, z], rows [[aspek, sebelum, sesudah]]"""
-    x, y, w, h, ink, mut = panel(c, x, y, w, h, b); k = c.k; rows = b["rows"]; nm = b.get("names", ["Sekarang", "Usulan"])
+    x, y, w, h, ink, mut = panel(c, x, y, w, h, b); k = c.k; rows = b["rows"]; nm = b.get("names", ["Now", "Proposed"])
     aw = w * .18; cw = (w - aw - .45 * k) / 2; hh = .34 * k; rh = (h - hh) / len(rows)
     X0, X1 = x + aw, x + aw + cw + .45 * k
     for bx, t, f in ((X0, nm[0], mix(c.t["bg"], ink, .5)), (X1, nm[1], c.t["accent"])):

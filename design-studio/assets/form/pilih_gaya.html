@@ -1,4 +1,4 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arah desain</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Design direction</title>
 <style>
 /*FONTS*/
 *{box-sizing:border-box;margin:0;padding:0}
@@ -22,74 +22,74 @@ textarea{width:100%;border:1px solid #CBD5E1;border-radius:12px;padding:11px 13p
 .bebas{border:2px solid #0F172A;background:#0F172A;color:#fff;margin-top:14px}
 #hasil{margin-top:10px;font-family:ui-monospace,monospace;font-size:12px}
 </style></head><body><main>
-<h1>Mau desain seperti apa?</h1>
-<p>Jawab seperlunya. Boleh pilih lebih dari satu atau dikosongkan, sisanya diracik AI.</p>
-<button type="button" class="bebas" id="bebas">Terserah AI, langsung salin</button>
-<h2>Mau buat apa?</h2><div class="baris" id="jenis"></div>
-<h2>Suasana yang disukai<small>boleh dipadukan</small></h2><div class="grid" id="suasana"></div>
-<h2>Nuansa warna<small>boleh lebih dari satu</small></h2><div class="baris" id="warna"></div>
-<h2>Seberapa padat?</h2><div class="baris" id="padat"></div>
-<h2>Ceritakan singkat<small>topik, untuk siapa, warna wajib, hal yang tidak disukai</small></h2>
-<textarea id="catatan" rows="3" aria-label="Catatan"></textarea>
-<button type="button" class="utama" id="salin">Salin, lalu tempel ke chat</button>
-<textarea id="hasil" rows="8" readonly aria-label="Ringkasan"></textarea>
+<h1>What kind of design do you want?</h1>
+<p>Answer only what matters. Pick several or leave blank; the AI mixes the rest.</p>
+<button type="button" class="bebas" id="bebas">Let the AI decide, copy now</button>
+<h2>What are you making?</h2><div class="baris" id="jenis"></div>
+<h2>Mood you like<small>can be combined</small></h2><div class="grid" id="suasana"></div>
+<h2>Color family<small>more than one is fine</small></h2><div class="baris" id="warna"></div>
+<h2>How dense?</h2><div class="baris" id="padat"></div>
+<h2>Tell it briefly<small>topic, audience, required colors, dislikes</small></h2>
+<textarea id="catatan" rows="3" aria-label="Notes"></textarea>
+<button type="button" class="utama" id="salin">Copy, then paste into the chat</button>
+<textarea id="hasil" rows="8" readonly aria-label="Summary"></textarea>
 </main>
 <script>
 /* ---------- pilihan ---------- */
 const P={
-biru_koral:['Biru dan koral','#1746D6','#F4533E','#12A6E9','#0F172A'],teal_oranye:['Teal dan oranye','#0B7A73','#F4631E','#14B8A6','#073B3A'],
-navy_emas:['Navy dan emas','#12305C','#C98A14','#3A6EA5','#0A1D3A'],hijau_tanah:['Hijau dan tanah','#3F6B3A','#B5653A','#8AA864','#27331F'],
-ungu_mint:['Ungu dan mint','#5B3FD0','#0FA57F','#8E6CF0','#1F1646'],mono_merah:['Monokrom merah','#1F2937','#E11D48','#64748B','#111827'],
-laut:['Laut dalam','#075985','#F59E0B','#22D3EE','#082F49'],senja:['Senja','#9D174D','#FB923C','#E11D74','#3B0A24'],
-hutan_lime:['Hutan dan lime','#14532D','#84CC16','#16A34A','#0B2416'],maroon_krem:['Marun dan krem','#7F1D1D','#C2943A','#B45309','#3B1010'],
-kobalt_kuning:['Kobalt dan kuning','#1D35D8','#FFC400','#4F7BFF','#0B1466'],terakota:['Terakota','#A4472C','#2F7A78','#D97745','#3A1E16'],
-plum_peach:['Plum dan peach','#6B2150','#FF9A76','#A8407E','#2D0E22'],slate_cyan:['Slate dan sian','#334155','#06B6D4','#64748B','#0F172A'],
-merah_hitam:['Merah dan hitam','#111111','#E4002B','#555555','#111111'],biru_mint:['Biru dan mint','#2563EB','#10B981','#38BDF8','#0C1E4A'],
-cokelat_biru:['Cokelat dan biru','#5C4033','#3B7DD8','#A1785C','#2B1B12'],pink_navy:['Navy dan merah muda','#1E2A5A','#F0447C','#5468C4','#111936'],
-zamrud_emas:['Zamrud dan emas','#046352','#D4A017','#0D9488','#022C24'],indigo_oranye:['Indigo dan oranye','#3730A3','#F97316','#6366F1','#161244'],
-sendiri:['Warna sendiri','#1746D6','#F4533E','#12A6E9','#0F172A']};
-const HURUF={pjs:['Plus Jakarta','PJS',800],inter:['Inter','Inter',700],poppins:['Poppins','Poppins',700],mont:['Montserrat','Mont',700],grotesk:['Space Grotesk','Grotesk',700],dmsans:['DM Sans','DMSans',700],outfit:['Outfit','Outfit',700],sora:['Sora','Sora',700],manrope:['Manrope','Manrope',700],bebas:['Bebas Neue','Bebas',400],anton:['Anton','Anton',400],oswald:['Oswald','Oswald',700],archivo:['Archivo Black','Archivo',400],fraunces:['Fraunces (serif)','Fraunces',700],playfair:['Playfair (serif)','Playfair',700],dmserif:['DM Serif (serif)','DMSerif',400],lora:['Lora (serif)','Lora',700],caveat:['Tulisan tangan','Caveat',700]};
+biru_koral:['Blue and coral','#1746D6','#F4533E','#12A6E9','#0F172A'],teal_oranye:['Teal and orange','#0B7A73','#F4631E','#14B8A6','#073B3A'],
+navy_emas:['Navy and gold','#12305C','#C98A14','#3A6EA5','#0A1D3A'],hijau_tanah:['Green and earth','#3F6B3A','#B5653A','#8AA864','#27331F'],
+ungu_mint:['Purple and mint','#5B3FD0','#0FA57F','#8E6CF0','#1F1646'],mono_merah:['Mono with red','#1F2937','#E11D48','#64748B','#111827'],
+laut:['Deep sea','#075985','#F59E0B','#22D3EE','#082F49'],senja:['Dusk','#9D174D','#FB923C','#E11D74','#3B0A24'],
+hutan_lime:['Forest and lime','#14532D','#84CC16','#16A34A','#0B2416'],maroon_krem:['Maroon and cream','#7F1D1D','#C2943A','#B45309','#3B1010'],
+kobalt_kuning:['Cobalt and yellow','#1D35D8','#FFC400','#4F7BFF','#0B1466'],terakota:['Terracotta','#A4472C','#2F7A78','#D97745','#3A1E16'],
+plum_peach:['Plum and peach','#6B2150','#FF9A76','#A8407E','#2D0E22'],slate_cyan:['Slate and cyan','#334155','#06B6D4','#64748B','#0F172A'],
+merah_hitam:['Red and black','#111111','#E4002B','#555555','#111111'],biru_mint:['Blue and mint','#2563EB','#10B981','#38BDF8','#0C1E4A'],
+cokelat_biru:['Brown and blue','#5C4033','#3B7DD8','#A1785C','#2B1B12'],pink_navy:['Navy and pink','#1E2A5A','#F0447C','#5468C4','#111936'],
+zamrud_emas:['Emerald and gold','#046352','#D4A017','#0D9488','#022C24'],indigo_oranye:['Indigo and orange','#3730A3','#F97316','#6366F1','#161244'],
+sendiri:['Own colors','#1746D6','#F4533E','#12A6E9','#0F172A']};
+const HURUF={pjs:['Plus Jakarta','PJS',800],inter:['Inter','Inter',700],poppins:['Poppins','Poppins',700],mont:['Montserrat','Mont',700],grotesk:['Space Grotesk','Grotesk',700],dmsans:['DM Sans','DMSans',700],outfit:['Outfit','Outfit',700],sora:['Sora','Sora',700],manrope:['Manrope','Manrope',700],bebas:['Bebas Neue','Bebas',400],anton:['Anton','Anton',400],oswald:['Oswald','Oswald',700],archivo:['Archivo Black','Archivo',400],fraunces:['Fraunces (serif)','Fraunces',700],playfair:['Playfair (serif)','Playfair',700],dmserif:['DM Serif (serif)','DMSerif',400],lora:['Lora (serif)','Lora',700],caveat:['Handwriting','Caveat',700]};
 /* [key, label, opsi, tampilan pratinjau, keterangan] */
 const BAGIAN=[
-['Dasar',[
-['jenis','Jenis karya',{deck:'Deck 16:9',carousel:'Carousel 4:5',story:'Story 9:16',persegi:'Feed persegi',poster:'Poster mendatar',tegak:'Poster tegak',laporan:'Laporan A4',infografik:'Infografik panjang'},0],
-['gaya','Gaya dasar',{modern:'Modern bersih',foto:'Editorial foto',peta:'Peta komik',konsultan:'Konsultan',akademik:'Akademik rapi',natural:'Natural hangat',bento:'Bento dashboard',swiss:'Swiss grid',majalah:'Majalah',brutal:'Neo brutal',kaca:'Kaca (glass)',mewah:'Minimalis mewah'},0,'Memilih gaya ikut mengatur butir lain di bawah. Ubah lagi sesuka Anda.']]],
-['Warna',[
-['palet','Palet warna',Object.fromEntries(Object.entries(P).map(([k,v])=>[k,v[0]])),'sw'],
-['intensitas','Kekuatan warna',{kontras:'Mencolok kontras',segar:'Cerah segar',lembut:'Lembut',pastel:'Pastel',gelapdalam:'Pekat dalam'},1],
-['gradien','Gradien',{halus:'Halus satu warna',dua:'Halus dua warna',kuat:'Kuat',tanpa:'Tanpa gradien'},1],
-['arah','Arah gradien',{sudut:'Semburat di sudut',diagonal:'Diagonal',atas:'Dari atas',bawah:'Dari bawah',atasbawah:'Atas dan bawah',samping:'Dari samping'},1],
-['latar','Latar',{terang:'Putih bersih',krem:'Krem hangat',warna:'Tint warna',gelap:'Gelap',blok:'Blok warna belah'},1]]],
-['Huruf',[
-['huruf','Huruf judul',Object.fromEntries(Object.entries(HURUF).map(([k,v])=>[k,v[0]])),0],
-['isi','Huruf isi',{pjs:'Plus Jakarta',inter:'Inter',dmsans:'DM Sans',manrope:'Manrope',poppins:'Poppins',lora:'Lora (serif)'},1],
-['tekan','Penekanan judul',{warna:'Warna aksen',gradien:'Gradien teks',stabilo:'Sapuan stabilo',garis:'Garis bawah',kotak:'Kotak di kata',tanpa:'Polos'},0],
-['rata','Posisi judul',{kiri:'Rata kiri',tengah:'Di tengah',kanan:'Rata kanan'},0]]],
-['Tata letak',[
-['tata','Susunan isi',{kombinasi:'Kombinasi',kotak:'Kotak grid',bento:'Bento campur ukuran',polos:'Tanpa kotak',kolom:'Kolom bergaris',zigzag:'Zigzag'},1],
-['sampulx','Susunan sampul',{kiri:'Judul kiri, visual kanan',tengah:'Judul di tengah',kanan:'Judul kanan',bawah:'Judul di bawah gambar',belah:'Belah dua',raksasa:'Tipografi raksasa'},0],
-['kepala','Posisi bab dan nomor',{kananatas:'Kanan atas + logo',kiriatas:'Label kiri atas',kaki:'Di kaki halaman',tanpa:'Tanpa'},1],
-['sudut','Sudut bentuk',{sedang:'Agak bulat',tajam:'Tajam',bulat:'Sangat bulat'},1],
-['bayang','Bayangan',{lembut:'Lembut',tanpa:'Garis tipis',tegas:'Tegas bergeser',melayang:'Melayang dalam'},1],
-['padat','Kepadatan',{sedang:'Sedang',lapang:'Lapang',padat:'Padat',sangat:'Sangat padat'},1],
-['margin','Jarak tepi',{lega:'Lega',sedang:'Sedang',rapat:'Rapat'},1]]],
+['Basics',[
+['jenis','Type of work',{deck:'Deck 16:9',carousel:'Carousel 4:5',story:'Story 9:16',persegi:'Square feed',poster:'Landscape poster',tegak:'Portrait poster',laporan:'A4 report',infografik:'Long infographic'},0],
+['gaya','Base style',{modern:'Clean modern',foto:'Photo editorial',peta:'Comic map',konsultan:'Consulting',akademik:'Tidy academic',natural:'Warm natural',bento:'Bento dashboard',swiss:'Swiss grid',majalah:'Magazine',brutal:'Neo brutal',kaca:'Glass',mewah:'Luxury minimal'},0,'Choosing a style also sets the items below. Change them as you like.']]],
+['Color',[
+['palet','Color palette',Object.fromEntries(Object.entries(P).map(([k,v])=>[k,v[0]])),'sw'],
+['intensitas','Color strength',{kontras:'Bold contrast',segar:'Fresh bright',lembut:'Soft',pastel:'Pastel',gelapdalam:'Deep'},1],
+['gradien','Gradient',{halus:'Soft, one hue',dua:'Soft, two hues',kuat:'Strong',tanpa:'No gradient'},1],
+['arah','Gradient direction',{sudut:'Corner glow',diagonal:'Diagonal',atas:'From top',bawah:'From bottom',atasbawah:'Top and bottom',samping:'From side'},1],
+['latar','Background',{terang:'Clean white',krem:'Warm cream',warna:'Color tint',gelap:'Dark',blok:'Split color block'},1]]],
+['Type',[
+['huruf','Title font',Object.fromEntries(Object.entries(HURUF).map(([k,v])=>[k,v[0]])),0],
+['isi','Body font',{pjs:'Plus Jakarta',inter:'Inter',dmsans:'DM Sans',manrope:'Manrope',poppins:'Poppins',lora:'Lora (serif)'},1],
+['tekan','Title emphasis',{warna:'Accent color',gradien:'Gradient text',stabilo:'Highlighter',garis:'Underline',kotak:'Boxed word',tanpa:'Plain'},0],
+['rata','Title alignment',{kiri:'Left',tengah:'Centre',kanan:'Right'},0]]],
+['Layout',[
+['tata','Content arrangement',{kombinasi:'Mixed',kotak:'Box grid',bento:'Bento, mixed sizes',polos:'No boxes',kolom:'Ruled columns',zigzag:'Zigzag'},1],
+['sampulx','Cover arrangement',{kiri:'Title left, visual right',tengah:'Centred title',kanan:'Title right',bawah:'Title below image',belah:'Split',raksasa:'Giant type'},0],
+['kepala','Chapter and number position',{kananatas:'Top right + logo',kiriatas:'Label top left',kaki:'In the footer',tanpa:'None'},1],
+['sudut','Corners',{sedang:'Slightly round',tajam:'Sharp',bulat:'Very round'},1],
+['bayang','Shadow',{lembut:'Soft',tanpa:'Thin line',tegas:'Hard offset',melayang:'Deep float'},1],
+['padat','Density',{sedang:'Medium',lapang:'Airy',padat:'Dense',sangat:'Very dense'},1],
+['margin','Margins',{lega:'Wide',sedang:'Medium',rapat:'Tight'},1]]],
 ['Visual',[
-['gambar','Gambar sampul',{duotone:'Foto duotone',asli:'Foto asli + gradien',ilustrasi:'Ilustrasi datar',isometrik:'Isometrik',kolase:'Kolase polaroid',peta:'Peta / citra',abstrak:'Bentuk abstrak',tanpa:'Tanpa gambar'},0],
-['grafik','Visual data yang disukai',{batang:'Batang',garis:'Garis / area',donat:'Donat',peta:'Peta tematik',alur:'Diagram alur',waktu:'Linimasa',tabel:'Tabel',radial:'Diagram radial',piktogram:'Piktogram',angka:'Angka besar'},2,'Boleh lebih dari satu.',1],
-['petax','Gaya peta',{komik:'Komik berpenunjuk',bersih:'Akademik bersih',satelit:'Citra satelit',gelap:'Peta gelap',iso:'Blok 3D'},2],
-['ikon','Gaya ikon',{ubin:'Ubin bergradien',garis:'Garis tipis',bulat:'Lingkaran isi',nomor:'Nomor besar',tanpa:'Tanpa ikon'},1],
-['hias','Kadar hiasan',{cukup:'Secukupnya',minimal:'Minimal',ramai:'Ramai'},1],
-['ornamen','Jenis hiasan',{kontur:'Garis kontur',titik:'Kisi titik',cincin:'Cincin',miring:'Pita miring',blob:'Bentuk organik',stiker:'Stiker label',tangan:'Catatan tangan',raksasa:'Angka raksasa',butir:'Tekstur butir'},1,'Boleh lebih dari satu.',1]]],
-['Isi dan tulisan',[
-['tujuan','Tujuan',['Seminar atau sidang','Tugas kuliah','Proposal','Paparan instansi','Pitch bisnis','Edukasi publik','Promosi','Laporan kerja'],'chip'],
-['audiens','Pembaca',['Dosen penguji','Teman kuliah','Pemerintah daerah','Klien','Investor','Masyarakat umum'],'chip','',1],
-['nada','Nada tulisan',['Akademis lugas','Santai jelas','Konsultan (judul berupa kesimpulan)','Bercerita','Persuasif'],'chip'],
-['jumlah','Jumlah halaman',['1','3 sampai 5','6 sampai 10','11 sampai 15','16 sampai 20','Lebih dari 20'],'chip'],
-['bahasa','Bahasa',['Indonesia','Inggris','Dwibahasa'],'chip'],
-['keluaran','Berkas jadi',['PPTX','PDF','PNG','DOCX','HTML'],'chip','',1],
-['hindari','Yang harus dihindari',['Judul serif','Terlalu banyak kotak','Latar gelap','Warna ungu','Emoji','Foto stok','Ruang kosong besar','Gradien pelangi'],'chip','',1]]]];
+['gambar','Cover image',{duotone:'Duotone photo',asli:'Real photo + gradient',ilustrasi:'Flat illustration',isometrik:'Isometric',kolase:'Polaroid collage',peta:'Map / imagery',abstrak:'Abstract shapes',tanpa:'No image'},0],
+['grafik','Preferred data visuals',{batang:'Bars',garis:'Line / area',donat:'Donut',peta:'Thematic map',alur:'Flow diagram',waktu:'Timeline',tabel:'Table',radial:'Radial diagram',piktogram:'Pictogram',angka:'Big numbers'},2,'More than one is fine.',1],
+['petax','Map style',{komik:'Comic with pointers',bersih:'Clean academic',satelit:'Satellite imagery',gelap:'Dark map',iso:'3D blocks'},2],
+['ikon','Icon style',{ubin:'Gradient tiles',garis:'Thin line',bulat:'Filled circles',nomor:'Big numbers',tanpa:'No icons'},1],
+['hias','Amount of ornament',{cukup:'Moderate',minimal:'Minimal',ramai:'Lively'},1],
+['ornamen','Ornament type',{kontur:'Contour lines',titik:'Dot grid',cincin:'Rings',miring:'Angled ribbons',blob:'Organic shapes',stiker:'Sticker labels',tangan:'Handwritten notes',raksasa:'Giant numbers',butir:'Grain texture'},1,'More than one is fine.',1]]],
+['Content and writing',[
+['tujuan','Purpose',['Seminar or defense','Coursework','Proposal','Agency briefing','Business pitch','Public education','Promotion','Work report'],'chip'],
+['audiens','Audience',['Examiners','Classmates','Local government','Client','Investor','General public'],'chip','',1],
+['nada','Writing tone',['Plain academic','Casual and clear','Consulting (conclusion titles)','Storytelling','Persuasive'],'chip'],
+['jumlah','Page count',['1','3 to 5','6 to 10','11 to 15','16 to 20','More than 20'],'chip'],
+['bahasa','Language',['English','Indonesian','Bilingual'],'chip'],
+['keluaran','Output files',['PPTX','PDF','PNG','DOCX','HTML'],'chip','',1],
+['hindari','To avoid',['Serif titles','Too many boxes','Dark background','Purple','Emoji','Stock photos','Large empty space','Rainbow gradients'],'chip','',1]]]];
 const Q=BAGIAN.flatMap(b=>b[1]);
-const DEF={jenis:'deck',gaya:'modern',palet:'biru_koral',intensitas:'kontras',gradien:'halus',arah:'sudut',latar:'terang',huruf:'pjs',isi:'pjs',tekan:'warna',rata:'kiri',tata:'kombinasi',sampulx:'kiri',kepala:'kananatas',sudut:'sedang',bayang:'lembut',padat:'sedang',margin:'sedang',gambar:'duotone',grafik:['batang','donat','peta','angka'],petax:'komik',ikon:'ubin',hias:'cukup',ornamen:['cincin','titik'],tujuan:'',audiens:[],nada:'',jumlah:'',bahasa:'Indonesia',keluaran:[],hindari:[]};
+const DEF={jenis:'deck',gaya:'modern',palet:'biru_koral',intensitas:'kontras',gradien:'halus',arah:'sudut',latar:'terang',huruf:'pjs',isi:'pjs',tekan:'warna',rata:'kiri',tata:'kombinasi',sampulx:'kiri',kepala:'kananatas',sudut:'sedang',bayang:'lembut',padat:'sedang',margin:'sedang',gambar:'duotone',grafik:['batang','donat','peta','angka'],petax:'komik',ikon:'ubin',hias:'cukup',ornamen:['cincin','titik'],tujuan:'',audiens:[],nada:'',jumlah:'',bahasa:'English',keluaran:[],hindari:[]};
 const BUNDEL={modern:{},foto:{latar:'terang',gambar:'asli',arah:'atasbawah',sampulx:'bawah',tata:'polos',huruf:'mont',ornamen:['butir'],gradien:'dua'},
 peta:{gambar:'peta',petax:'komik',ornamen:['tangan','kontur'],grafik:['peta','batang','donat','angka'],tata:'kombinasi',arah:'atasbawah'},
 konsultan:{gradien:'tanpa',tata:'kolom',sudut:'tajam',bayang:'tanpa',ikon:'tanpa',ornamen:[],hias:'minimal',padat:'padat',gambar:'tanpa',grafik:['batang','garis','tabel','angka'],huruf:'inter',isi:'inter',tekan:'tanpa',palet:'navy_emas',kepala:'kiriatas'},
@@ -137,8 +137,8 @@ function dasar(s,t,W,H,hal){
  return o}
 function atasan(s,t,W,H){
  let o='';const n=s.ornamen;
- if(n.includes('stiker')) o+=el(W-132,H*.2,86,24,`background:${t.b};color:#fff;border-radius:${t.r?20:0}px;transform:rotate(7deg);font:800 11px/24px ${t.fi};text-align:center;box-shadow:0 5px 10px #0003`,'TEMUAN');
- if(n.includes('tangan')) o+=tx(W*.6,H-46,190,19,t.gelap?'#fff':t.ink,'↖ perhatikan ini',700,"font-family:'Caveat';transform:rotate(-4deg)");
+ if(n.includes('stiker')) o+=el(W-132,H*.2,86,24,`background:${t.b};color:#fff;border-radius:${t.r?20:0}px;transform:rotate(7deg);font:800 11px/24px ${t.fi};text-align:center;box-shadow:0 5px 10px #0003`,'FINDING');
+ if(n.includes('tangan')) o+=tx(W*.6,H-46,190,19,t.gelap?'#fff':t.ink,'↖ look here',700,"font-family:'Caveat';transform:rotate(-4deg)");
  return o}
 function judulHTML(s,t,teks,warnaDasar){
  const kata=teks.trim().split(/\s+/), n=Math.max(1,Math.floor(kata.length/2)), x=kata.slice(0,-n).join(' '), y=kata.slice(-n).join(' ').replace(/</g,'&lt;');
@@ -165,8 +165,8 @@ function petaIsi(s,t,w,h){
  const isi=g?'#1C2B47':sat?'#5E7E55':mix(t.c,'#fff',28), tepi=g||sat?'#fff':t.a;
  if(s.petax=='iso') return o+`<g transform="translate(14,34) scale(.88,.62) rotate(-8 100 75)"><path d="${kota}" fill="${mix(t.a,'#000',60)}" transform="translate(0,14)"/><path d="${kota}" fill="${mix(t.c,'#fff',34)}" stroke="#fff"/><path d="M96 40L140 50L132 80L100 72Z" fill="${t.b}" transform="translate(0,-16)"/><path d="M96 56L100 72L132 80L132 64Z" fill="${mix(t.b,'#000',65)}"/><path d="M40 72L72 64L80 94L52 102Z" fill="${t.a}" transform="translate(0,-8)"/></g>`;
  o+=`<path d="${kota}" fill="${isi}" stroke="${tepi}" stroke-width="1.6"/><path d="M60 24L66 74L52 122M118 34L108 86L122 118M34 72L108 86L172 80" fill="none" stroke="${tepi}" stroke-width=".8" opacity=".55"/><path d="M96 38L140 48L132 78L100 70Z" fill="${t.b}"/><path d="M40 70L72 62L80 94L52 100Z" fill="${mix(t.b,'#fff',55)}"/><path d="M14 58Q70 82 100 100T190 102" fill="none" stroke="${g?'#7FB4FF':t.a}" stroke-width="2.4" stroke-dasharray="5 4"/>`;
- if(s.petax=='komik') o+=`<path d="M118 56L158 30" stroke="${t.ink}" stroke-width="1.4"/><circle cx="118" cy="56" r="4" fill="#fff" stroke="${t.ink}" stroke-width="2"/><circle cx="166" cy="28" r="20" fill="${mix(t.a,'#fff',50)}" stroke="#fff" stroke-width="4"/><path d="M154 34l8 -12l6 7l5 -5l7 10z" fill="${t.a}"/><rect x="62" y="120" width="64" height="20" rx="9" fill="${t.ink}"/><text x="94" y="133" text-anchor="middle" font-size="8" fill="#fff" font-family="PJS">lihat di sini</text>`;
- if(s.petax=='bersih') o+=`<path d="M184 110l5 14h-10z" fill="${t.ink}"/><text x="184" y="134" font-size="8" text-anchor="middle" fill="${t.ink}">U</text><rect x="12" y="134" width="30" height="4" fill="${t.ink}"/><rect x="42" y="134" width="30" height="4" fill="#fff" stroke="${t.ink}" stroke-width=".6"/>`;
+ if(s.petax=='komik') o+=`<path d="M118 56L158 30" stroke="${t.ink}" stroke-width="1.4"/><circle cx="118" cy="56" r="4" fill="#fff" stroke="${t.ink}" stroke-width="2"/><circle cx="166" cy="28" r="20" fill="${mix(t.a,'#fff',50)}" stroke="#fff" stroke-width="4"/><path d="M154 34l8 -12l6 7l5 -5l7 10z" fill="${t.a}"/><rect x="62" y="120" width="64" height="20" rx="9" fill="${t.ink}"/><text x="94" y="133" text-anchor="middle" font-size="8" fill="#fff" font-family="PJS">look here</text>`;
+ if(s.petax=='bersih') o+=`<path d="M184 110l5 14h-10z" fill="${t.ink}"/><text x="184" y="134" font-size="8" text-anchor="middle" fill="${t.ink}">N</text><rect x="12" y="134" width="30" height="4" fill="${t.ink}"/><rect x="42" y="134" width="30" height="4" fill="#fff" stroke="${t.ink}" stroke-width=".6"/>`;
  return o}
 function ikonHTML(s,t,x,y,i){
  const g=['M3 8q3 -3 6 0t6 0t6 0M3 15q3 -3 6 0t6 0t6 0','M4 18L10 11L14 15L20 6M15 6H20V11','M12 21s-6 -6 -6 -11a6 6 0 0 1 12 0c0 5 -6 11 -6 11z','M4 20V10M10 20V4M16 20V13M22 20H2'][i%4];
@@ -180,26 +180,26 @@ function grafik(s,t,jenis,x,y,w,h){
  const lbl=(u,v,isi,sz=9,col=m,anc='start',bb=600)=>`<text x="${u}" y="${v}" font-size="${sz}" fill="${col}" text-anchor="${anc}" font-weight="${bb}" font-family="PJS">${isi}</text>`;
  let o='';
  if(jenis=='batang'){[44,68,56,82,66,96].forEach((v,i)=>{const bw=w/6;o+=`<rect x="${i*bw+3}" y="${h-12-(h-26)*v/100}" width="${bw-7}" height="${(h-26)*v/100}" rx="${Math.min(t.r,7)/1.5}" fill="${i==5?b:a}"/>`+lbl(i*bw+bw/2,h-2,'T'+(i+1),8,m,'middle')})}
- else if(jenis=='garis'){const p=[20,34,30,52,61,84].map((v,i)=>[6+i*(w-12)/5,h-12-(h-22)*v/100]);const d='M'+p.map(q=>q.join(' ')).join('L');o+=[.25,.5,.75].map(k=>`<path d="M0 ${h*k}H${w}" stroke="${line}"/>`).join('')+(s.gradien!='tanpa'?`<path d="${d}L${w-6} ${h-12}L6 ${h-12}Z" fill="${mix(a,'transparent',18)}"/>`:'')+`<path d="${d}" fill="none" stroke="${a}" stroke-width="3"/>`+p.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="3.5" fill="#fff" stroke="${i==5?b:a}" stroke-width="2.5"/>`).join('')+lbl(w-6,p[5][1]-8,'1.263',11,b,'end',800)}
- else if(jenis=='donat'){const r=Math.min(h,w*.55)/2-9,cx=r+10,cy=h/2,L=2*Math.PI*r;let off=0;[[61,a],[22,b],[17,mix(t.c,'#fff',55)]].forEach(([v,c])=>{o+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${c}" stroke-width="14" stroke-dasharray="${L*v/100-2} ${L}" stroke-dashoffset="${-off}" transform="rotate(-90 ${cx} ${cy})"/>`;off+=L*v/100});o+=lbl(cx,cy+6,'61%',17,t.fg,'middle',800);['Utama','Kedua','Lainnya'].forEach((v,i)=>o+=`<rect x="${cx+r+18}" y="${cy-24+i*18}" width="9" height="9" rx="2" fill="${[a,b,mix(t.c,'#fff',55)][i]}"/>`+lbl(cx+r+32,cy-16+i*18,v,10))}
+ else if(jenis=='garis'){const p=[20,34,30,52,61,84].map((v,i)=>[6+i*(w-12)/5,h-12-(h-22)*v/100]);const d='M'+p.map(q=>q.join(' ')).join('L');o+=[.25,.5,.75].map(k=>`<path d="M0 ${h*k}H${w}" stroke="${line}"/>`).join('')+(s.gradien!='tanpa'?`<path d="${d}L${w-6} ${h-12}L6 ${h-12}Z" fill="${mix(a,'transparent',18)}"/>`:'')+`<path d="${d}" fill="none" stroke="${a}" stroke-width="3"/>`+p.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="3.5" fill="#fff" stroke="${i==5?b:a}" stroke-width="2.5"/>`).join('')+lbl(w-6,p[5][1]-8,'1,263',11,b,'end',800)}
+ else if(jenis=='donat'){const r=Math.min(h,w*.55)/2-9,cx=r+10,cy=h/2,L=2*Math.PI*r;let off=0;[[61,a],[22,b],[17,mix(t.c,'#fff',55)]].forEach(([v,c])=>{o+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${c}" stroke-width="14" stroke-dasharray="${L*v/100-2} ${L}" stroke-dashoffset="${-off}" transform="rotate(-90 ${cx} ${cy})"/>`;off+=L*v/100});o+=lbl(cx,cy+6,'61%',17,t.fg,'middle',800);['Main','Second','Other'].forEach((v,i)=>o+=`<rect x="${cx+r+18}" y="${cy-24+i*18}" width="9" height="9" rx="2" fill="${[a,b,mix(t.c,'#fff',55)][i]}"/>`+lbl(cx+r+32,cy-16+i*18,v,10))}
  else if(jenis=='peta'){return `<svg style="position:absolute;left:${x}px;top:${y}px;border-radius:${t.r}px" width="${w}" height="${h}" viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice">${petaIsi(s,t,w,h)}</svg>`}
- else if(jenis=='alur'){const bw=(w-28)/3;['Data','Analisis','Hasil'].forEach((v,i)=>{const u=i*(bw+14);o+=`<rect x="${u}" y="${h/2-18}" width="${bw}" height="36" rx="${Math.min(t.r,18)}" fill="${[a,mix(a,b,55),b][i]}"/>`+lbl(u+bw/2,h/2+4,v,10,'#fff','middle',800);if(i<2)o+=`<path d="M${u+bw+2} ${h/2}h9l-4 -4m4 4l-4 4" fill="none" stroke="${m}" stroke-width="1.8"/>`});o+=`<path d="M${w-bw/2} ${h/2+20}v16H${bw/2}v-14" fill="none" stroke="${m}" stroke-dasharray="3 3"/>`}
- else if(jenis=='waktu'){o+=`<path d="M8 ${h/2}H${w-8}" stroke="${line}" stroke-width="5"/>`;['Jan','Mar','Mei','Jul'].forEach((v,i)=>{const u=18+i*(w-36)/3,up=i%2?1:-1;o+=`<path d="M${u} ${h/2}v${up*20}" stroke="${m}"/><circle cx="${u}" cy="${h/2}" r="7" fill="#fff" stroke="${i==2?b:a}" stroke-width="3.5"/>`+lbl(u,h/2+up*31+3,v,10,t.fg,'middle',800)})}
- else if(jenis=='tabel'){const rh=(h-4)/5;o+=`<rect width="${w}" height="${rh}" rx="${Math.min(t.r,6)}" fill="${a}"/>`+lbl(8,rh-6,'Wilayah',9,'#fff')+lbl(w*.6,rh-6,'Luas',9,'#fff')+lbl(w-8,rh-6,'Porsi',9,'#fff','end');for(let i=1;i<5;i++){o+=(i%2?`<rect y="${i*rh}" width="${w}" height="${rh}" fill="${mix(a,'transparent',7)}"/>`:'')+lbl(8,(i+1)*rh-6,'Kawasan '+'ABCD'[i-1],9,t.fg)+lbl(w*.6,(i+1)*rh-6,[174,128,75,48][i-1]+' ha',9,t.fg)+lbl(w-8,(i+1)*rh-6,[90,48,69,78][i-1]+'%',9,i==1?b:t.fg,'end',800)}}
+ else if(jenis=='alur'){const bw=(w-28)/3;['Data','Analysis','Result'].forEach((v,i)=>{const u=i*(bw+14);o+=`<rect x="${u}" y="${h/2-18}" width="${bw}" height="36" rx="${Math.min(t.r,18)}" fill="${[a,mix(a,b,55),b][i]}"/>`+lbl(u+bw/2,h/2+4,v,10,'#fff','middle',800);if(i<2)o+=`<path d="M${u+bw+2} ${h/2}h9l-4 -4m4 4l-4 4" fill="none" stroke="${m}" stroke-width="1.8"/>`});o+=`<path d="M${w-bw/2} ${h/2+20}v16H${bw/2}v-14" fill="none" stroke="${m}" stroke-dasharray="3 3"/>`}
+ else if(jenis=='waktu'){o+=`<path d="M8 ${h/2}H${w-8}" stroke="${line}" stroke-width="5"/>`;['Jan','Mar','May','Jul'].forEach((v,i)=>{const u=18+i*(w-36)/3,up=i%2?1:-1;o+=`<path d="M${u} ${h/2}v${up*20}" stroke="${m}"/><circle cx="${u}" cy="${h/2}" r="7" fill="#fff" stroke="${i==2?b:a}" stroke-width="3.5"/>`+lbl(u,h/2+up*31+3,v,10,t.fg,'middle',800)})}
+ else if(jenis=='tabel'){const rh=(h-4)/5;o+=`<rect width="${w}" height="${rh}" rx="${Math.min(t.r,6)}" fill="${a}"/>`+lbl(8,rh-6,'District',9,'#fff')+lbl(w*.6,rh-6,'Area',9,'#fff')+lbl(w-8,rh-6,'Share',9,'#fff','end');for(let i=1;i<5;i++){o+=(i%2?`<rect y="${i*rh}" width="${w}" height="${rh}" fill="${mix(a,'transparent',7)}"/>`:'')+lbl(8,(i+1)*rh-6,'Zone '+'ABCD'[i-1],9,t.fg)+lbl(w*.6,(i+1)*rh-6,[174,128,75,48][i-1]+' ha',9,t.fg)+lbl(w-8,(i+1)*rh-6,[90,48,69,78][i-1]+'%',9,i==1?b:t.fg,'end',800)}}
  else if(jenis=='radial'){const cx=w/2,cy=h/2,R=Math.min(w/2-30,h/2-9);for(let i=0;i<6;i++){const q=i*Math.PI/3,u=cx+Math.cos(q)*R*1.4,v=cy+Math.sin(q)*R;o+=`<path d="M${cx} ${cy}L${u} ${v}" stroke="${line}" stroke-width="2"/><circle cx="${u}" cy="${v}" r="8" fill="${i%2?b:a}"/>`}o+=`<circle cx="${cx}" cy="${cy}" r="${R*.55}" fill="${a}"/>`+lbl(cx,cy+4,'ln P',11,'#fff','middle',800)}
- else if(jenis=='piktogram'){for(let i=0;i<20;i++){const u=12+(i%10)*(w-24)/9.6,v=h/2-24+Math.floor(i/10)*30,c=i<12?a:mix(t.fg,'transparent',18);o+=`<circle cx="${u}" cy="${v}" r="4.5" fill="${c}"/><path d="M${u-6} ${v+19}v-6q0 -7 6 -7t6 7v6z" fill="${c}"/>`}o+=lbl(12,h-4,'12 dari 20',10,t.fg,'start',800)}
- else {o+=lbl(0,h/2+8,'595',Math.min(54,w*.26),a,'start',800)+lbl(2,h/2+26,'hektare terdampak',10)+lbl(w-4,h/2+8,'4×',Math.min(40,w*.19),b,'end',800)+lbl(w-4,h/2+26,'pembanding',10,m,'end')}
+ else if(jenis=='piktogram'){for(let i=0;i<20;i++){const u=12+(i%10)*(w-24)/9.6,v=h/2-24+Math.floor(i/10)*30,c=i<12?a:mix(t.fg,'transparent',18);o+=`<circle cx="${u}" cy="${v}" r="4.5" fill="${c}"/><path d="M${u-6} ${v+19}v-6q0 -7 6 -7t6 7v6z" fill="${c}"/>`}o+=lbl(12,h-4,'12 of 20',10,t.fg,'start',800)}
+ else {o+=lbl(0,h/2+8,'595',Math.min(54,w*.26),a,'start',800)+lbl(2,h/2+26,'hectares affected',10)+lbl(w-4,h/2+8,'4×',Math.min(40,w*.19),b,'end',800)+lbl(w-4,h/2+26,'comparison',10,m,'end')}
  return sv(x,y,w,h,o)}
 function kepalaHTML(s,t,W,H,M){
  if(s.kepala=='tanpa') return '';
- const pil=(x,y)=>el(x,y,86,20,`border:1.4px solid ${t.a};color:${t.gelap?'#fff':t.a};border-radius:${t.r?20:0}px;font:800 9px/17px ${t.fi};text-align:center`,'BAB I · LATAR');
+ const pil=(x,y)=>el(x,y,86,20,`border:1.4px solid ${t.a};color:${t.gelap?'#fff':t.a};border-radius:${t.r?20:0}px;font:800 9px/17px ${t.fi};text-align:center`,'CH. I · CONTEXT');
  if(s.kepala=='kiriatas') return pil(M,M*.45)+tx(W-M-30,M*.45,30,11,t.mut,'02',800,'text-align:right');
- if(s.kepala=='kaki') return el(M,H-24,W-2*M,1,`background:${mix(t.fg,'transparent',18)}`)+tx(M,H-19,200,9,t.mut,'Bab I · Latar belakang',700)+tx(W-M-30,H-19,30,9,t.mut,'02',800,'text-align:right');
+ if(s.kepala=='kaki') return el(M,H-24,W-2*M,1,`background:${mix(t.fg,'transparent',18)}`)+tx(M,H-19,200,9,t.mut,'Chapter I · Background',700)+tx(W-M-30,H-19,30,9,t.mut,'02',800,'text-align:right');
  return pil(W-M-124,M*.55)+el(W-M-30,M*.4,30,30,`border-radius:50%;background:#fff;box-shadow:0 4px 10px #0003;border:7px solid #fff;background-clip:padding-box`,`<div style="width:16px;height:16px;border-radius:50%;background:${t.a}"></div>`)}
 function gambar(s,hal){
  const [W,H]=UK[s.jenis], t=tema(s), tall=H>W*1.05, M=Math.round(Math.min(W,H)*{lega:.1,sedang:.065,rapat:.038}[s.margin]);
  let o=dasar(s,t,W,H,hal);
- const teks=(hal=='sampul'?'Membaca risiko pesisir kota':hal=='isi'?'Genangan bertahan paling lama di utara':'Separuh luas ada di dua kawasan');
+ const teks=(hal=='sampul'?'Reading coastal risk in the city':hal=='isi'?'Floodwater lingers longest in the north':'Half the area sits in two zones');
  if(hal=='sampul'){
   const L=s.sampulx; let mode=s.gambar, al=s.rata, jx=M, jy, jw, fg=t.fg, mut=t.mut, fz=tall?38:40;
   const foto=mode=='asli'||mode=='duotone';
@@ -210,9 +210,9 @@ function gambar(s,hal){
   else {fz=tall?58:74;al=s.rata;jy=H*.14;jw=W-2*M;o+=adegan(s,t,W*.56,H*.62,W*.44-M,H*.38-M,mode)}
   const f=fz*({bebas:1.22,anton:1.02,oswald:1,caveat:1.2,archivo:.82,poppins:.9,mont:.9,sora:.86,grotesk:.94}[s.huruf]||1)*(jw<300?.86:1);
   const align=`text-align:${al=='tengah'?'center':al=='kanan'?'right':'left'}`;
-  if(mode=='kolase'){[[-7,.55,.14],[6,.74,.34]].forEach(([r,px,py],i)=>{const cw=tall?W*.46:W*.25,x=tall?M+i*(W*.44):W*px,y=tall?H*.56+i*20:H*py;o+=el(x,y,cw,cw*1.1,`background:#fff;transform:rotate(${r}deg);box-shadow:0 14px 26px #0004`,adegan(s,t,7,7,cw-14,cw*.82,i?'asli':'duotone')+el(0,cw*.86,cw,20,`font:700 15px Caveat;text-align:center;color:${t.ink}`,'lokasi '+(i+1))+el(cw*.3,-7,cw*.4,15,'background:rgba(255,224,150,.85)'))})}
+  if(mode=='kolase'){[[-7,.55,.14],[6,.74,.34]].forEach(([r,px,py],i)=>{const cw=tall?W*.46:W*.25,x=tall?M+i*(W*.44):W*px,y=tall?H*.56+i*20:H*py;o+=el(x,y,cw,cw*1.1,`background:#fff;transform:rotate(${r}deg);box-shadow:0 14px 26px #0004`,adegan(s,t,7,7,cw-14,cw*.82,i?'asli':'duotone')+el(0,cw*.86,cw,20,`font:700 15px Caveat;text-align:center;color:${t.ink}`,'site '+(i+1))+el(cw*.3,-7,cw*.4,15,'background:rgba(255,224,150,.85)'))})}
   const badge=el(0,0,0,0,'');
-  o+=`<div style="position:absolute;left:${jx}px;width:${jw}px;top:${jy}px;${align}"><div style="display:inline-block;background:${t.G(t.b,t.a)};color:#fff;font:800 9.5px/1 ${t.fi};padding:6px 12px;border-radius:${t.r?20:0}px;margin-bottom:10px">SEMINAR PROPOSAL</div><div style="font-family:${t.fj};font-weight:${t.wj};font-size:${f}px;line-height:1.1;color:${fg};letter-spacing:${['pjs','inter','dmsans','outfit','manrope'].includes(s.huruf)?-1:0}px">${judulHTML(s,t,teks,fg)}</div><div style="font:600 12px/1.5 ${t.fi};color:${mut};margin-top:12px">Pemetaan genangan, nilai lahan, dan arah kebijakan kawasan</div><div style="font:800 11px ${t.fi};color:${fg};margin-top:${tall?14:18}px">Nama Penyusun · Program Studi · 2026</div></div>`;
+  o+=`<div style="position:absolute;left:${jx}px;width:${jw}px;top:${jy}px;${align}"><div style="display:inline-block;background:${t.G(t.b,t.a)};color:#fff;font:800 9.5px/1 ${t.fi};padding:6px 12px;border-radius:${t.r?20:0}px;margin-bottom:10px">PROPOSAL SEMINAR</div><div style="font-family:${t.fj};font-weight:${t.wj};font-size:${f}px;line-height:1.1;color:${fg};letter-spacing:${['pjs','inter','dmsans','outfit','manrope'].includes(s.huruf)?-1:0}px">${judulHTML(s,t,teks,fg)}</div><div style="font:600 12px/1.5 ${t.fi};color:${mut};margin-top:12px">Flood mapping, land value and policy direction</div><div style="font:800 11px ${t.fi};color:${fg};margin-top:${tall?14:18}px">Author Name · Study Program · 2026</div></div>`;
   o+=el(M,M*.55,26,26,`border-radius:50%;background:#fff;box-shadow:0 3px 9px #0004;border:6px solid #fff;background-clip:padding-box`,`<div style="width:14px;height:14px;border-radius:50%;background:${t.a}"></div>`);
   return o+atasan(s,t,W,H)}
  /* halaman isi dan data */
@@ -226,7 +226,7 @@ function gambar(s,hal){
  const kotak=(x,y,w,h,fill)=>el(x,y,w,h,`background:${fill||t.kartu};border-radius:${t.r}px;${t.bay}`);
  if(hal=='isi'){
   let n={lapang:2,sedang:3,padat:4,sangat:6}[s.padat];
-  const data=[['61%','porsi utama','Sebagian besar tergenang hampir sepanjang tahun.'],['174','hektare','Kawasan terluas berada di sisi timur.'],['13','kelurahan','Semuanya berada di paruh utara kota.'],['4×','pembanding','Lebih tinggi daripada kawasan lain.'],['90%','menetap','Porsi genangan yang tidak surut.'],['27','wilayah','Seluruh wilayah yang diamati.']].slice(0,n);
+  const data=[['61%','main share','Most of it stays flooded almost all year.'],['174','hectares','The largest zone is on the east side.'],['13','villages','All sit in the northern half of the city.'],['4×','comparison','Higher than in other zones.'],['90%','persistent','Share of floodwater that does not recede.'],['27','areas','All areas observed.']].slice(0,n);
   const kol=tall?(s.tata=='zigzag'||s.tata=='polos'?1:2):(s.tata=='zigzag'?2:n>4?3:n);
   if(tall&&kol==1&&n>4){n=4;data.length=4}
   const baris=Math.ceil(n/kol);
@@ -247,7 +247,7 @@ function gambar(s,hal){
  } else {
   let g=s.grafik.length?s.grafik:['angka']; const maks={lapang:1,sedang:2,padat:3,sangat:4}[s.padat]; g=g.slice(0,maks);
   const n=g.length, kol=tall?1:(n==4?2:n), baris=tall?n:(n==4?2:1);
-  const nama={batang:'Perbandingan antarkawasan',garis:'Perubahan dari waktu ke waktu',donat:'Komposisi',peta:'Sebaran di peta',alur:'Alur analisis',waktu:'Tahapan',tabel:'Rincian',radial:'Faktor pembentuk',piktogram:'Proporsi',angka:'Angka kunci'};
+  const nama={batang:'Comparison across zones',garis:'Change over time',donat:'Composition',peta:'Spread on the map',alur:'Analysis flow',waktu:'Stages',tabel:'Detail',radial:'Contributing factors',piktogram:'Proportion',angka:'Key numbers'};
   g.forEach((j,i)=>{let cw=(ww+gap)/kol-gap, ch=(hh+gap)/baris-gap, x=M+(i%kol)*(cw+gap), y=y0+Math.floor(i/kol)*(ch+gap);
    if(!tall&&(n==2||n==3)){const bagi=n==2?[.58,.42]:[.4,.32,.28];cw=(ww-gap*(n-1))*bagi[i];x=M+bagi.slice(0,i).reduce((p,q)=>p+q,0)*(ww-gap*(n-1))+i*gap}
    const box=s.tata=='kotak'||s.tata=='bento'||(s.tata=='kombinasi'&&i==n-1&&n>1);
@@ -255,14 +255,14 @@ function gambar(s,hal){
    const p=box?9:0;
    o+=tx(x+p,y+p,cw-p,10.5,t.fg,nama[j],800,`font-family:${t.fi}`)+grafik(s,t,j,x+p,y+p+18,cw-2*p,ch-2*p-18)})
  }
- if(s.padat=='padat'||s.padat=='sangat') o+=tx(M,bawah+5,ww,8.5,t.mut,'Sumber: data contoh · catatan metode · definisi singkat',600);
- if(s.padat=='sangat') o+=el(M,bawah+19,ww,18,`background:${mix(t.a,'transparent',10)};border-left:3px solid ${t.a};font:700 9.5px/18px ${t.fi};padding-left:8px;color:${t.fg}`,'Simpulan: kawasan utara perlu didahulukan dalam penanganan.');
+ if(s.padat=='padat'||s.padat=='sangat') o+=tx(M,bawah+5,ww,8.5,t.mut,'Source: sample data · method note · short definition',600);
+ if(s.padat=='sangat') o+=el(M,bawah+19,ww,18,`background:${mix(t.a,'transparent',10)};border-left:3px solid ${t.a};font:700 9.5px/18px ${t.fi};padding-left:8px;color:${t.fg}`,'Takeaway: the northern zone should be handled first.');
  return o+atasan(s,t,W,H)}
 /* ---------- antarmuka ---------- */
-const JENIS=['Presentasi','Carousel / feed','Laporan','Poster','Infografik','Lainnya'];
-const SUASANA={modern:['Modern bersih',{}],foto:['Editorial foto',{palet:'teal_oranye'}],peta:['Peta dan data',{palet:'laut'}],natural:['Natural hangat',{}],brutal:['Berani dan ceria',{}],mewah:['Elegan minimalis',{}]};
-const WARNA={biru:['Biru',['#1746D6','#12A6E9']],hijau:['Hijau atau teal',['#0B7A73','#84CC16']],hangat:['Hangat',['#F4533E','#FFC400']],ungu:['Ungu atau merah muda',['#5B3FD0','#F0447C']],gelap:['Gelap elegan',['#111936','#C98A14']],pastel:['Pastel lembut',['#BFD7FF','#FFD3C2']]};
-const PADAT={lega:'Lega',seimbang:'Seimbang',padat:'Padat informasi'};
+const JENIS=['Presentation','Carousel / feed','Report','Poster','Infographic','Other'];
+const SUASANA={modern:['Clean modern',{}],foto:['Photo editorial',{palet:'teal_oranye'}],peta:['Maps and data',{palet:'laut'}],natural:['Warm natural',{}],brutal:['Bold and cheerful',{}],mewah:['Elegant minimal',{}]};
+const WARNA={biru:['Blue',['#1746D6','#12A6E9']],hijau:['Green or teal',['#0B7A73','#84CC16']],hangat:['Warm',['#F4533E','#FFC400']],ungu:['Purple or pink',['#5B3FD0','#F0447C']],gelap:['Elegant dark',['#111936','#C98A14']],pastel:['Soft pastel',['#BFD7FF','#FFD3C2']]};
+const PADAT={lega:'Airy',seimbang:'Balanced',padat:'Information dense'};
 let S={jenis:'',suasana:[],warna:[],padat:''};
 const $=i=>document.getElementById(i);
 const tombol=(k,v,isi,kelas='chip')=>`<button type="button" class="${kelas}" data-k="${k}" data-v="${v}" aria-pressed="false">${isi}</button>`;
@@ -275,16 +275,16 @@ function gambarKartu(){document.querySelectorAll('[data-k=suasana]').forEach(e=>
  box.innerHTML=`<div class="kanvas" style="width:${W}px;height:${H}px;margin:${-H/2}px 0 0 ${-W/2}px;transform:scale(${k})">${gambar(s,'sampul')}</div>`})}
 function ringkas(bebas){
  const c=$('catatan').value.trim(), b=[];
- if(S.jenis) b.push('- Karya: '+S.jenis);
+ if(S.jenis) b.push('- Work: '+S.jenis);
  if(!bebas){
-  if(S.suasana.length) b.push('- Suasana: '+S.suasana.map(v=>SUASANA[v][0]).join(' + '));
-  if(S.warna.length) b.push('- Nuansa warna: '+S.warna.map(v=>WARNA[v][0]).join(', '));
-  if(S.padat) b.push('- Kepadatan: '+PADAT[S.padat]);
+  if(S.suasana.length) b.push('- Mood: '+S.suasana.map(v=>SUASANA[v][0]).join(' + '));
+  if(S.warna.length) b.push('- Color family: '+S.warna.map(v=>WARNA[v][0]).join(', '));
+  if(S.padat) b.push('- Density: '+PADAT[S.padat]);
  }
- if(c) b.push('- Catatan: '+c);
- $('hasil').value=[bebas?'ARAH DESAIN: terserah AI. Tentukan sendiri gaya, warna, huruf, dan tata letak yang paling cocok dengan isinya.':'ARAH DESAIN (longgar, bukan aturan kaku)',...b,
-  'Silakan berkreasi: padukan gaya, variasikan tata letak antarhalaman, dan putuskan sendiri hal yang tidak disebut.'].join('\n')}
-async function salin(tombolnya){const h=$('hasil');h.select();let ok=false;try{await navigator.clipboard.writeText(h.value);ok=true}catch(x){try{ok=document.execCommand('copy')}catch(y){}}tombolnya.textContent=ok?'Tersalin, tempel ke chat':'Teks sudah disorot, tekan Ctrl+C'}
+ if(c) b.push('- Notes: '+c);
+ $('hasil').value=[bebas?'DESIGN DIRECTION: AI decides. Choose the style, colors, type and layout that best fit the content.':'DESIGN DIRECTION (loose, not strict rules)',...b,
+  'Feel free to create: blend styles, vary layouts between pages, and decide anything not mentioned.'].join('\n')}
+async function salin(tombolnya){const h=$('hasil');h.select();let ok=false;try{await navigator.clipboard.writeText(h.value);ok=true}catch(x){try{ok=document.execCommand('copy')}catch(y){}}tombolnya.textContent=ok?'Copied, paste into the chat':'Text is selected, press Ctrl+C'}
 document.querySelector('main').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const {k,v}=b.dataset;
  if(Array.isArray(S[k]))S[k]=S[k].includes(v)?S[k].filter(x=>x!=v):[...S[k],v];else S[k]=S[k]==v?'':v;
  document.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',[].concat(S[x.dataset.k]).includes(x.dataset.v)));ringkas()};

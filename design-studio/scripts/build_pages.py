@@ -76,7 +76,7 @@ def paras(x): return "".join(f"<p>{e(p)}</p>" for p in (x if isinstance(x, list)
 
 def page(t, rng, d, meta, no):
     ty = d["type"]
-    src = f'<div class="src">{"Sumber: " + e(d["source"]) if d.get("source") else ""}</div>'
+    src = f'<div class="src">{"Source: " + e(d["source"]) if d.get("source") else ""}</div>'
     foot = f'<footer><span>{e(meta.get("footer",""))}</span><span>{no}</span></footer>'
     kick = f'<div class="kicker">{e(d["kicker"])}</div>' if d.get("kicker") else ""
     sub = f'<div class="sub">{e(d["subtitle"])}</div>' if d.get("subtitle") else ""
@@ -88,7 +88,7 @@ def page(t, rng, d, meta, no):
         return f'<section class="page cover {v}">{art}<div class="txt">{kick}<h1>{e(d["title"])}</h1>{sub}<div class="meta">{e(d.get("meta",""))}</div></div>{stamp}</section>'
     if ty == "toc":
         li = "".join(f'<li><b>{i:02d}</b><span>{e(x["title"])}<small>{e(x.get("note",""))}</small></span><em>{e(x.get("page",""))}</em></li>' for i, x in enumerate(d["items"], 1))
-        return f'<section class="page">{kick}<h2>{e(d.get("title","Daftar isi"))}</h2><ol class="toc">{li}</ol>{foot}</section>'
+        return f'<section class="page">{kick}<h2>{e(d.get("title","Contents"))}</h2><ol class="toc">{li}</ol>{foot}</section>'
     if ty == "chapter":
         return f'<section class="page chapter">{motif(t, rng, t["highlight"])}<div class="num">{e(d.get("number",""))}</div><h1>{e(d["title"])}</h1>{sub}</section>'
     if ty == "content":
@@ -165,7 +165,7 @@ def build(spec, out, theme=None, seed=None, html_only=False):
     meta = spec.get("meta", {}); w, h = SIZES[spec.get("size", "A4")]
     rng = random.Random(seed if seed is not None else meta.get("seed", meta.get("footer", "1")))
     fams = "&".join("family=" + f.replace(" ", "+") + ":wght@400;700" for f in {t["head"], t["body"]})
-    doc = (f'<!doctype html><html lang="{meta.get("lang","id")}"><meta charset="utf-8"><title>{e(meta.get("title","Dokumen"))}</title>'
+    doc = (f'<!doctype html><html lang="{meta.get("lang","id")}"><meta charset="utf-8"><title>{e(meta.get("title","Document"))}</title>'
            f'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?{fams}&display=swap"><style>{css(t,w,h)}</style><body>'
            + "".join(page(t, rng, d, meta, i) for i, d in enumerate(spec["pages"], 1)) + "</body></html>")
     out = Path(out); hp = out.with_suffix(".html"); hp.write_text(doc, encoding="utf-8")
@@ -180,7 +180,7 @@ def build(spec, out, theme=None, seed=None, html_only=False):
           return [...p.querySelectorAll('h1,h2,p,table,figure,blockquote,.kpis,.meta,.sub,.photo,ol')].some(x=>{const b=x.getBoundingClientRect();return b.bottom>lim+1||b.right>r.right+1})?[i+1]:[]})""")
         pg.pdf(path=str(out), prefer_css_page_size=True, print_background=True); b.close()
     print(f"OK {out}: {len(spec['pages'])} halaman, tema {t['id']}")
-    if over: print("PERINGATAN isi meluap di halaman:", over, "-> ringkas teks atau pecah halaman")
+    if over: print("WARNING content overflows on pages:", over, "-> shorten the text or split the page")
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser(); a.add_argument("spec"); a.add_argument("-o", "--out", default="dokumen.pdf")

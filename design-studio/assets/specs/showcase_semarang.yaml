@@ -1,0 +1,38 @@
+# Real photos (Wikimedia Commons), real Sentinel-2 imagery and real boundaries. Credits: ../examples/credits.json
+theme: cobalt-civic
+look: soft
+org: design-studio example
+pages:
+- layout: cover
+  style: port
+  title: "Semarang, where old town meets sea"
+  subtitle: "A photo-led area profile built from one YAML file"
+  meta: "Photo: Philip Nalangan, CC BY 4.0"
+  photo: ../examples/oldtown1.jpg
+- title: "The city meets the Java Sea along a heavily built northern shore"
+  kicker: "Satellite view"
+  head: band
+  source: "Contains modified Copernicus Sentinel data 2026 (14 October). Photos: Wikimedia Commons."
+  blocks:
+  - {type: photo, at: [0,0,8,8], src: ../examples/s2_semarang.jpg, caption: "Sentinel-2 true colour, 10 m: airport, harbour, canals and dense blocks"}
+  - {type: photo, at: [8,0,4,3], src: ../examples/blenduk.jpg, caption: "Blenduk Church, Old Town · Crisco 1492, CC BY-SA 3.0"}
+  - {type: photo, at: [8,3,4,3], src: ../examples/tugu.jpg, caption: "Tugu Muda roundabout · Midori, CC BY-SA 3.0"}
+  - {type: kpi, at: [8,6,2,2], style: dark, label: "City area", value: "385 km²", delta: "from boundary geometry"}
+  - {type: kpi, at: [10,6,2,2], style: accent, label: "Scene width", value: "17.6 km", delta: "0.16° of longitude"}
+- title: "Semarang City is compact: about one sixth the size of Cilacap"
+  kicker: "Central Java · 35 regencies and cities"
+  source: "Boundaries: BPS via geoBoundaries (CC BY 3.0 IGO). Areas computed, not official."
+  blocks:
+  - {type: map, at: [0,0,8,8], geojson: ../examples/centraljava_adm2.geojson, legend: "Area (km²)", unit: "km²", labels: false,
+     callouts: [["Semarang City","Provincial capital"],["Cilacap","Largest"],["Grobogan","Second largest"],["Magelang City","Smallest"]]}
+  - {type: chart, at: [8,0,4,4], kind: barh, title: "Six largest (km²)", categories: ["Cilacap","Grobogan","Blora","Wonogiri","Brebes","Pati"], values: [2348,2029,1947,1922,1756,1580], highlight: 0}
+  - {type: chart, at: [8,4,4,4], kind: barh, title: "Six cities (km²)", categories: ["Semarang","Salatiga","Surakarta","Pekalongan","Tegal","Magelang"], values: [385,53,46,46,39,18], highlight: 0}
+- title: "Old Town streets and canals show what a plan has to work with"
+  kicker: "Field photos"
+  source: "Photos via Wikimedia Commons. Authors and licences are listed in assets/examples/credits.json."
+  blocks:
+  - {type: photo, at: [0,0,7,5], src: ../examples/becak.jpg, caption: "Walkable heritage street with pedicab · @centraljawa, CC BY-SA 4.0"}
+  - {type: photo, at: [7,0,5,5], src: ../examples/oldtown2.jpg, caption: "Heritage facades behind canal-side sheds · Philip Nalangan, CC BY 4.0"}
+  - {type: photo, at: [0,5,4,3], src: ../examples/kotalama.jpg, caption: "Weathered arcades · siska maria eviline, CC BY 2.0"}
+  - {type: items, at: [4,5,5,3], items: [["Keep the street walkable","Shade, kerbs and slow traffic","map-pin"],["Treat the canal edge","Drainage and housing together","waves"],["Reuse old buildings","Repair before replacing","building-2"]]}
+  - {type: photo, at: [9,5,3,3], src: ../examples/hills.jpg, caption: "Bandungan uplands · Crisco 1492, CC BY-SA 4.0"}

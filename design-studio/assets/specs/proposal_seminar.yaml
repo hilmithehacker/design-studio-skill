@@ -1,0 +1,133 @@
+# All figures and places are fictional sample data.
+theme: cobalt-civic
+theme_overrides:
+  accent: '#1D5C96'
+  accent2: '#2B7CC4'
+  highlight: '#7FAAD3'
+  dark: '#0A2342'
+  series: ['#1D5C96', '#4C93C4', '#0A2342', '#7FAAD3', '#3F7DB5']
+  grad: ['#0A2342', '#2B7CC4']
+look: soft
+head: akademik
+org: University Name
+unit: Study Program · Faculty
+pages:
+- layout: cover
+  style: bersih
+  kicker: Final Project Proposal Seminar
+  title: The Official Research Title, Exactly as Written in the Proposal
+  people:
+  - [Prepared by, Student Name, Student ID]
+  - [Supervisor, Supervisor Name, 'City, Month Year']
+- title: The problem in the study area
+  kicker: Chapter I · Background
+  subtitle: One sentence with the key figure and its source
+  source: 'Source: ...'
+  grid: [12, 8]
+  blocks:
+  - type: penampang
+    at: [0, 0, 7, 8]
+    title: The process at work
+    note: Schematic, not to scale
+  - type: stats
+    at: [7, 0, 5, 3]
+    style: accent
+    items:
+    - [30%, area affected]
+    - [12 cm, rate per year]
+  - type: chart
+    at: [7, 3, 5, 5]
+    title: Change in affected area (ha)
+    style: card
+    box: true
+    categories: ['2017', '2027', '2037']
+    values: [690, 980, 1260]
+- title: Theoretical framework
+  kicker: Chapter II · Literature review
+  subtitle: Variables that influence the studied value
+  source: 'Source: ...'
+  grid: [12, 8]
+  blocks:
+  - type: input_inti
+    at: [0, 0, 12, 8]
+    inti: [dependent variable, ln P, satuan]
+    kiri:
+      huruf: S
+      judul: Object attributes
+      items: [Area, Shape, Frontage]
+    kanan:
+      huruf: N
+      judul: Location
+      items: [City center, Market, Arterial road, School, Healthcare, River]
+    bawah:
+      huruf: Q
+      judul: Factors studied
+      sorot: true
+      items: [Factor one, Factor two, Factor three, Factor four]
+- title: Variable measurement
+  kicker: Chapter IV · Data
+  subtitle: How each variable is computed for every unit
+  source: 'Source: ...'
+  grid: [12, 8]
+  blocks:
+  - type: ukur_variabel
+    at: [0, 0, 8, 8]
+    unit: parcels
+    zona: risk zone
+    objek:
+    - [landmark, City center]
+    - [store, Market]
+    - [waves, River]
+    - [school, School]
+    note: Illustration
+  - type: items
+    at: [8, 0, 4, 8]
+    title: Variable group
+    box: true
+    style: card
+    items:
+    - [Attributes, Area and shape]
+    - [Location, Distance to facilities]
+    - [Hazard, Distance to zone and elevation]
+- title: Model comparison
+  kicker: Chapter IV · Objective 1
+  subtitle: Every model gets the same data, variables and number of trials
+  source: 'Source: ...'
+  grid: [12, 8]
+  blocks:
+  - type: tangga_model
+    at: [0, 0, 12, 8]
+    title: From simple to complex
+    models:
+    - [Linear, straight line, lurus]
+    - [GAM, smooth curve, lengkung]
+    - [Forest, tree average, pohon]
+    - [SVR, kernel margin, kernel]
+    - [Boosting, stepwise, boost]
+- title: Validation and boundary test
+  kicker: Chapter IV · Testing
+  subtitle: Test on new locations, then check the zone boundary
+  source: 'Source: ...'
+  grid: [12, 8]
+  blocks:
+  - type: cv_spasial
+    at: [0, 0, 6, 8]
+    note: Illustration
+  - type: desain_batas
+    at: [6, 0, 6, 8]
+    box: true
+    style: card
+    batas: zone boundary
+    note: Diagram
+- title: Research schedule
+  kicker: Chapter V · Plan
+  grid: [12, 8]
+  blocks:
+  - type: gantt
+    at: [0, 0, 12, 8]
+    periods: [Oct, Nov, Dec, Jan, Feb, Mar]
+    rows:
+    - [Proposal, 0, 3]
+    - [Data, 2, 4]
+    - [Modeling, 3, 5]
+    - [Writing, 4, 6]

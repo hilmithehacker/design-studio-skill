@@ -84,7 +84,7 @@ def takeaway(c, p, gname, area):
     x, y, w, h = area; t, k = c.t, c.k; th = .5 * k; ty = y + h - th
     if GAYA[gname]["box"] in ("none", "column", "bar"):
         c.line(x, ty + .04 * k, x + w, ty + .04 * k, t["ink"], 1)
-        c.text(x, ty + .08 * k, 1.35 * k, th - .1 * k, p.get("label_takeaway", "Jadi apa?"), 14, t["accent"], True, True, valign="m")
+        c.text(x, ty + .08 * k, 1.35 * k, th - .1 * k, p.get("label_takeaway", "So what?"), 14, t["accent"], True, True, valign="m")
         c.text(x + 1.45 * k, ty + .08 * k, w - 1.45 * k, th - .1 * k, text, 12.5, t["ink"], valign="m", min_size=9)
     else:
         sp = c.rect(x, ty + .04 * k, w, th - .06 * k, fill=t["dark"], r=.0 if gname == "blok" else .1 * k)

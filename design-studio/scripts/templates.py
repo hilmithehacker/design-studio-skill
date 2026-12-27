@@ -39,11 +39,11 @@ def apply(page, portrait, index=0):
     if name == "auto":
         cand = [k for k, v in LAYOUTS.items() if len(v["slots"]) == n and k.startswith("p-") == portrait]
         if not cand: cand = [k for k, v in LAYOUTS.items() if len(v["slots"]) == n]
-        if not cand: raise SystemExit(f"tidak ada template untuk {n} blok; tulis 'at' manual")
+        if not cand: raise SystemExit(f"no template for {n} blocks; write 'at' manually")
         name = cand[index % len(cand)]
-    if name not in LAYOUTS: raise SystemExit(f"template tidak dikenal: {name} (lihat: templates.py list)")
+    if name not in LAYOUTS: raise SystemExit(f"unknown template: {name} (see: templates.py list)")
     slots = LAYOUTS[name]["slots"]
-    if n != len(slots): raise SystemExit(f"template {name} perlu {len(slots)} blok, ada {n}")
+    if n != len(slots): raise SystemExit(f"template {name} needs {len(slots)} blocks, got {n}")
     page = {**page, "grid": LAYOUTS[name]["grid"], "blocks": [{**b, "at": s} for b, s in zip(blocks, slots)]}
     return page
 
@@ -52,34 +52,34 @@ def B(type, **k): return dict(type=type, **k)
 def K(v, lab, st="card", **k): return B("kpi", value=v, label=lab, style=st, **k)
 def T(s, body, ic="target", **k): return B("text", title=s, text=body, **k)
 def IT(title, rows, **k): return B("items", title=title, items=rows, **k)
-def CH(title, kind="bar", **k): return B("chart", title=title, chart=kind, categories=["2022", "2023", "2024", "2025", "2026"], series=[{"name": "Contoh", "values": [42, 48, 55, 61, 70]}], **k)
+def CH(title, kind="bar", **k): return B("chart", title=title, chart=kind, categories=["2022", "2023", "2024", "2025", "2026"], series=[{"name": "Sample", "values": [42, 48, 55, 61, 70]}], **k)
 def R(title, template, *blocks): return dict(layout="bento", title=title, template=template, blocks=list(blocks))
-ROWS = [["Temuan pertama", "Tulis bukti dan angkanya"], ["Temuan kedua", "Sebut lokasi dan kelompok terdampak"], ["Temuan ketiga", "Jelaskan implikasi keputusannya"]]
+ROWS = [["First finding", "State the evidence and figure"], ["Second finding", "Name the place and affected group"], ["Third finding", "Explain what it means for the decision"]]
 RECIPES = {
- "eksekutif": R("[Kesimpulan utama dalam satu kalimat]", "kpi-4-2", K("[x]", "indikator 1", "accent"), K("[x]", "indikator 2"), K("[x]", "indikator 3"), K("[x]", "indikator 4", "dark"), CH("Tren indikator kunci", "area"), IT("Tiga hal yang perlu diputuskan", ROWS)),
- "profil-wilayah": R("[Apa yang khas dari wilayah ini]", "bento-6", B("popyramid", title="Penduduk (ribu)", groups=["0-14", "15-29", "30-44", "45-59", "60+"], left=[12, 14, 13, 9, 5], right=[11, 14, 13, 10, 6]), B("treemap", title="Guna lahan", items=[["Permukiman", 41], ["Sawah", 27], ["Tambak", 18], ["Industri", 9], ["RTH", 5]]), K("[x]", "luas wilayah (ha)", "accent"), B("waffle", title="Mata pencaharian", items=[["Jasa", 46], ["Industri", 34], ["Tani & nelayan", 20]]), CH("Pertumbuhan penduduk", "line"), B("pictogram", title="Akses air", value=7, total=10, glyph="house", cols=5, label="rumah tersambung")),
- "diagnosis": R("[Akar masalah, bukan daftar gejala]", "hero-kiri-2", B("tree", title="Pohon masalah", root="[Masalah inti]", branches=[["Sebab 1", ["Faktor a", "Faktor b"]], ["Sebab 2", ["Faktor c", "Faktor d"]], ["Sebab 3", ["Faktor e", "Faktor f"]]]), B("radar", title="Profil layanan", axes=["Air", "Akses", "Hunian", "RTH", "Ekonomi"], series=[{"name": "Eksisting", "values": [40, 62, 45, 20, 58]}, {"name": "Target", "values": [80, 75, 70, 40, 70]}]), B("dumbbell", title="Kesenjangan", names=["Eksisting", "Target"], rows=[["Air", 61, 90], ["Sanitasi", 55, 85], ["RTH", 9, 30]])),
- "kebijakan": R("[Pilihan kebijakan yang disarankan]", "atas-bawah", B("cards", items=[["Opsi A", "Uraikan manfaat, biaya, dan syarat", "shield"], ["Opsi B", "Uraikan manfaat, biaya, dan syarat", "house"], ["Opsi C", "Uraikan manfaat, biaya, dan syarat", "map-pin"]]), B("table", title="Penilaian opsi", rows=[["Kriteria", "Opsi A", "Opsi B", "Opsi C"], ["Efektivitas", "ball:4", "ball:3", "ball:2"], ["Biaya", "ball:2", "ball:3", "ball:4"], ["Kesiapan", "ball:3", "ball:4", "ball:1"]])),
- "roadmap": R("[Urutan pelaksanaan dan syarat tiap tahap]", "atas-bawah", B("milestones", items=[["2027", "Siapkan", "Data dan regulasi"], ["2028", "Uji coba", "Lokasi percontohan"], ["2029", "Perluas", "Kawasan prioritas"], ["2030", "Evaluasi", "Ukur dampak"]]), B("gantt", title="Jadwal", periods=["TW1", "TW2", "TW3", "TW4"], rows=[["Survei", 1, 1], ["Analisis", 2, 3], ["Konsultasi", 3, 4]])),
- "pasar": R("[Seberapa besar peluangnya]", "hero-kiri-3", B("bubbles", title="Potensi pasar", items=[["Total", "[x]", "seluruh pasar"], ["Terjangkau", "[x]", "bisa dilayani"], ["Sasaran", "[x]", "5 tahun"]]), B("discs", title="Tahapan", items=[["Total", "100"], ["Siap", "60"], ["Target", "25"]]), B("lollipop", title="Segmen", items=[["A", 62], ["B", 48], ["C", 31]]), K("[x]%", "pertumbuhan tahunan", "accent", arrow=True)),
- "anggaran": R("[Ke mana uang pergi dan dari mana]", "kuadran", B("treemap", title="Alokasi", items=[["Drainase", 34], ["Tanggul", 26], ["Air", 18], ["RTH", 12], ["Data", 10]]), B("flow", title="Sumber ke program", links=[["APBD", "Drainase", 34], ["APBD", "RTH", 12], ["APBN", "Tanggul", 26], ["KPBU", "Air", 18]]), B("waterfall", title="Perubahan pagu", steps=[["2025", 80], ["Tambah", 24], ["Efisiensi", -9]], total="2026"), B("waffle", title="Porsi sumber", items=[["APBD", 54], ["APBN", 31], ["KPBU", 15]])),
- "statistik": R("[Hubungan yang ditemukan data]", "hero-kiri-2", B("scatter", title="Hubungan dua variabel", x="variabel X", y="variabel Y", points=[[1, 2.1], [2, 2.6], [3, 3.9], [4, 4.1], [5, 5.6], [6, 5.9], [7, 7.4], [8, 7.6]]), B("heatgrid", title="Matriks korelasi (contoh)", cols=["A", "B", "C"], rows=[["A", 1, .4, .2], ["B", .4, 1, .6], ["C", .2, .6, 1]]), IT("Cara membaca", ROWS)),
- "angka": R("Capaian tahun ini dalam angka", "penuh", B("mosaic", cols=6, rows=3, items=[{"v": "14,8%", "label": "RTH publik", "span": [2, 1]}, {"icon": "trees"}, {"v": "82", "label": "skor"}, {"v": "Rp41 M", "label": "anggaran", "span": [2, 2]}, {"icon": "bus"}, {"v": "12 km", "label": "tanggul", "span": [2, 1]}, {"icon": "recycle"}, {"icon": "users"}, {"v": "6", "label": "program", "span": [2, 1]}, {"icon": "droplets"}, {"icon": "house"}])),
- "ekosistem": R("[Siapa berperan apa]", "hero-kiri-2", B("hub", center="Program", items=[["Pemda", "regulasi", "landmark"], ["Warga", "pengelola", "users"], ["Kampus", "riset", "graduation-cap"], ["Swasta", "pendanaan", "building-2"]]), IT("Peran kunci", ROWS), B("radial", title="Kesiapan mitra", center="skor", items=[["Pemda", 80], ["Warga", 65], ["Kampus", 72], ["Swasta", 40]])),
+"executive": R("[Main conclusion in one sentence]", "kpi-4-2", K("[x]", "indicator 1", "accent"), K("[x]", "indicator 2"), K("[x]", "indicator 3"), K("[x]", "indicator 4", "dark"), CH("Key indicator trend", "area"), IT("Three things to decide", ROWS)),
+ "area-profile": R("[What is distinctive about this area]", "bento-6", B("popyramid", title="Population (thousand)", groups=["0-14", "15-29", "30-44", "45-59", "60+"], left=[12, 14, 13, 9, 5], right=[11, 14, 13, 10, 6]), B("treemap", title="Land use", items=[["Housing", 41], ["Rice fields", 27], ["Fish ponds", 18], ["Industry", 9], ["Green", 5]]), K("[x]", "area (ha)", "accent"), B("waffle", title="Livelihoods", items=[["Services", 46], ["Industry", 34], ["Farm & fishing", 20]]), CH("Population growth", "line"), B("pictogram", title="Water access", value=7, total=10, glyph="house", cols=5, label="homes connected")),
+ "diagnosis": R("[Root causes, not a list of symptoms]", "hero-kiri-2", B("tree", title="Problem tree", root="[Core problem]", branches=[["Cause 1", ["Factor a", "Factor b"]], ["Cause 2", ["Factor c", "Factor d"]], ["Cause 3", ["Factor e", "Factor f"]]]), B("radar", title="Service profile", axes=["Water", "Access", "Housing", "Green", "Economy"], series=[{"name": "Current", "values": [40, 62, 45, 20, 58]}, {"name": "Target", "values": [80, 75, 70, 40, 70]}]), B("dumbbell", title="Gap", names=["Current", "Target"], rows=[["Water", 61, 90], ["Sanitation", 55, 85], ["Green", 9, 30]])),
+ "policy": R("[Recommended policy option]", "atas-bawah", B("cards", items=[["Option A", "Describe benefit, cost and conditions", "shield"], ["Option B", "Describe benefit, cost and conditions", "house"], ["Option C", "Describe benefit, cost and conditions", "map-pin"]]), B("table", title="Option scoring", rows=[["Criterion", "Option A", "Option B", "Option C"], ["Effectiveness", "ball:4", "ball:3", "ball:2"], ["Cost", "ball:2", "ball:3", "ball:4"], ["Readiness", "ball:3", "ball:4", "ball:1"]])),
+ "roadmap": R("[Delivery order and conditions per stage]", "atas-bawah", B("milestones", items=[["2027", "Prepare", "Data and rules"], ["2028", "Pilot", "Trial sites"], ["2029", "Expand", "Priority areas"], ["2030", "Evaluate", "Measure impact"]]), B("gantt", title="Schedule", periods=["Q1", "Q2", "Q3", "Q4"], rows=[["Survey", 1, 1], ["Analysis", 2, 3], ["Consultation", 3, 4]])),
+ "market": R("[How big is the opportunity]", "hero-kiri-3", B("bubbles", title="Market potential", items=[["Total", "[x]", "whole market"], ["Serviceable", "[x]", "can be served"], ["Target", "[x]", "5 years"]]), B("discs", title="Stages", items=[["Total", "100"], ["Ready", "60"], ["Target", "25"]]), B("lollipop", title="Segments", items=[["A", 62], ["B", 48], ["C", 31]]), K("[x]%", "annual growth", "accent", arrow=True)),
+ "budget": R("[Where the money goes and comes from]", "kuadran", B("treemap", title="Allocation", items=[["Drainage", 34], ["Seawall", 26], ["Water", 18], ["Green", 12], ["Data", 10]]), B("flow", title="Source to program", links=[["Local", "Drainage", 34], ["Local", "Green", 12], ["National", "Seawall", 26], ["PPP", "Water", 18]]), B("waterfall", title="Ceiling change", steps=[["2025", 80], ["Added", 24], ["Savings", -9]], total="2026"), B("waffle", title="Funding share", items=[["Local", 54], ["National", 31], ["PPP", 15]])),
+ "statistics": R("[Relationship found in the data]", "hero-kiri-2", B("scatter", title="Two variables", x="variable X", y="variable Y", points=[[1, 2.1], [2, 2.6], [3, 3.9], [4, 4.1], [5, 5.6], [6, 5.9], [7, 7.4], [8, 7.6]]), B("heatgrid", title="Correlation matrix (sample)", cols=["A", "B", "C"], rows=[["A", 1, .4, .2], ["B", .4, 1, .6], ["C", .2, .6, 1]]), IT("How to read it", ROWS)),
+ "numbers": R("This year in numbers", "penuh", B("mosaic", cols=6, rows=3, items=[{"v": "14.8%", "label": "public green", "span": [2, 1]}, {"icon": "trees"}, {"v": "82", "label": "score"}, {"v": "Rp41B", "label": "budget", "span": [2, 2]}, {"icon": "bus"}, {"v": "12 km", "label": "seawall", "span": [2, 1]}, {"icon": "recycle"}, {"icon": "users"}, {"v": "6", "label": "programs", "span": [2, 1]}, {"icon": "droplets"}, {"icon": "house"}])),
+ "ecosystem": R("[Who plays which role]", "hero-kiri-2", B("hub", center="Program", items=[["Government", "rules", "landmark"], ["Residents", "operators", "users"], ["University", "research", "graduation-cap"], ["Private", "funding", "building-2"]]), IT("Key roles", ROWS), B("radial", title="Partner readiness", center="score", items=[["Government", 80], ["Residents", 65], ["University", 72], ["Private", 40]])),
 }
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["list", "new"]); ap.add_argument("names", nargs="*")
     ap.add_argument("-o", "--out", default="spec.yaml"); ap.add_argument("--theme", default="pesisir-rob"); a = ap.parse_args()
     if a.cmd == "list":
-        for n, v in LAYOUTS.items(): print(f"tata letak  {n:16s} {len(v['slots'])} blok")
-        for n, v in RECIPES.items(): print(f"resep       {n:16s} {v['title']}")
+        for n, v in LAYOUTS.items(): print(f"layout  {n:16s} {len(v['slots'])} blocks")
+        for n, v in RECIPES.items(): print(f"recipe  {n:16s} {v['title']}")
         return
     import yaml
     bad = [n for n in a.names if n not in RECIPES]
-    if bad or not a.names: sys.exit(f"resep tidak dikenal: {bad}. Pilihan: {', '.join(RECIPES)}")
-    pages = [{"layout": "cover", "style": "glass", "title": "[Judul]", "subtitle": "[Subjudul]", "meta": "[Tahun]"}] + [copy.deepcopy(RECIPES[n]) for n in a.names]
-    with open(a.out, "w", encoding="utf-8") as f: yaml.safe_dump({"theme": a.theme, "org": "[Organisasi]", "pages": pages}, f, allow_unicode=True, sort_keys=False, width=110)
-    print("ditulis", a.out, "- ganti semua [..] dan angka contoh")
+    if bad or not a.names: sys.exit(f"unknown recipe: {bad}. Choices: {', '.join(RECIPES)}")
+    pages = [{"layout": "cover", "style": "glass", "title": "[Title]", "subtitle": "[Subtitle]", "meta": "[Year]"}] + [copy.deepcopy(RECIPES[n]) for n in a.names]
+    with open(a.out, "w", encoding="utf-8") as f: yaml.safe_dump({"theme": a.theme, "org": "[Organisation]", "pages": pages}, f, allow_unicode=True, sort_keys=False, width=110)
+    print("wrote", a.out, "- replace every [..] and sample figure")
 
 if __name__ == "__main__": main()

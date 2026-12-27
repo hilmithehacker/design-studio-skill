@@ -1,0 +1,113 @@
+# All figures and places are fictional sample data.
+theme: pesisir-monsoon
+meta:
+  footer: Illustrative data
+  seed: 11
+slides:
+- layout: cover
+  variant: split
+  kicker: Sample planning presentation
+  title: A sea wall alone will not stop tidal flooding
+  subtitle: A direction for the coastal area of Example District, 2027–2031
+  meta: Planning Studio · Fictional data for demonstration
+- layout: kpi
+  kicker: Existing conditions
+  title: Flooding already covers a third of the built-up area
+  kpis:
+  - value: 34%
+    label: Built-up land flooded by tides at least once a year
+  - value: '2,150'
+    label: Households inside the flood zone
+  - value: 7 cm
+    label: Average land subsidence per year
+  - value: '3'
+    label: Priority villages
+  takeaway: Subsidence leaves every embankment built today a little lower each year.
+  source: Illustrative figures, not field data
+- layout: chart
+  title: Village C has the largest flooded area, almost twice that of Village A
+  type: bar
+  unit: Flooded area (ha)
+  categories: [Village C, Village B, Village D, Village A]
+  series:
+  - name: Flooded area
+    values: [86, 61, 52, 45]
+  highlight: Village C
+  takeaway: Phase one focuses on Village C so the largest benefit arrives first.
+  source: Illustrative figures
+- layout: waterfall
+  title: Four measures can cut the flooded area from 244 ha to 96 ha
+  unit: Flooded area (ha)
+  good: down
+  steps:
+  - label: Today
+    value: 244
+    total: true
+  - label: Polder and pumps
+    value: -68
+  - label: Primary drainage
+    value: -41
+  - label: Mangroves
+    value: -22
+  - label: Groundwater control
+    value: -17
+  - label: 2031 target
+    total: true
+  takeaway: The polder gives the largest reduction, but it only lasts if groundwater pumping is controlled.
+  source: Illustrative scenario
+- layout: matrix
+  title: Groundwater control matters a lot but is the hardest to carry out
+  x_axis: Ease of delivery
+  y_axis: Impact
+  quadrants: [Prepare for long term, Do now, Defer, Quick wins]
+  points:
+  - label: Groundwater control
+    x: 0.2
+    y: 0.82
+  - label: Polder and pumps
+    x: 0.58
+    y: 0.88
+  - label: Primary drainage
+    x: 0.72
+    y: 0.66
+  - label: Mangrove restoration
+    x: 0.8
+    y: 0.3
+  source: Illustrative scoring; replace with stakeholder results
+- layout: timeline
+  title: Quick works start in 2027 so the polder can operate by 2030
+  periods: ['2027', '2028', '2029', '2030', '2031']
+  tracks:
+  - name: Primary drainage
+    bars:
+    - start: 1
+      end: 2
+      label: Channel dredging
+      key: true
+  - name: Polder and pumps
+    bars:
+    - start: 1
+      end: 1
+      label: Design
+    - start: 2
+      end: 4
+      label: Construction
+      key: true
+  - name: Groundwater
+    bars:
+    - start: 1
+      end: 2
+      label: Regulation
+    - start: 3
+      end: 5
+      label: Enforcement and piped water
+  - name: Mangroves
+    bars:
+    - start: 2
+      end: 5
+      label: Plant and maintain
+- layout: closing
+  title: Three decisions needed this year
+  actions: [Confirm Village C as the phase one site, Budget the polder design in the 2027 work plan, Start a deep-well inventory as the basis
+      for regulation]
+  meta: Sample · all figures fictional

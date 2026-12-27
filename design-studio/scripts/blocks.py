@@ -114,7 +114,7 @@ def stats(c, x, y, w, h, b):
 def chart(c, x, y, w, h, b):
     x, y, w, h, ink, mut = panel(c, x, y, w, h, b); k = c.k
     kind = b.get("kind", "bar"); cats = b["categories"]
-    series = b.get("series") or [{"name": b.get("name", "Nilai"), "values": b["values"]}]
+    series = b.get("series") or [{"name": b.get("name", "Value"), "values": b["values"]}]
     foot = b.get("insight")
     if foot: h -= .42 * k; c.text(x, y + h + .04, w, .38 * k, foot, 10, ink, True, min_size=8.5)
     data = CategoryChartData(); data.categories = cats
@@ -190,7 +190,7 @@ def gauge(c, x, y, w, h, b):
         cx, cy = x + cw * i + cw / 2, y + r + max(0, (h - r - .34 * k) / 2)
         c.sector(cx, cy, r * .68, r, 180, 360, mix(c.t["surface"], ink, .13))
         c.sector(cx, cy, r * .68, r, 180, 180 + 180 * min(v, 100) / 100, col(c, i) if b.get("style") not in ("dark", "accent") else ink)
-        c.text(cx - r * .62, cy - r * .42, r * 1.24, r * .42, f"{v}%".replace(".", ","), r / k * 24, ink, True, True, "c", "b", min_size=10)
+        c.text(cx - r * .62, cy - r * .42, r * 1.24, r * .42, f"{v}%", r / k * 24, ink, True, True, "c", "b", min_size=10)
         c.text(cx - cw / 2 + .04, cy + .04, cw - .08, .3 * k, lab, 9.5, mut, align="c", min_size=8)
 
 def progress(c, x, y, w, h, b):
@@ -201,7 +201,7 @@ def progress(c, x, y, w, h, b):
         if ic: d = min(.32 * k, rh * .7); c.badge(ic[0], x, ry + (rh - d) / 2, d, col(c, i), "#FFFFFF", True); off = d + .1
         bw = w - off
         c.text(x + off, ry + rh * .08, bw - .7 * k, rh * .5, lab, 10, ink, True, valign="b", min_size=8)
-        c.text(x + w - .7 * k, ry + rh * .08, .7 * k, rh * .5, b.get("fmt", "{}%").format(v).replace(".", ","), 11, ink, True, True, "r", "b", min_size=8)
+        c.text(x + w - .7 * k, ry + rh * .08, .7 * k, rh * .5, b.get("fmt", "{}%").format(v), 11, ink, True, True, "r", "b", min_size=8)
         th = min(.1 * k, rh * .18)
         c.rect(x + off, ry + rh * .66, bw, th, fill=mix(c.t["surface"], ink, .12), r=th / 2)
         c.rect(x + off, ry + rh * .66, bw * min(v / mx, 1), th, fill=col(c, i) if b.get("multi", True) else c.t["accent"], r=th / 2)
@@ -270,7 +270,7 @@ def tags(c, x, y, w, h, b):
     for i, t in enumerate(b["items"]):
         tw = min(w, measure(t, c.t["body"], 10 * k, True) + .26 * k)
         if cx + tw > x + w: cx, cy = x, cy + th + .08 * k
-        if cy + th > y + h: c.warn.append(f"tag terpotong (hal {c.page})"); break
+        if cy + th > y + h: c.warn.append(f"tags truncated (page {c.page})"); break
         c.rect(cx, cy, tw, th, fill=col(c, i), r=th / 2); c.text(cx, cy, tw, th, t, 10, on(c, col(c, i)), True, align="c", valign="m", min_size=8)
         cx += tw + .08 * k
 
@@ -293,11 +293,11 @@ def table(c, x, y, w, h, b):
                 v = int(s[5:]); d = min(rh, cw) * .6; mx, my = cx + cw / 2, ry + rh / 2
                 c.oval(mx, my, d / 2, line=c.t["accent"], lw=1.25)
                 if v: c.sector(mx, my, 0, d / 2 * .82, -90, -90 + 90 * v, c.t["accent"]) if v < 4 else c.oval(mx, my, d / 2 * .82, fill=c.t["accent"])
-            elif i and s.split(":")[0] in ("tinggi", "sedang", "rendah"):
-                lv, _, lab = s.partition(":"); fill = {"tinggi": "#B42318", "sedang": "#E8A317", "rendah": "#2E7D4F"}[lv]
+            elif i and s.split(":")[0] in ("high", "medium", "low"):
+                lv, _, lab = s.partition(":"); fill = {"high": "#B42318", "medium": "#E8A317", "low": "#2E7D4F"}[lv]
                 ph = min(rh * .72, .3 * k); pw = cw * .84
                 c.rect(cx + (cw - pw) / 2, ry + (rh - ph) / 2, pw, ph, fill=fill, r=ph / 2)
-                c.text(cx + (cw - pw) / 2, ry + (rh - ph) / 2, pw, ph, lab or lv.title(), 9, "#1A1200" if lv == "sedang" else "#FFFFFF", True, align="c", valign="m", min_size=7.5)
+                c.text(cx + (cw - pw) / 2, ry + (rh - ph) / 2, pw, ph, lab or lv.title(), 9, "#1A1200" if lv == "medium" else "#FFFFFF", True, align="c", valign="m", min_size=7.5)
             else:
                 c.text(cx + .07, ry, cw - .12, rh, s, size, fg, i == 0 or j == 0, align=al, valign="m", min_size=7.5)
             cx += cw
@@ -466,7 +466,7 @@ def photo(c, x, y, w, h, b):
     elif b.get("scene"):
         import scenes; scenes.draw(c, x, y, w, h, b["scene"], b.get("seed", 3))
     else:
-        c.warn.append(f"foto belum diisi, dipakai ilustrasi (hal {c.page})")
+        c.warn.append(f"no photo given, illustration used (page {c.page})")
         c.gradient(x, y, w, h, mix(c.t["bg"], c.t["accent"], .12), mix(c.t["bg"], c.t["accent"], .45))
         orn.iso_city(c, x, y, w, h, c.t["series"][:4], mix(c.t["bg"], c.t["accent"], .2), b.get("seed", 5), 5)
     if b.get("caption"):
@@ -507,7 +507,7 @@ def choropleth(c, x, y, w, h, b):
                 c.poly([P(p) for p in r[::step_]], fill=ramp[cls], line="#FFFFFF", lw=1)
             big = max(rings, key=len); cent[prop[name]] = (sum(P(p)[0] for p in big) / len(big), sum(P(p)[1] for p in big) / len(big))
     val = {p[name]: p[field] for p, _ in feats}
-    fmt = lambda v: f"{v:,.1f}".replace(",", "X").replace(".", ",").replace("X", ".")
+    fmt = lambda v: f"{v:,.0f}" if v == int(v) or v >= 100 else f"{v:,.1f}"
     if b.get("labels", True):
         for nm, (mx, my) in cent.items():
             if nm not in [q[0] for q in call]:
@@ -537,7 +537,7 @@ def choropleth(c, x, y, w, h, b):
         c.text(lx + .32 * k, yy - .02, leg - .4 * k, .18 * k, f"{fmt(lo + i * step)} – {fmt(lo + (i + 1) * step)}", 8, ink, min_size=7)
     nx, ny = x + side + .1, y + h - .55 * k
     c.poly([(nx + .09 * k, ny), (nx + .18 * k, ny + .28 * k), (nx + .09 * k, ny + .2 * k), (nx, ny + .28 * k)], fill=ink)
-    c.text(nx - .05, ny + .3 * k, .28 * k, .2 * k, "U", 9, ink, True, align="c", fit=False)
+    c.text(nx - .05, ny + .3 * k, .28 * k, .2 * k, "N", 9, ink, True, align="c", fit=False)
     if geo:
         km_in = 111.32 / s; nice = [1, 2, 5, 10, 20, 25, 50, 100, 200]
         L_km = max([n for n in nice if n / km_in <= aw * .28] or [1]); ln = L_km / km_in

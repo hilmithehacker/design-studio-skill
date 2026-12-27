@@ -1,88 +1,112 @@
 ---
 name: design-studio
-description: Studio desain serbaguna untuk bidang apa pun. Gunakan setiap kali pengguna ingin membuat atau mempercantik slide, presentasi, laporan, proposal, sampul, poster, infografis, carousel media sosial, diagram, grafik, peta, atau portofolio, juga saat hasil diminta rapi, menarik, dan tidak terlihat buatan AI, walau kata "desain" tidak disebut. Use for any visual or document design request such as slides, reports, covers, posters, infographics, social posts, diagrams, charts or maps, in any field and language.
+description: General-purpose design studio for any field. Use whenever the user wants to create or improve slides, presentations, reports, proposals, covers, posters, infographics, social carousels, diagrams, charts, maps or portfolios, including when the result should look tidy, engaging and not AI-made, even if the word "design" is never used. Use for any visual or document design request, in any field and language.
 ---
 
 # Design Studio
 
-Untuk bidang dan bahasa apa pun: bisnis, pendidikan, riset, pemasaran, pemerintahan, komunitas, pribadi. Urutan kerja: **pesan → struktur → bentuk visual → gaya → periksa**. Ikuti bahasa pengguna.
+For any field and language: business, education, research, marketing, government, community, personal. Order of work: **message → structure → visual form → style → check**. Reply in the user's language.
 
-## Mulai di sini
+## Style library
 
-Skill ini fleksibel: kemauan pengguna mengalahkan bawaan, template, dan contoh. Rincian: `references/23_alur_fleksibel.md`.
+**Default style and template: geo consulting** (`scripts/build_consult.py`, sheet `assets/gallery/style_geo_consulting.jpg`): clean, elegant, professional and dense. Use it for any deck or report-like presentation unless the user asks for another style or gives their own template. Without maps, keep the same type, boxes, colour, spacing and diagram rules. Past designs are kept as reference; see `references/24_style_library.md`.
 
-1. **Tanya dulu** bila data, warna, suasana, atau format belum jelas dan akan mengubah hasil: satu pesan, paling banyak 4 hal, tiap hal boleh dijawab "bebas". Arah sudah jelas, "terserah", atau revisi spesifik: langsung kerjakan.
-2. **Racik gaya baru** untuk tiap karya (`scripts/racik_gaya.py`); jangan mengulang tampilan yang sama.
-3. **Revisi** hanya yang diminta; "terlalu X" berarti geser satu tingkat.
-4. **Dua kali ditolak** pada hal yang sama: tunjukkan 3 opsi yang benar-benar berbeda untuk bagian itu.
-5. **Hemat**: sunting per halaman, render yang berubah saja.
+## Consulting pages: for dense decks that need argument, not only visuals
 
-## Gaya bahasa
+Use `scripts/build_consult.py` as the starting point when the user wants a consulting-style deck or a report-like presentation. Keep its habits:
 
-Natural dan tidak berlebihan, seperti konsultan menjelaskan kepada klien. Berlaku untuk isi karya dan balasan kepada pengguna, kecuali pengguna meminta gaya lain.
-- Sebut temuan atau keputusan lebih dulu, lalu buktinya, lalu artinya.
-- Judul lugas dan spesifik. Tanpa superlatif ("revolusioner", "terbaik"), slogan, atau kalimat pemancing.
-- Klaim setara dengan buktinya; bedakan fakta, estimasi, dan saran.
-- Kalimat pendek, kata sehari-hari; istilah teknis hanya bila audiens memakainya.
-Rincian dan contoh: `references/07_copywriting_id.md`.
+- The title is a full finding of about two lines, with the implication ("..., so ...").
+- Every page carries narrative text beside the exhibits: what it shows, why it matters, what it cannot show.
+- Number exhibits, give units, and put a source line on every page.
+- Prefer real maps (`scripts/geodata.py`) and licensed photos. Label judgement and proposals as such.
+- Change the layout from page to page; do not repeat one grid.
 
-## Alur
+The page functions contain Semarang text and figures. Copy the file, then rewrite every sentence for the user's data.
 
-1. Susun kerangka: satu pesan per halaman.
-2. Pakai data yang ada sumbernya; yang belum ada tulis `[data: …]`. Jangan mengarang.
-3. Pilih bentuk visual dari isi: grafik, diagram, foto, ikon, ilustrasi, peta.
-4. Bangun dengan alat paling ringan yang cukup. Daftar alat, tema, dan referensi: `references/00_alat_dan_indeks.md`. Baca hanya yang dibutuhkan. Template dari pengguna selalu didahulukan.
-5. Lihat hasil render: tidak ada teks meluber atau bertumpuk, garis tersambung, hierarki jelas, terbaca. Daftar periksa: `references/10_qa.md`.
+## Studio templates: the first choice for visual, map and data heavy 16:9 decks
 
-Hindari ciri hasil generik: lebih dari 3 keluarga warna, hiasan tanpa fungsi, kotak otomatis di semua halaman, lis warna di tepi kotak, judul slogan (`references/18_anti_ai_slop.md`). Permintaan pengguna tetap didahulukan.
+`scripts/build_studio.py` + `assets/specs/studio_semarang.yaml` give ten ready page types (`cover`, `map_dashboard`, `trend`, `framework`, `layers`, `flows`, `priority`, `roadmap`, `budget`, `photo_story`). Copy the spec, replace the data and pick pages; `--theme` changes colors, `--pptx` writes a deck with editable text. Preview: `assets/gallery/studio.jpg`. Charts and shapes are baked into the slide picture, so use `build_dense.py` when every shape must stay editable. Mark any figure that is not real as illustrative. New page types go in `build_studio.py` using the components in `scripts/viz.py`.
 
-## Mode tambahan: peta dan perencanaan wilayah
+## Start here
 
-Aktif hanya bila isi menyangkut lokasi atau pengguna memintanya (perencanaan wilayah dan kota, lingkungan, logistik, sebaran cabang, peta cerita). Sudah tersedia: `scripts/maps.py`, `scripts/storymap.py`, `scripts/satelit.py`, `references/06_perencanaan_pemerintah.md`, `references/17_gaya_diagram_peta.md`, `references/20_gaya_dari_referensi.md`. Pakai data lokasi nyata, cantumkan sumber, skala, dan legenda.
+The skill is flexible: what the user wants beats defaults, templates and examples. Details: `references/23_flexible_workflow.md`.
 
-## Referensi (baca hanya yang dibutuhkan)
+1. **Ask first** when data, color, mood or format is unclear and would change the result: one message, at most 4 items, each may be answered "you choose". If the direction is clear, or the revision is specific, start.
+2. **Mix a new style** for each piece (`scripts/racik_gaya.py`); do not repeat the same look.
+3. **Revise** only what was asked; "too X" means move one step.
+4. **Rejected twice** on the same point: show 3 clearly different options for that part.
+5. **Be economical**: edit page by page, render only what changed.
 
-**Alur dan isi**
-- `references/23_alur_fleksibel.md`: bertanya, meracik gaya, revisi, opsi
-- `references/00_alat_dan_indeks.md`: perintah skrip, mesin, tema
-- `references/01_narasi_konsultan.md`: struktur cerita
-- `references/07_copywriting_id.md`: judul dan gaya bahasa
-- `references/10_qa.md`: daftar periksa
-- `references/18_anti_ai_slop.md`: ciri hasil generik
+## Writing voice
 
-**Bentuk dan gaya**
-- `references/02_chart_diagram.md`: memilih grafik dan diagram
-- `references/03_tipografi_warna.md`: huruf dan warna
-- `references/04_prinsip_tata_letak.md`: grid dan hierarki
-- `references/08_natural_berjiwa.md`: arah seni
-- `references/15_ornamen_efek.md`: ornamen, bayangan, gradien
-- `references/19_campur_terbuka_dan_kotak.md`: kotak atau terbuka, revisi deck
-- `references/22_panah_konektor.md`: panah dan konektor
+Natural and restrained, like a consultant explaining to a client. Applies to the work and to replies unless the user asks otherwise.
+- State the finding or decision first, then the evidence, then what it means.
+- Plain, specific titles. No superlatives ("revolutionary", "best"), slogans or teaser lines.
+- Claims match the evidence; separate fact, estimate and advice.
+- Short sentences, everyday words; technical terms only if the audience uses them.
+Details and examples: `references/07_copywriting.md`.
 
-**Menurut format**
-- `references/05_playbook_format.md`: deck, laporan, sampul, poster, CV
-- `references/13_blueprint_editorial_rinci.md`: komposisi per halaman
-- `references/14_komposisi_padat.md`: mesin halaman padat
-- `references/20_gaya_dari_referensi.md`: carousel, peta komik, infografis
-- `references/21_editorial_web.md`: hasil kaya lewat HTML
+## Flow
 
-**Peta dan perencanaan**
-- `references/06_perencanaan_pemerintah.md`: paparan pemerintah dan tata ruang
-- `references/17_gaya_diagram_peta.md`: gaya halaman, diagram, peta
+1. Outline: one message per page.
+2. Use sourced data; mark gaps as `[data: …]`. Never invent.
+3. Pick the visual form from the content: chart, diagram, photo, icon, illustration, map.
+4. Build with the lightest tool that is enough. Tools, themes and references: `references/00_tools_and_index.md`. Read only what you need. A template from the user always comes first.
+5. Look at the render: no overflowing or overlapping text, lines connected, clear hierarchy, readable. Checklist: `references/10_qa.md`.
 
-**Teknis**
-- `references/09_referensi_inspirasi.md`: rujukan dan sumber data
-- `references/11_backend_tools.md`: alat desain lain
-- `references/12_spec_builder.md`: format spec YAML
-- `references/16_sumber_aset.md`: sumber aset dan lisensi
+Avoid generic output: more than 3 color families, decoration without a job, automatic boxes on every page, color stripes on box edges, slogan titles (`references/18_anti_ai_slop.md`). The user's request still comes first.
 
-## Kebutuhan
+## Add-on mode: maps and regional planning
 
-Pasang sekali, hanya bila menjalankan skrip:
+Only when the content involves location or the user asks (urban and regional planning, environment, logistics, branch networks, story maps). Available: `scripts/maps.py`, `scripts/storymap.py`, `scripts/satelit.py`, `references/06_government_planning.md`, `references/17_styles_diagrams_maps.md`, `references/20_styles_from_references.md`. Use real location data and include source, scale and legend.
+
+## Examples with real material
+
+`assets/specs/showcase_semarang.yaml` and `showcase_poster.yaml` use real photos, Sentinel-2 imagery and district boundaries from `assets/examples/`. Keep the credits in `assets/examples/credits.json` when reusing them. All other sample specs use fictional data.
+
+## References (read only what you need)
+
+**Workflow and content**
+- `references/23_flexible_workflow.md`: asking, mixing styles, revisions, options
+- `references/00_tools_and_index.md`: script commands, engines, themes
+- `references/01_consulting_narrative.md`: story structure
+- `references/07_copywriting.md`: titles and voice
+- `references/10_qa.md`: checklist
+- `references/18_anti_ai_slop.md`: signs of generic output
+
+**Form and style**
+- `references/02_charts_diagrams.md`: choosing charts and diagrams
+- `references/03_typography_color.md`: type and color
+- `references/04_layout_principles.md`: grid and hierarchy
+- `references/08_art_direction.md`: art direction
+- `references/15_ornaments_effects.md`: ornaments, shadows, gradients
+- `references/19_open_vs_boxed.md`: boxed or open, revising decks
+- `references/22_arrows_connectors.md`: arrows and connectors
+
+**By format**
+- `references/05_format_playbook.md`: deck, report, cover, poster, CV
+- `references/13_editorial_blueprint.md`: page-by-page composition
+- `references/14_dense_composition.md`: dense page engine
+- `references/20_styles_from_references.md`: carousels, comic maps, infographics
+- `references/21_editorial_web.md`: rich output through HTML
+
+**Maps and planning**
+- `references/06_government_planning.md`: government and spatial planning decks
+- `references/17_styles_diagrams_maps.md`: page styles, diagrams, maps
+
+**Technical**
+- `references/09_inspiration_sources.md`: references and data sources
+- `references/11_backend_tools.md`: other design tools
+- `references/12_spec_builder.md`: YAML spec format
+- `references/16_asset_sources.md`: asset sources and licences
+
+## Requirements
+
+Install once, only when running scripts:
 
 ```bash
-pip install python-pptx pyyaml pillow playwright lxml numpy   # inti
+pip install python-pptx pyyaml pillow playwright lxml numpy   # core
 playwright install chromium
-pip install svgelements python-docx pdfplumber rasterio opencv-python-headless pyproj   # opsional
+pip install svgelements python-docx pdfplumber rasterio opencv-python-headless pyproj   # optional
 ```
-Opsional per skrip: `assets.py` (svgelements), `slop_check.py` berkas Word (python-docx), `cek_pdf.py` (pdfplumber), `satelit.py` (rasterio), `web_fx.py` (opencv, pyproj). Program tambahan: LibreOffice (`soffice`) dan Poppler (`pdftoppm`) untuk lembar kontak.
+Optional per script: `assets.py` (svgelements), `slop_check.py` on Word files (python-docx), `cek_pdf.py` (pdfplumber), `satelit.py` (rasterio), `web_fx.py` (opencv, pyproj). Extra programs: LibreOffice (`soffice`) and Poppler (`pdftoppm`) for contact sheets.

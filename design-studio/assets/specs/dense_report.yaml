@@ -1,0 +1,88 @@
+# All figures and places are fictional sample data.
+theme: cobalt-annual
+size: A4
+org: Example Foundation
+pages:
+- layout: cover
+  style: orbit
+  title: '2026
+
+    Annual Report'
+  subtitle: A year of learning, leading and impact
+  meta: example.org
+- layout: cover
+  style: cut
+  title: Performance Report
+  year: '2026'
+  subtitle: THE YEAR IN NUMBERS
+  meta: Illustrative data
+- layout: cover
+  style: port
+  title: City Innovation Conference
+  subtitle: Designing a livable future
+  meta: 18–19 March · Semarang (sample)
+- layout: cover
+  style: iso
+  title: Area Profile
+  subtitle: Space, economy and people on one map
+  meta: Sample edition 2026
+- title: Program reach is up, cost per beneficiary is down
+  kicker: Performance summary
+  source: 'Source: fictional data.'
+  grid: [6, 12]
+  blocks:
+  - type: kpi
+    at: [0, 0, 2, 2]
+    style: dark
+    label: Beneficiaries
+    value: '11,240'
+    delta: +18%
+    icon: users
+  - type: kpi
+    at: [2, 0, 2, 2]
+    label: Programs
+    value: '46'
+    delta: '+6'
+    icon: book-open
+  - type: kpi
+    at: [4, 0, 2, 2]
+    style: accent
+    label: Funds
+    value: Rp8.4 bn
+    icon: banknote
+    deco: burst
+  - type: chart
+    at: [0, 2, 6, 3]
+    title: Beneficiaries per quarter
+    categories: [T1, T2, T3, T4]
+    values: [2140, 2580, 3010, 3510]
+    highlight: 3
+    insight: The fourth quarter delivered almost a third of the total.
+  - type: gauge
+    at: [0, 5, 3, 2]
+    title: Targets met
+    items:
+    - [92, Reach]
+    - [78, Quality]
+  - type: chart
+    at: [3, 5, 3, 3]
+    kind: donut
+    title: Fund allocation
+    categories: [Learning, Social, Facilities, Operations]
+    values: [44, 25, 19, 12]
+    center: Rp8.4 bn
+  - type: progress
+    at: [0, 7, 3, 3]
+    title: Quality indicators
+    items:
+    - [Attendance, 94]
+    - [Completion, 88]
+    - [Satisfaction, 81]
+  - type: photo
+    at: [3, 8, 3, 4]
+    caption: School district (illustration)
+  - type: quote
+    at: [0, 10, 3, 2]
+    style: tint
+    text: Measure what matters, then improve it.
+    by: Director (sample)

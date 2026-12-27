@@ -185,11 +185,11 @@ class Deck:
     def footer(self, s, d, color=None):
         c = color or self.t["muted"]
         if d.get("source"):
-            self.text(s, M, H-30, CW-200, 18, "Sumber: " + d["source"], 8.5, c, floor=7.5)
+            self.text(s, M, H-30, CW-200, 18, "Source: " + d["source"], 8.5, c, floor=7.5)
         right = "  ·  ".join(x for x in (self.meta.get("footer"), str(self.no)) if x)
         self.text(s, W-M-190, H-30, 190, 18, right, 8.5, c, align="right")
 
-    def takeaway(self, s, x, y, w, h, body, label="Implikasi"):
+    def takeaway(self, s, x, y, w, h, body, label="Implication"):
         t = self.t
         self.box(s, x, y, w, h, fill=t["surface"])
         self.box(s, x, y, 4, h, fill=t["accent"])
@@ -327,7 +327,7 @@ class Deck:
                 elif kind == "line": dl.position = XL_LABEL_POSITION.ABOVE
             c.has_legend = len(series) > 1
             if c.has_legend: c.legend.position = XL_LEGEND_POSITION.TOP; c.legend.include_in_layout = False
-        if d.get("takeaway"): self.takeaway(s, W-M-230, 128, 230, 350, d["takeaway"], d.get("takeaway_label", "Implikasi"))
+        if d.get("takeaway"): self.takeaway(s, W-M-230, 128, 230, 350, d["takeaway"], d.get("takeaway_label", "Implication"))
         self.footer(s, d)
 
     def waterfall(self, d):
@@ -458,7 +458,7 @@ class Deck:
         if d.get("kicker"): self.text(s, tx, 56, tw, 16, d["kicker"].upper(), 9.5, t["accent"], bold=True, spacing=1.2)
         self.text(s, tx, 86, tw, 140, d["title"], 28, head=True, bold=True, lead=1.08, floor=18, title=True)
         self.text(s, tx, 244, tw, 220, d.get("body", ""), 14, t["muted"], lead=1.4)
-        if d.get("source"): self.text(s, tx, H-30, tw, 16, "Sumber: " + d["source"], 8.5, t["muted"])
+        if d.get("source"): self.text(s, tx, H-30, tw, 16, "Source: " + d["source"], 8.5, t["muted"])
 
     def closing(self, d):
         t = self.t; s = self.new(t["dark"]); self.motif(s, W*.62, 0, W*.38, H, t["highlight"], t["dark"])
@@ -492,7 +492,7 @@ def build(spec, out, theme=None, seed=None):
     deck.p.save(out)
     missing = [f for f in {t["head"], t["body"]} if CAN_DETECT and not font_file(f)]
     print(f"OK {out}: {deck.no} slide, tema {t['id']}")
-    if missing: print(f"PERINGATAN font belum terpasang (pasang dari fonts.google.com): {', '.join(missing)}")
+    if missing: print(f"WARNING fonts not installed (get them from fonts.google.com): {', '.join(missing)}")
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser(); a.add_argument("spec"); a.add_argument("-o", "--out", default="deck.pptx")

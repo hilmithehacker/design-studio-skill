@@ -1,7 +1,7 @@
-# Brief: cover / poster / infografis
-- Judul, subjudul, penyusun, tahun (teks persis):
-- Ukuran & media (cetak/layar):
-- Suasana (3 kata):
-- Foto/logo yang boleh dipakai:
-- Yang disukai / dihindari (contoh):
-Default: A4, buat 3 varian (field, split, type) dengan seed berbeda lalu minta pilihan.
+# Brief: cover / poster / infographic
+- Title, subtitle, author, year (exact text):
+- Size and medium (print/screen):
+- Mood (3 words):
+- Photos/logos allowed:
+- Likes / dislikes (examples):
+Default: A4, make 3 variants (field, split, type) with different seeds, then ask which.

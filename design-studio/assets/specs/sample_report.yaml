@@ -1,0 +1,64 @@
+# All figures and places are fictional sample data.
+theme: atlas-planner
+size: A4
+meta:
+  title: Sample report
+  footer: Sample study · illustrative data
+  seed: 8
+pages:
+- type: cover
+  variant: field
+  kicker: Area study · Sample
+  title: Walking should not take courage
+  subtitle: A pedestrian connectivity audit around a transit hub in the Example District
+  meta: Urban and Regional Planning Studio · Fictional data
+  year: '2027'
+- type: toc
+  items:
+  - title: What stops people from walking
+    note: Audit findings
+    page: 3
+  - title: Where to start
+    note: Priority segments
+    page: 4
+  - title: The next twelve months
+    note: Action plan
+    page: 5
+- type: content
+  kicker: Executive summary
+  title: Three broken links make 400 meters feel far
+  lead: The main problem is not trip length but gaps in the path at the busiest points.
+  kpis:
+  - value: 41%
+    label: Segments without a continuous sidewalk
+  - value: '3'
+    label: Risky crossing points
+  - value: 12 min
+    label: Average walking time to the bus stop
+  body: ['The audit covers segments within 400 meters of the main stop. Each segment is scored on path continuity, usable width, shade and crossing
+      safety.', 'The lowest-scoring segment lies between the market and the school, the two places pedestrians visit most in the morning.', A
+      sequence of small fixes pays off sooner than one large project. The order follows the number of users and the level of risk., All figures
+      in this sample are fictional and only show how to present them.]
+  callout: Start where people already walk, not where building is easiest.
+  source: Illustrative data, not survey results
+- type: content
+  kicker: Priority
+  title: Fix the Market–School segment first
+  chart:
+    caption: Pedestrians in the morning peak (people)
+    categories: [Market–School, Stop–Market, School–Housing, Stop–Offices]
+    values: [612, 438, 271, 154]
+    highlight: Market–School
+  table:
+    columns: [Segment, Main problem, Action, Timing]
+    rows:
+    - [Market–School, Broken sidewalk, Link with 1.8 m sidewalk, 0–6 months]
+    - [Stop–Market, No gap to cross, At-grade crossing, 0–6 months]
+    - [School–Housing, No shade, Trees and lighting, 6–12 months]
+    - [Stop–Offices, Parking on sidewalk, Bollards and enforcement, 6–12 months]
+  callout: The first two actions reach the largest pedestrian flows.
+  source: Illustrative data
+- type: chapter
+  number: '03'
+  title: First twelve months
+  subtitle: Small works people notice every morning

@@ -2,7 +2,7 @@
 
 An all-purpose **editorial & visual design skill** for Claude and any AI agent that supports `SKILL.md`. Built to produce publication-grade **presentations (PPTX), long-form reports (PDF/HTML), covers, posters, infographics, social carousels, research diagrams, and GIS/satellite maps**—without the generic "AI-generated" look.
 
-> **Note on language:** The internal agent instructions (`SKILL.md` and `references/`) are written in Indonesian, while the tools and workflows work in **any language** you ask for.
+> **Language:** `SKILL.md`, the reference guides, briefs, templates and sample specs are in English. Some script comments and terminal messages are still in Indonesian. Output follows whatever language you ask for.
 
 ---
 
@@ -13,27 +13,71 @@ Selected examples generated with `design-studio` (`assets/gallery/`):
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="design-studio/assets/gallery/deck.jpg" width="420" alt="Consulting & Data-Dense Decks" /><br />
-      <sub><b>Consulting & Data-Dense Decks</b> — editable PPTX with maps, KPIs & roadmaps</sub>
+      <img src="design-studio/assets/gallery/showcase.jpg" width="420" alt="Photos, satellite & boundaries" /><br />
+      <sub><b>Photos, satellite & boundaries</b>: a four-page area profile built from one YAML file</sub>
     </td>
     <td align="center" width="50%">
-      <img src="design-studio/assets/gallery/poster.jpg" width="420" alt="Studio & Planning Posters" /><br />
-      <sub><b>Studio & Planning Posters</b> — high-density A1/A4 single-sheet layouts</sub>
+      <img src="design-studio/assets/gallery/poster.jpg" width="420" alt="Studio & planning posters" /><br />
+      <sub><b>Studio & planning posters</b>: dense single-sheet layouts</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="design-studio/assets/gallery/visual_lengkap.jpg" width="420" alt="Covers, Infographics & Maps" /><br />
-      <sub><b>Covers, Infographics & Maps</b> — custom covers, charts & thematic maps</sub>
+      <img src="design-studio/assets/gallery/deck.jpg" width="420" alt="Consulting & data-dense decks" /><br />
+      <sub><b>Consulting & data-dense decks</b>: editable PPTX with maps, KPIs and roadmaps</sub>
     </td>
     <td align="center" width="50%">
-      <img src="design-studio/assets/gallery/laporan.jpg" width="420" alt="Long-Form Reports" /><br />
-      <sub><b>Long-Form Reports</b> — A4/A3 PDF & HTML annual publications</sub>
+      <img src="design-studio/assets/gallery/visuals.jpg" width="420" alt="Covers, infographics & maps" /><br />
+      <sub><b>Covers, infographics & maps</b>: cover styles, charts and thematic maps</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="design-studio/assets/gallery/multi_style.jpg" width="420" alt="Mixed page styles" /><br />
+      <sub><b>Mixed page styles</b>: different layouts inside one deck</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="design-studio/assets/gallery/report.jpg" width="420" alt="Long-form reports" /><br />
+      <sub><b>Long-form reports</b>: covers and dense summary pages</sub>
     </td>
   </tr>
 </table>
 
+Also in the gallery: [`arrows.jpg`](design-studio/assets/gallery/arrows.jpg) (16 connector shapes) and [`themes.jpg`](design-studio/assets/gallery/themes.jpg) (36 color themes).
+
+The showcase uses a Sentinel-2 image of Semarang, Central Java boundaries and Wikimedia Commons photos. Advice and programs written on those pages are illustrative.
+
 ---
+
+## Studio Templates (maps, charts, diagrams)
+
+Ten dense 16:9 page types driven by one YAML file: cover with extruded 3D map, map dashboard, trend, framework, isometric map layers, sankey flow, priority matrix, roadmap, budget treemap and photo story. They render to PNG and to a PPTX whose text stays editable (shapes and charts are part of the background picture).
+
+<img src="design-studio/assets/gallery/studio.jpg" width="860" alt="Ten studio template pages" />
+
+```bash
+python design-studio/scripts/build_studio.py design-studio/assets/specs/studio_semarang.yaml -o out --pptx out/deck.pptx --theme pesisir-monsoon
+```
+
+Ready-made output is in [`examples/studio/`](examples/studio/).
+
+---
+
+## Consulting Pages (long titles, narrative, real maps and photos)
+
+![Consulting pages](design-studio/assets/gallery/consulting.jpg)
+
+A 17-page case study of coastal exposure in Semarang: action titles written as findings, narrative columns, numbered exhibits, satellite, elevation and land cover maps computed from open data, and licensed photographs.
+
+```bash
+cd design-studio/scripts
+python geodata.py        # optional: refetch Sentinel-2, Copernicus DEM, WorldCover
+python build_consult.py -o out/ --pptx deck.pptx
+```
+
+Data: contains modified Copernicus Sentinel data (2019, 2026); Copernicus DEM © DLR e.V. and Airbus DS, via EU/ESA; ESA WorldCover 2021 (CC BY 4.0); geoBoundaries (CC BY 3.0 IGO). Photo credits are on each page.
+
+Text stays editable in PowerPoint; maps and charts are part of the page image. Recommendations and scoring are illustrative judgements, not an adopted plan. See [examples/consulting](examples/consulting/). All earlier designs are kept in the [style library](examples/library/).
 
 ## Key Features
 
@@ -95,19 +139,22 @@ python design-studio/scripts/themes.py
 
 # List available templates and scaffold a new YAML spec
 python design-studio/scripts/templates.py list
-python design-studio/scripts/templates.py new eksekutif diagnosis -o spec.yaml
+python design-studio/scripts/templates.py new executive diagnosis -o spec.yaml
+
+# Build the photo + satellite + map showcase
+python design-studio/scripts/build_dense.py design-studio/assets/specs/showcase_semarang.yaml -o showcase.pptx
 
 # Build a data-dense PPTX from a sample spec
-python design-studio/scripts/build_dense.py design-studio/assets/specs/deck_padat.yaml -o deck.pptx
+python design-studio/scripts/build_dense.py design-studio/assets/specs/dense_deck.yaml -o deck.pptx
 
 # Build a minimalist deck with a specific theme
-python design-studio/scripts/build_deck.py design-studio/assets/specs/contoh_deck.yaml -o deck_min.pptx --theme navy-advisory
+python design-studio/scripts/build_deck.py design-studio/assets/specs/sample_deck.yaml -o deck_min.pptx --theme navy-advisory
 
 # Generate 6 style variations to preview before choosing
-python design-studio/scripts/variants.py design-studio/assets/specs/contoh_deck.yaml -o variants -n 6
+python design-studio/scripts/variants.py design-studio/assets/specs/sample_deck.yaml -o variants -n 6
 
 # Build a long-form A4 PDF report (or use --html-only without Playwright)
-python design-studio/scripts/build_pages.py design-studio/assets/specs/contoh_laporan.yaml -o report.pdf
+python design-studio/scripts/build_pages.py design-studio/assets/specs/sample_report.yaml -o report.pdf
 
 # Fetch open Sentinel-2 satellite imagery for a bounding box
 python design-studio/scripts/satelit.py --bbox 110.30 -7.02 110.45 -6.92 -o satellite.png
@@ -133,7 +180,7 @@ design-studio-skill/
         ├── fonts/               # Bundled SIL OFL fonts + individual license files
         ├── form/                # Interactive HTML style picker (pilih_gaya.html)
         ├── gallery/             # 8 visual output previews shown above
-        ├── specs/               # 11 ready-to-run YAML & GeoJSON sample specs
+        ├── specs/               # 12 ready-to-run YAML specs and GeoJSON samples
         ├── icons.json           # Icon catalog
         └── themes.json          # 36 color theme definitions
 ```
@@ -141,11 +188,11 @@ design-studio-skill/
 ### Reference Guides (`design-studio/references/`)
 | Topic | Guides |
 | --- | --- |
-| **Workflow & Copywriting** | `00_alat_dan_indeks.md`, `01_narasi_konsultan.md`, `07_copywriting_id.md`, `10_qa.md`, `18_anti_ai_slop.md`, `23_alur_fleksibel.md` |
-| **Visuals, Color & Layout** | `02_chart_diagram.md`, `03_tipografi_warna.md`, `04_prinsip_tata_letak.md`, `08_natural_berjiwa.md`, `15_ornamen_efek.md`, `19_campur_terbuka_dan_kotak.md`, `22_panah_konektor.md` |
-| **Document Formats** | `05_playbook_format.md`, `13_blueprint_editorial_rinci.md`, `14_komposisi_padat.md`, `20_gaya_dari_referensi.md`, `21_editorial_web.md` |
-| **Maps & Spatial Planning** | `06_perencanaan_pemerintah.md`, `17_gaya_diagram_peta.md` |
-| **Technical & Assets** | `09_referensi_inspirasi.md`, `11_backend_tools.md`, `12_spec_builder.md`, `16_sumber_aset.md` |
+| **Workflow & Copywriting** | `00_tools_and_index.md`, `01_consulting_narrative.md`, `07_copywriting.md`, `10_qa.md`, `18_anti_ai_slop.md`, `23_flexible_workflow.md` |
+| **Visuals, Color & Layout** | `02_charts_diagrams.md`, `03_typography_color.md`, `04_layout_principles.md`, `08_art_direction.md`, `15_ornaments_effects.md`, `19_open_vs_boxed.md`, `22_arrows_connectors.md` |
+| **Document Formats** | `05_format_playbook.md`, `13_editorial_blueprint.md`, `14_dense_composition.md`, `20_styles_from_references.md`, `21_editorial_web.md` |
+| **Maps & Spatial Planning** | `06_government_planning.md`, `17_styles_diagrams_maps.md` |
+| **Technical & Assets** | `09_inspiration_sources.md`, `11_backend_tools.md`, `12_spec_builder.md`, `16_asset_sources.md` |
 
 ---
 
@@ -153,4 +200,23 @@ design-studio-skill/
 
 - **Code & Documentation:** MIT License ([LICENSE](LICENSE))
 - **Fonts (`design-studio/assets/fonts/`):** SIL Open Font License (OFL) — individual license files are included in the `fonts/` folder.
-- **Sample Spatial Data:** Example GeoJSON files in `design-studio/assets/specs/` are fictional and provided for demonstration only.
+- **Sample data:** most example figures and the "coastal district" GeoJSON are fictional and for demonstration only.
+
+### Credits for the example assets (`design-studio/assets/examples/`)
+
+These files are **not** covered by the MIT license. They keep their own terms; CC BY-SA photos require attribution and share-alike.
+
+| File | Author | License |
+| --- | --- | --- |
+| [tugu](https://commons.wikimedia.org/wiki/File:Becak_Tugu_Muda_Semarang_Central_Java.jpg) | Midori | CC BY-SA 3.0 |
+| [blenduk](https://commons.wikimedia.org/wiki/File:Exterior_of_Blenduk_Church,_Semarang,_2014-06-18.jpg) | Crisco 1492 | CC BY-SA 3.0 |
+| [kotalama](https://commons.wikimedia.org/wiki/File:Kota_Lama,_Semarang,_Central_Java.jpg) | siska maria eviline | CC BY 2.0 |
+| [oldtown1](https://commons.wikimedia.org/wiki/File:Old_Town_Semarang_Indonesia_1.jpg) | Philip Nalangan | CC BY 4.0 |
+| [oldtown2](https://commons.wikimedia.org/wiki/File:Old_Town_Semarang_Indonesia_2.jpg) | Philip Nalangan | CC BY 4.0 |
+| [city](https://commons.wikimedia.org/wiki/File:Semarang_dari_Kalimanjawa_Cafe_View_01.jpg) | Dare2Leap | CC BY-SA 4.0 |
+| [city2](https://commons.wikimedia.org/wiki/File:Semarang_dari_Kalimanjawa_Cafe_View_02.jpg) | Dare2Leap | CC BY-SA 4.0 |
+| [hills](https://commons.wikimedia.org/wiki/File:Sunrise,_Bandungan,_Semarang_Regency,_2014-10-01.jpg) | Crisco 1492 | CC BY-SA 4.0 |
+| [becak](https://commons.wikimedia.org/wiki/File:Tukang_Becak_di_Kota_Lama_Semarang.jpg) | @centraljawa | CC BY-SA 4.0 |
+
+- **Satellite image (`s2_semarang.jpg`):** Contains modified Copernicus Sentinel data 2026.
+- **Boundaries (`centraljava_adm2.geojson`):** BPS / WFP / OCHA via [geoBoundaries](https://www.geoboundaries.org) (IDN ADM2), CC BY 3.0 IGO. Areas are computed from the geometry and are not official figures.
