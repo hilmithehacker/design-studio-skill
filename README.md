@@ -1,136 +1,164 @@
 # Design Studio Skill (`design-studio`)
 
-Skill / plugin desain editorial & visual serbaguna untuk **Claude** dan agen AI lain yang mendukung format `SKILL.md`. Dirancang untuk menghasilkan **presentasi (PPTX), laporan panjang (PDF/HTML), sampul, poster, infografis, carousel media sosial, diagram metode/riset, serta peta spasial & citra satelit** dengan standar tipografi, komposisi, dan *visual QA* setara desainer profesional—tanpa tampilan generik ala AI (*anti-AI slop*).
+An all-purpose **editorial & visual design skill** for Claude and any AI agent that supports `SKILL.md`. Built to produce publication-grade **presentations (PPTX), long-form reports (PDF/HTML), covers, posters, infographics, social carousels, research diagrams, and GIS/satellite maps**—without the generic "AI-generated" look.
 
-> Seluruh instruksi agen, panduan tata letak, dan *copywriting* ditulis dalam **Bahasa Indonesia** (dan tetap mendukung keluaran dalam bahasa apa pun sesuai permintaan pengguna).
-
----
-
-## Fitur Utama
-
-- **Multi-Format Output (Editable PPTX, PDF, & HTML):**
-  - **PPTX Padat & Berwarna** (`scripts/build_dense.py`): deck konsultan, dasbor eksekutif, poster studio (16:9 / A4 / A1), dan laporan tahunan dengan seluruh elemen tetap bisa diedit di PowerPoint.
-  - **PPTX Minimalis / Eksekutif** (`scripts/build_deck.py`): satu pesan utama per slide dengan ruang napas lega.
-  - **Laporan Naratif A4/A3** (`scripts/build_pages.py`): HTML → PDF siap cetak via Playwright.
-  - **Editorial Web-to-PPTX** (`scripts/web_render.py`, `scripts/demo_web.py`): carousel, poster berornamen, dan komposisi kaya berbasis HTML/CSS yang dikonversi menjadi PNG & PPTX berteks asli.
-- **36 Tema Warna + Audit Kontras** (`assets/themes.json`, `scripts/themes.py`):
-  - Mencakup konteks konsultan (`obsidian-crimson`, `navy-advisory`), pemerintahan/Bappenas (`teknokrat-nusantara`), PWK/tata ruang (`atlas-planner`, `cobalt-civic`, `studio-prisma`), pesisir/iklim (`pesisir-monsoon`), ESG (`mangrove-esg`), akademik (`mono-akademik`), startup/data (`venture-electric`, `night-data`), editorial/poster (`bauhaus-swiss`, `newsprint-editorial`), dan lainnya.
-- **9+ Gaya Tata Letak & Generator Variasi** (`scripts/racik_gaya.py`, `scripts/variants.py`, `scripts/templates.py`):
-  - Mendukung gaya `modern` (bento), `clean`, `editorial`, `swiss`, `panel`/`majalah`, `blok`, `garis`, `kaca`, dan `campur` (bergantian otomatis pada deck panjang).
-- **20+ Blok Visual & Diagram Spesialis** (`scripts/visuals.py`, `scripts/diagrams.py`, `scripts/diagram_metode.py`, `scripts/panah.py`):
-  - Cover (`burst`, `orbit`, `cut`, `port`, `iso`, `mosaic`, `year`, `notch`, `glass`), chart/visual (`bubbles`, `radial`, `discs`, `mosaic`, `cards`, `milestones`, `hub`, `waffle`, `pictogram`, `dumbbell`, `lollipop`, `radar`, `treemap`, `heatgrid`, `waterfall`, `scatter`, `popyramid`, `flow`, `nav`), diagram riset/metode, serta 16 jenis panah & konektor (A–P).
-- **Mode Spasial, Peta, & Citra Satelit** (`scripts/maps.py`, `scripts/storymap.py`, `scripts/satelit.py`):
-  - Mendukung peta tematik (`sitemap`, `storymap`, `multiples`, `flowmap`) lengkap dengan legenda, skala, dan sumber data, serta akuisisi citra satelit **Sentinel-2** terbuka berdasarkan *bounding box*.
-- **Otomatisasi QA & Anti-AI-Slop** (`scripts/qa_check.py`, `scripts/slop_check.py`, `scripts/cek_pdf.py`):
-  - Merender *contact sheet* PNG dari hasil PPTX/PDF untuk inspeksi visual dan mengecek teks meluber, tumpang tindih, kontras warna, serta pola klise AI.
-- **Integrasi Aset Open Source & Font Bundled** (`scripts/assets.py`, `assets/fonts/`):
-  - Pengambilan ikon, foto, batas wilayah, dan data OSM open-source, serta paket font berlisensi OFL (Inter, Plus Jakarta Sans, Poppins, Playfair Display, Lora, Space Grotesk, Oswald, DM Sans, dll.).
+> **Note on language:** The internal agent instructions (`SKILL.md` and `references/`) are written in Indonesian, while the tools and workflows work in **any language** you ask for.
 
 ---
 
-## Cara Pasang
+## Visual Showcase & Example Outputs
 
-### 1. Claude.ai
-1. Unduh atau *clone* repositori ini.
-2. Kompres folder `design-studio/` menjadi file `.zip`.
-3. Unggah melalui halaman **Settings → Skills** di `claude.ai` (ketersediaan fitur bergantung pada paket akun).
+All previews below were generated directly by the `design-studio` scripts (`assets/gallery/`):
 
-### 2. Claude Code / Agen Berbasis `~/.claude/skills`
+### 1. Consulting & Data-Dense Slide Decks
+Full-bleed covers, spatial choropleths, KPI callouts, driver trees, risk matrices, and roadmaps—all exported as **editable `.pptx`** shapes and text.
+![Consulting and data-dense slide deck](design-studio/assets/gallery/deck.jpg)
+
+### 2. Multi-Style Layouts & Visual Variety
+Mixes editorial, bento, Swiss grid, glass, and narrative-panel layouts across a single deck so consecutive slides never feel repetitive.
+![Multi-style deck layouts](design-studio/assets/gallery/multi_gaya.jpg)
+
+### 3. Covers, Infographics & Thematic Maps
+Showcases custom cover engines (`burst`, `orbit`, `cut`, `iso`, `mosaic`, `year`, `glass`), funnel/waffle/radar/scatter charts, and multi-layer thematic maps (`sitemap`).
+![Covers, infographics, and thematic maps](design-studio/assets/gallery/visual_lengkap.jpg)
+
+### 4. Studio & Planning Posters (A1 / A4)
+High-density single-sheet planning posters combining demographic projections, spatial risk maps, infrastructure gauges, and policy matrices.
+![Studio planning poster](design-studio/assets/gallery/poster.jpg)
+
+### 5. Long-Form Reports & Annual Publications
+Isometric cover art paired with clean A4/A3 report pages, metric summaries, and structured callouts (`build_pages.py` → PDF/HTML).
+![Long-form annual report](design-studio/assets/gallery/laporan.jpg)
+
+### 6. Theme Switching & Layout Variations
+Explore **36 built-in color themes** with automatic contrast auditing (`themes.py`) and generate multiple style variations (`variants.py`) before committing to a final direction.
+
+| 36 Built-in Themes (`tema.jpg`) | Layout Variations (`variasi.jpg`) |
+| :---: | :---: |
+| ![Theme comparison](design-studio/assets/gallery/tema.jpg) | ![Layout variations](design-studio/assets/gallery/variasi.jpg) |
+
+### 7. Connectors & Flow Arrows
+16 purpose-built arrow and connector styles (`panah.py`, types A–P) matched to actual data relationships.
+![Arrows and connectors](design-studio/assets/gallery/panah.jpg)
+
+---
+
+## Key Features
+
+- **Multiple Output Backends:**
+  - **Dense, Editable PPTX (`build_dense.py`):** Great for consulting decks, executive dashboards, annual reports, and A1/A4 studio posters where every shape and text box stays editable in PowerPoint.
+  - **Minimalist Executive PPTX (`build_deck.py`):** Clean, airy slides with one clear takeaway per slide.
+  - **Long-Form Reports (`build_pages.py`):** Multi-page A4/A3 HTML-to-PDF reports via Playwright.
+  - **Rich Editorial Web-to-PPTX (`web_render.py`, `demo_web.py`):** Builds ornate HTML/CSS posters and social carousels and exports them to crisp PNGs and editable-text PPTX.
+- **36 Curated Color Themes + Contrast Audit (`themes.json`, `themes.py`):** Ready-to-use palettes for consulting (`obsidian-crimson`, `navy-advisory`), public policy (`teknokrat-nusantara`), urban planning/GIS (`atlas-planner`, `cobalt-civic`, `studio-prisma`), climate/coastal (`pesisir-monsoon`), ESG (`mangrove-esg`), academia (`mono-akademik`), startups (`venture-electric`, `night-data`), and editorial print (`bauhaus-swiss`, `newsprint-editorial`).
+- **20+ Data & Visual Blocks (`visuals.py`, `diagrams.py`, `diagram_metode.py`):** Covers, `bubbles`, `radial`, `discs`, `mosaic`, `cards`, `milestones`, `hub`, `waffle`, `pictogram`, `dumbbell`, `lollipop`, `radar`, `treemap`, `heatgrid`, `waterfall`, `scatter`, `popyramid`, `flow`, `nav`, and research-method diagrams.
+- **Built-in GIS, Thematic Maps & Satellite Imagery (`maps.py`, `storymap.py`, `satelit.py`):** Supports choropleths, story maps, small multiples, flow maps (with legends, scale bars, and sources), plus open **Sentinel-2** satellite image acquisition by bounding box.
+- **Automated Visual QA (`qa_check.py`, `slop_check.py`, `cek_pdf.py`):** Renders contact sheets of every page/slide to catch text overflow, overlapping elements, low contrast, and generic AI clichés.
+- **Open-Source Assets & Bundled Fonts (`assets.py`, `assets/fonts/`):** Fetches open icons, photos, boundaries, and OSM features, paired with bundled SIL OFL fonts (Inter, Plus Jakarta Sans, Poppins, Playfair Display, Lora, Space Grotesk, Oswald, DM Sans, and more).
+
+---
+
+## Installation
+
+### Claude.ai
+1. Download or clone this repository.
+2. Zip the `design-studio/` folder.
+3. Upload the `.zip` under **Settings → Skills** in `claude.ai` (availability depends on your plan).
+
+### Claude Code
 ```bash
 git clone https://github.com/hilmithehacker/design-studio-skill.git
 cp -r design-studio-skill/design-studio ~/.claude/skills/
 ```
 
-### 3. Antigravity / Agen dengan Workspace Skills
-Salin folder `design-studio/` ke direktori skills agen Anda (misalnya `~/.agents/skills/design-studio/`). Agen akan otomatis membaca `design-studio/SKILL.md` saat Anda meminta pembuatan atau perapian slide, laporan, poster, infografis, atau peta.
+### Antigravity / Other `SKILL.md`-Compatible Agents
+Copy `design-studio/` into your agent's skills directory (for example, `~/.agents/skills/design-studio/`). The agent will automatically pick up `design-studio/SKILL.md` whenever you ask for slides, reports, covers, posters, infographics, diagrams, or maps.
 
 ---
 
-## Kebutuhan Sistem (Hanya Jika Menjalankan Skrip Python)
+## Quick Start (Running the Scripts Directly)
 
+If you want to run the Python builders yourself:
+
+### 1. Install Dependencies
 ```bash
-# Paket inti
+# Core packages
 pip install python-pptx pyyaml pillow playwright lxml numpy
 playwright install chromium
 
-# Paket opsional (sesuai skrip yang dipakai)
+# Optional packages (depending on which scripts you use)
 pip install svgelements python-docx pdfplumber rasterio opencv-python-headless pyproj
 ```
-
-**Catatan paket opsional:**
-- `svgelements` → `scripts/assets.py` (konversi SVG/ikon)
-- `python-docx` → `scripts/slop_check.py` (audit dokumen Word)
-- `pdfplumber` → `scripts/cek_pdf.py` (inspeksi PDF)
-- `rasterio` → `scripts/satelit.py` (pengolahan citra Sentinel-2)
+- `svgelements` → `scripts/assets.py` (SVG/icon handling)
+- `python-docx` → `scripts/slop_check.py` (Word document checks)
+- `pdfplumber` → `scripts/cek_pdf.py` (PDF inspection)
+- `rasterio` → `scripts/satelit.py` (Sentinel-2 imagery)
 - `opencv-python-headless`, `pyproj` → `scripts/web_fx.py`
-- **Program eksternal opsional:** LibreOffice (`soffice`) dan Poppler (`pdftoppm`) untuk merender *contact sheet* QA dari `.pptx`/`.pdf`.
+- **Optional CLI tools:** LibreOffice (`soffice`) and Poppler (`pdftoppm`) for rendering `.pptx`/`.pdf` QA contact sheets.
 
----
-
-## Panduan Cepat & Contoh Perintah
-
+### 2. Example Commands
 ```bash
-# 1. Lihat daftar 36 tema & audit kontrasnya
+# List all 36 themes and run a contrast check
 python design-studio/scripts/themes.py
 
-# 2. Lihat daftar template & buat spec YAML baru
+# List available templates and scaffold a new YAML spec
 python design-studio/scripts/templates.py list
 python design-studio/scripts/templates.py new eksekutif diagnosis -o spec.yaml
 
-# 3. Bangun PPTX padat dari spec YAML contoh
+# Build a data-dense PPTX from a sample spec
 python design-studio/scripts/build_dense.py design-studio/assets/specs/deck_padat.yaml -o deck.pptx
 
-# 4. Bangun PPTX minimalis dengan tema & seed tertentu
+# Build a minimalist deck with a specific theme
 python design-studio/scripts/build_deck.py design-studio/assets/specs/contoh_deck.yaml -o deck_min.pptx --theme navy-advisory
 
-# 5. Hasilkan beberapa variasi gaya untuk dipilih pengguna
-python design-studio/scripts/variants.py design-studio/assets/specs/contoh_deck.yaml -o varian -n 6
+# Generate 6 style variations to preview before choosing
+python design-studio/scripts/variants.py design-studio/assets/specs/contoh_deck.yaml -o variants -n 6
 
-# 6. Bangun laporan panjang A4 ke PDF (atau --html-only tanpa Playwright)
-python design-studio/scripts/build_pages.py design-studio/assets/specs/contoh_laporan.yaml -o laporan.pdf
+# Build a long-form A4 PDF report (or use --html-only without Playwright)
+python design-studio/scripts/build_pages.py design-studio/assets/specs/contoh_laporan.yaml -o report.pdf
 
-# 7. Ambil citra satelit Sentinel-2 terbuka berdasarkan bbox
-python design-studio/scripts/satelit.py --bbox 110.30 -7.02 110.45 -6.92 -o citra.png
+# Fetch open Sentinel-2 satellite imagery for a bounding box
+python design-studio/scripts/satelit.py --bbox 110.30 -7.02 110.45 -6.92 -o satellite.png
 
-# 8. Jalankan QA visual (menghasilkan contact sheet PNG untuk dicek)
+# Run visual QA and generate a contact sheet PNG
 python design-studio/scripts/qa_check.py deck.pptx --sheet qa.png
 ```
 
 ---
 
-## Struktur Repositori
+## Repository Structure
 
 ```text
 design-studio-skill/
 ├── LICENSE
 ├── README.md
 └── design-studio/
-    ├── SKILL.md                 # Instruksi utama & alur kerja agen
-    ├── references/              # 24 panduan referensi modular (dibaca sesuai kebutuhan)
-    ├── scripts/                 # 36 skrip Python (builder PPTX/PDF, peta, diagram, QA)
+    ├── SKILL.md                 # Core workflow & agent instructions
+    ├── references/              # 24 modular reference guides (loaded on demand)
+    ├── scripts/                 # 36 Python scripts (PPTX/PDF builders, maps, diagrams, QA)
     └── assets/
-        ├── briefs/              # 6 template brief (deck konsultan, pemerintah, pitch, laporan, poster, tugas)
-        ├── fonts/               # Font SIL OFL siap pakai + file lisensi masing-masing
-        ├── form/                # Form HTML pemilih gaya interaktif (pilih_gaya.html)
-        ├── gallery/             # 8 gambar contoh hasil (deck, poster, multi_gaya, peta, variasi, dll.)
-        ├── specs/               # 11 contoh spec YAML & GeoJSON siap jalan
-        ├── icons.json           # Katalog ikon
-        └── themes.json          # Definisi 36 tema warna
+        ├── briefs/              # 6 brief templates (consulting, gov, pitch, report, poster, academic)
+        ├── fonts/               # Bundled SIL OFL fonts + individual license files
+        ├── form/                # Interactive HTML style picker (pilih_gaya.html)
+        ├── gallery/             # 8 visual output previews shown above
+        ├── specs/               # 11 ready-to-run YAML & GeoJSON sample specs
+        ├── icons.json           # Icon catalog
+        └── themes.json          # 36 color theme definitions
 ```
 
-### Ringkasan Daftar Referensi (`design-studio/references/`)
-| Kategori | Berkas |
+### Reference Guides (`design-studio/references/`)
+| Topic | Guides |
 | --- | --- |
-| **Alur & Copywriting** | `00_alat_dan_indeks.md`, `01_narasi_konsultan.md`, `07_copywriting_id.md`, `10_qa.md`, `18_anti_ai_slop.md`, `23_alur_fleksibel.md` |
-| **Bentuk, Warna, & Gaya** | `02_chart_diagram.md`, `03_tipografi_warna.md`, `04_prinsip_tata_letak.md`, `08_natural_berjiwa.md`, `15_ornamen_efek.md`, `19_campur_terbuka_dan_kotak.md`, `22_panah_konektor.md` |
-| **Format Dokumen** | `05_playbook_format.md`, `13_blueprint_editorial_rinci.md`, `14_komposisi_padat.md`, `20_gaya_dari_referensi.md`, `21_editorial_web.md` |
-| **Peta & Perencanaan** | `06_perencanaan_pemerintah.md`, `17_gaya_diagram_peta.md` |
-| **Teknis & Aset** | `09_referensi_inspirasi.md`, `11_backend_tools.md`, `12_spec_builder.md`, `16_sumber_aset.md` |
+| **Workflow & Copywriting** | `00_alat_dan_indeks.md`, `01_narasi_konsultan.md`, `07_copywriting_id.md`, `10_qa.md`, `18_anti_ai_slop.md`, `23_alur_fleksibel.md` |
+| **Visuals, Color & Layout** | `02_chart_diagram.md`, `03_tipografi_warna.md`, `04_prinsip_tata_letak.md`, `08_natural_berjiwa.md`, `15_ornamen_efek.md`, `19_campur_terbuka_dan_kotak.md`, `22_panah_konektor.md` |
+| **Document Formats** | `05_playbook_format.md`, `13_blueprint_editorial_rinci.md`, `14_komposisi_padat.md`, `20_gaya_dari_referensi.md`, `21_editorial_web.md` |
+| **Maps & Spatial Planning** | `06_perencanaan_pemerintah.md`, `17_gaya_diagram_peta.md` |
+| **Technical & Assets** | `09_referensi_inspirasi.md`, `11_backend_tools.md`, `12_spec_builder.md`, `16_sumber_aset.md` |
 
 ---
 
-## Lisensi
+## License
 
-- **Kode & Dokumentasi:** MIT License ([LICENSE](LICENSE))
-- **Font (`design-studio/assets/fonts/`):** SIL Open Font License (OFL) — file lisensi tiap font tersedia di dalam folder `fonts/`.
-- **Data Spasial Contoh:** File GeoJSON contoh di `design-studio/assets/specs/` bersifat fiktif untuk demonstrasi.
+- **Code & Documentation:** MIT License ([LICENSE](LICENSE))
+- **Fonts (`design-studio/assets/fonts/`):** SIL Open Font License (OFL) — individual license files are included in the `fonts/` folder.
+- **Sample Spatial Data:** Example GeoJSON files in `design-studio/assets/specs/` are fictional and provided for demonstration only.
