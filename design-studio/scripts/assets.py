@@ -100,7 +100,7 @@ def cmd_osm(a):
     credit(a.dir, f"{p.name} — © OpenStreetMap contributors, ODbL, via Overpass API"); print(p, len(fs), "fitur")
 
 def cmd_sources(a):
-    print((ICONS.parent.parent / "references" / "16_sumber_aset.md").read_text(encoding="utf-8"))
+    print((ICONS.parent.parent / "references" / "16_asset_sources.md").read_text(encoding="utf-8"))
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["icon", "photo", "commons", "boundary", "osm", "sources"]); ap.add_argument("query", nargs="*")

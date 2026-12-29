@@ -7,21 +7,37 @@ description: General-purpose design studio for any field. Use whenever the user 
 
 For any field and language: business, education, research, marketing, government, community, personal. Order of work: **message → structure → visual form → style → check**. Reply in the user's language.
 
+## Any agent, same quality
+
+This skill works in any assistant that can read these files. Quality comes from following the flow and checking the result, so adapt the tools, not the standard.
+
+- **Paths** are relative to the folder that holds this file. Run commands from there, or use full paths.
+- **Read before building**: this file, then `references/10_qa.md`, `references/18_anti_ai_slop.md` and the one or two references for the format. Do not rely on memory of the skill.
+- **Can run code**: install `requirements.txt`, start from a script or template, render, and look at every page.
+- **Cannot run code**: give the outline, page-by-page layout, palette and type sizes, or HTML/SVG the user can open. Say that nothing was rendered.
+- **Cannot view images**: run `scripts/qa_check.py` where possible and tell the user which visual checks are still open.
+- **No question tool or file sending**: ask in plain text and give the file paths.
+- Before handing over, score the work with the self-critique in `references/10_qa.md` and fix what scores below 4.
+
 ## Style library
 
-**Default style and template: geo consulting** (`scripts/build_consult.py`, sheet `assets/gallery/style_geo_consulting.jpg`): clean, elegant, professional and dense. Use it for any deck or report-like presentation unless the user asks for another style or gives their own template. Without maps, keep the same type, boxes, colour, spacing and diagram rules. Past designs are kept as reference; see `references/24_style_library.md`.
+For consulting, proposal, research, defence or report-like decks, compose with the craft in `references/28_consulting_craft.md`: two densities (dense to be read, clean to be presented), parts in `scripts/consult_kit.py`, invented examples in `scripts/consult_examples.py` (sheets `assets/gallery/kit_dense.jpg`, `kit_clean.jpg`). Treat the examples as moves to learn from, not layouts to copy: choose palette, density and composition from the user's content.
+
+When real maps and photos lead the story, the geo consulting builder (`scripts/build_consult.py`, sheet `assets/gallery/style_geo_consulting.jpg`) is the starting point. A user's own template always wins. Other past designs: `references/24_style_library.md`.
+
+## Visual kit (covers, maps, charts)
+
+Before choosing any cover, map, chart or diagram, read `references/29_visual_kit.md`: it maps the message and data to a form, so pick deliberately instead of defaulting to the same one. Parts: `scripts/cover_kit.py` (photo covers), `scripts/map_kit.py` (annotated and creative maps), `scripts/chart_kit.py` (charts and concept diagrams). Previews: `assets/gallery/visual_*.jpg`.
 
 ## Consulting pages: for dense decks that need argument, not only visuals
 
-Use `scripts/build_consult.py` as the starting point when the user wants a consulting-style deck or a report-like presentation. Keep its habits:
-
-- The title is a full finding of about two lines, with the implication ("..., so ...").
+- The title is a finding with its implication.
 - Every page carries narrative text beside the exhibits: what it shows, why it matters, what it cannot show.
-- Label sections with a short heading, give units, and put a source line on every page. Number exhibits only when the text refers to them.
-- Prefer real maps (`scripts/geodata.py`) and licensed photos. Label judgement and proposals as such.
+- Label sections with a short heading, give units, and put a source line on every page.
+- Prefer real maps (`scripts/geodata.py`, `scripts/peta_dasar.py`) and licensed photos. Label judgement and proposals as such.
 - Change the layout from page to page; do not repeat one grid.
 
-The page functions contain Semarang text and figures. Copy the file, then rewrite every sentence for the user's data.
+`build_consult.py` page functions contain sample regional text and figures: copy the file and rewrite every sentence for the user's data.
 
 ## Studio templates: the first choice for visual, map and data heavy 16:9 decks
 
@@ -78,12 +94,14 @@ Only when the content involves location or the user asks (urban and regional pla
 
 **Form and style**
 - `references/02_charts_diagrams.md`: choosing charts and diagrams
+- `references/29_visual_kit.md`: choosing covers, maps, charts; the composable kit
 - `references/03_typography_color.md`: type and color
 - `references/04_layout_principles.md`: grid and hierarchy
 - `references/08_art_direction.md`: art direction
 - `references/15_ornaments_effects.md`: ornaments, shadows, gradients
 - `references/19_open_vs_boxed.md`: boxed or open, revising decks
 - `references/22_arrows_connectors.md`: arrows and connectors
+- `references/28_consulting_craft.md`: composing decks, boxes, arrows, diagrams, spatial layout
 
 **By format**
 - `references/05_format_playbook.md`: deck, report, cover, poster, CV

@@ -4,7 +4,9 @@ Look at the contact sheet of a style before building in it (`assets/gallery/`).
 
 | Sheet | Style | Built with |
 |---|---|---|
-| style_geo_consulting.jpg | Geo consulting (default) | scripts/build_consult.py |
+| kit_dense.jpg | Consulting, dense (compose freely) | scripts/consult_kit.py, references/28_consulting_craft.md |
+| kit_clean.jpg | Consulting, clean (compose freely) | scripts/consult_kit.py, references/28_consulting_craft.md |
+| style_geo_consulting.jpg | Geo consulting (default when maps and photos lead) | scripts/build_consult.py |
 | style_geo_consulting_flat.jpg | Geo consulting, earlier and flatter | same layouts, no depth |
 | style_studio.jpg | Studio visual pages | scripts/build_studio.py |
 | style_dense_english.jpg | Dense decks, posters, reports | build_dense.py, build_pages.py |

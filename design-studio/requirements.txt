@@ -1,0 +1,15 @@
+# core
+python-pptx
+pyyaml
+pillow
+playwright
+lxml
+numpy
+# optional (only the scripts named in SKILL.md need these)
+svgelements
+python-docx
+pdfplumber
+rasterio
+opencv-python-headless
+pyproj
+shapely

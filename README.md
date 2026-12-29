@@ -63,6 +63,34 @@ Ready-made output is in [`examples/studio/`](examples/studio/).
 
 ---
 
+## Composable consulting decks
+
+A design language for decks, not a fixed template: dense pages to be read, clean pages to be presented, any palette. Parts in `scripts/consult_kit.py`, judgement in `references/28_consulting_craft.md`. All content below is invented.
+
+![Dense pages](design-studio/assets/gallery/kit_dense.jpg)
+
+![Clean pages](design-studio/assets/gallery/kit_clean.jpg)
+
+```bash
+cd design-studio/scripts && python consult_examples.py out/
+```
+
+## Visual kit: covers, maps, charts
+
+Composable parts for image covers (7 starting layouts, landscape and portrait), annotated and creative maps, and charts and concept diagrams. `references/29_visual_kit.md` tells the agent which form suits which question. All data below is invented and the region is fictional; photo credits are printed on the covers.
+
+![Cover layouts](design-studio/assets/gallery/visual_covers.jpg)
+
+![A4 covers](design-studio/assets/gallery/visual_covers_a4.jpg)
+
+![Map techniques](design-studio/assets/gallery/visual_maps.jpg)
+
+![Charts and diagrams](design-studio/assets/gallery/visual_charts.jpg)
+
+```bash
+cd design-studio/scripts && python visual_kit_examples.py out/
+```
+
 ## Consulting Pages (long titles, narrative, real maps and photos)
 
 ![Consulting pages](design-studio/assets/gallery/consulting.jpg)
@@ -96,19 +124,24 @@ Text stays editable in PowerPoint; maps and charts are part of the page image. R
 
 ## Installation
 
-### Claude.ai
-1. Download or clone this repository.
-2. Zip the `design-studio/` folder.
-3. Upload the `.zip` under **Settings → Skills** in `claude.ai` (availability depends on your plan).
-
-### Claude Code
 ```bash
 git clone https://github.com/hilmithehacker/design-studio-skill.git
-cp -r design-studio-skill/design-studio ~/.claude/skills/
+cd design-studio-skill
+python install.py            # or: python install.py claude codex antigravity gemini
+pip install -r design-studio/requirements.txt && playwright install chromium   # only to run the scripts
 ```
 
-### Antigravity / Other `SKILL.md`-Compatible Agents
-Copy `design-studio/` into your agent's skills directory (for example, `~/.agents/skills/design-studio/`). The agent will automatically pick up `design-studio/SKILL.md` whenever you ask for slides, reports, covers, posters, infographics, diagrams, or maps.
+| Agent | How it loads the skill |
+| --- | --- |
+| Claude Code | `~/.claude/skills/design-studio/` |
+| Codex | `~/.agents/skills/design-studio/` |
+| Antigravity | `~/.gemini/config/skills/design-studio/` (CLI: `~/.gemini/antigravity-cli/skills/`) |
+| Gemini CLI | `~/.gemini/skills/design-studio/` |
+| Claude.ai | Zip the `design-studio/` folder and upload it in the Skills settings |
+| ChatGPT | Skills → Create → Upload from your computer, with the same zip (availability depends on your plan) |
+| Any other agent | Open this repo and point it to `AGENTS.md`, or ask it to read `design-studio/SKILL.md` first |
+
+Results still differ between models. The skill gives them the same process and the same checks.
 
 ---
 
@@ -173,11 +206,13 @@ python design-studio/scripts/qa_check.py deck.pptx --sheet qa.png
 
 ```text
 design-studio-skill/
+├── AGENTS.md / GEMINI.md      # Entry point for agents without skill loading
+├── install.py                 # Installs the skill for each agent
 ├── LICENSE
 ├── README.md
 └── design-studio/
     ├── SKILL.md                 # Core workflow & agent instructions
-    ├── references/              # 28 modular reference guides (loaded on demand)
+    ├── references/              # 29 modular reference guides (loaded on demand)
     ├── scripts/                 # 41 Python scripts (PPTX/PDF builders, maps, diagrams, QA)
     └── assets/
         ├── briefs/              # 6 brief templates (consulting, gov, pitch, report, poster, academic)
@@ -192,7 +227,7 @@ design-studio-skill/
 ### Reference Guides (`design-studio/references/`)
 | Topic | Guides |
 | --- | --- |
-| **Workflow & Copywriting** | `00_tools_and_index.md`, `01_consulting_narrative.md`, `07_copywriting.md`, `10_qa.md`, `18_anti_ai_slop.md`, `23_flexible_workflow.md`, `25_color_cover_maps_revisions.md`, `27_deck_review_lessons.md` |
+| **Workflow & Copywriting** | `00_tools_and_index.md`, `01_consulting_narrative.md`, `07_copywriting.md`, `10_qa.md`, `18_anti_ai_slop.md`, `23_flexible_workflow.md`, `25_color_cover_maps_revisions.md`, `27_deck_review_lessons.md`, `28_consulting_craft.md` |
 | **Visuals, Color & Layout** | `02_charts_diagrams.md`, `03_typography_color.md`, `04_layout_principles.md`, `08_art_direction.md`, `15_ornaments_effects.md`, `19_open_vs_boxed.md`, `22_arrows_connectors.md` |
 | **Document Formats** | `05_format_playbook.md`, `13_editorial_blueprint.md`, `14_dense_composition.md`, `20_styles_from_references.md`, `21_editorial_web.md` |
 | **Maps & Spatial Planning** | `06_government_planning.md`, `17_styles_diagrams_maps.md`, `26_basemap_maps.md` |

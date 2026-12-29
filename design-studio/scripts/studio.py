@@ -1,5 +1,5 @@
 """Komponen 'studio': latar foto bergradasi, peta komik, carousel, diagram radial, infografis proses.
-Semua bekerja di atas canvas.Canvas (hasil bisa diedit di PowerPoint). Lihat references/20_gaya_dari_referensi.md
+Semua bekerja di atas canvas.Canvas (hasil bisa diedit di PowerPoint). Lihat references/20_styles_from_references.md
 dan contoh siap jalan scripts/demo_studio.py. Satuan inci; ukuran huruf pt basis 16:9."""
 import io, math
 import numpy as np

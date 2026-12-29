@@ -11,7 +11,7 @@ from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.oxml.ns import qn
 
-ICONS = json.loads((Path(__file__).resolve().parent.parent / "assets" / "icons.json").read_text())
+ICONS = json.loads((Path(__file__).resolve().parent.parent / "assets" / "icons.json").read_text(encoding="utf-8"))
 EMU = 914400
 SIZES = {"16:9": (13.333, 7.5, 1.0), "A4": (8.27, 11.69, .95), "A4L": (11.69, 8.27, .9),
          "A3": (11.69, 16.54, 1.0), "A3L": (16.54, 11.69, 1.0), "A2": (16.54, 23.39, 1.35), "A1": (23.39, 33.11, 1.85), "4:5": (10, 12.5, 1.05)}
@@ -26,7 +26,7 @@ def mix(a, b, t):
 def font_file(family, bold):
     try:
         out = subprocess.run(["fc-match", "-f", "%{family}|%{file}", f"{family}:{'bold' if bold else 'regular'}"],
-                             capture_output=True, text=True).stdout
+                             capture_output=True, text=True, encoding="utf-8", errors="replace").stdout
         fam, path = out.split("|")
         if family.lower() in fam.lower(): return path
     except Exception: pass

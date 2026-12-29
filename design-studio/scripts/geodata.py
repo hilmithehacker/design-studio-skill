@@ -27,7 +27,7 @@ def tiles(b, step):
     return [(la, lo) for la in range(f(b[1]), f(b[3]) + 1, step) for lo in range(f(b[0]), f(b[2]) + 1, step)]
 def ns(la): return f"S{-la:02d}" if la < 0 else f"N{la:02d}"
 def ew(lo): return f"W{-lo:03d}" if lo < 0 else f"E{lo:03d}"
-g=json.load(open(BOUNDARY))
+g=json.load(open(BOUNDARY, encoding="utf-8"))
 city=[f for f in g['features'] if f['properties']['name']==NAME][0]['geometry']
 def pts(c):
     if isinstance(c[0],(int,float)): yield c
@@ -75,11 +75,11 @@ wc=np.zeros((H,W),'uint8')
 for la,lo in tiles(bbox,3):
     part=warp(f'https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_{ns(la)}{ew(lo)}_Map.tif',Resampling.nearest,'uint8'); wc=np.where(wc==0,part,wc)
 np.save(RAW/'wc.npy',wc); np.save(RAW/'mask.npy',mask)
-json.dump(meta,open(OUT/'meta.json','w'),indent=1)
+json.dump(meta,open(OUT/'meta.json','w', encoding="utf-8"),indent=1)
 print('area km2',mask.sum()/1e4,'nan dem',np.isnan(dem[mask]).mean(),{int(k):round(v/1e4,1) for k,v in zip(*np.unique(wc[mask],return_counts=True))})
 
 # ---------- layers and statistics ----------
-L=lambda n: np.load(RAW/f'{n}.npy'); meta=json.load(open(OUT/'meta.json')); T=Affine(*meta['transform'])
+L=lambda n: np.load(RAW/f'{n}.npy'); meta=json.load(open(OUT/'meta.json', encoding="utf-8")); T=Affine(*meta['transform'])
 m=L('mask'); wc=L('wc'); dem=L('dem'); H,W=m.shape
 nd=lambda a,b:(a-b)/(a+b+1e-6)
 def rgb(t,bands=('red','green','blue'),ref=None):
@@ -146,7 +146,7 @@ idx=[(int((~T*(x,y))[1]),int((~T*(x,y))[0])) for x,y in zip(X,Y)]
 S['transect']={'km':float(np.hypot(X[-1]-X[0],Y[-1]-Y[0])/1000),'elev':[float(dem[r,c]) for r,c in idx],'ground':[float(ground[r,c]) for r,c in idx],'lc':[int(wc[r,c]) for r,c in idx]}
 S['transect_px']=[[(~T*(x,y))[0]/W,(~T*(x,y))[1]/H] for x,y in (( X[0],Y[0]),(X[-1],Y[-1]))]
 # regencies of Central Java: share of land below 5 m (GLO-90)
-g=json.load(open(BOUNDARY))
+g=json.load(open(BOUNDARY, encoding="utf-8"))
 from itertools import chain
 def flat(c): return [c] if isinstance(c[0],(int,float)) else list(chain.from_iterable(flat(x) for x in c))
 allp=[p for f in g['features'] for p in flat(f['geometry']['coordinates'])]
@@ -166,6 +166,6 @@ for f in g['features']:
     cell=(res*111.32)**2*np.cos(np.radians((s+n_)/2))
     reg[f['properties']['name']]={'share':float((v<5).mean()*100),'km2':float((v<5).sum()*cell),'total':float(len(v)*cell),'cov':float(cov)}
 S['reg']=reg
-json.dump(S,open(OUT/'stats.json','w'))
+json.dump(S,open(OUT/'stats.json','w', encoding="utf-8"))
 print(json.dumps({k:S[k] for k in ('area','gain','loss','water_old','water_new','lc','dsm','ground')},indent=None))
 print(S['bands']); print(sorted([(k,round(v['share'],1),round(v['km2']),round(v['cov'],2)) for k,v in reg.items()],key=lambda x:-x[1])[:10])

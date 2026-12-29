@@ -46,7 +46,7 @@ CAN_DETECT = bool(shutil.which("fc-match")) or any(d.is_dir() for d in FONT_DIRS
 def font_file(family, bold=False):
     if shutil.which("fc-match"):
         out = subprocess.run(["fc-match", "-f", "%{family}|%{file}", f"{family}:bold" if bold else family],
-                             capture_output=True, text=True).stdout.split("|")
+                             capture_output=True, text=True, encoding="utf-8", errors="replace").stdout.split("|")
         return out[1] if len(out) == 2 and family.lower() in out[0].lower() else None
     key = re.sub(r"[^a-z0-9]", "", family.lower())          # Windows/macOS: cocokkan nama berkas
     hits = [f for d in FONT_DIRS if d.is_dir() for f in d.glob("*.[to]tf")

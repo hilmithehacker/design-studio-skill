@@ -18,12 +18,12 @@ def main():
     doc = yaml.safe_load(src.read_text(encoding="utf-8")); made = []
     for i in range(a.n):
         d = json.loads(json.dumps(doc, default=str)); d["theme"] = names[i % len(names)]; g = styles[i % len(styles)]; d["gaya"] = g; d.pop("look", None)
-        for p in d["pages"]:
+        for p in d.get("pages", []):
             if p.get("layout") == "cover": p["style"] = covers[i % len(covers)]
             elif p.get("template") or p.get("blocks"): p.pop("gaya", None); p["mirror"] = ["", "x", "y", "xy"][i % 4]
         tmp = src.parent / f"_varian{i + 1}.yaml"; tmp.write_text(yaml.safe_dump(d, allow_unicode=True, sort_keys=False), encoding="utf-8")
         dst = out / f"v{i + 1}_{d['theme']}_{g}.pptx"
-        r = subprocess.run([sys.executable, str(HERE / "build_dense.py"), str(tmp), "-o", str(dst)], capture_output=True, text=True)
+        r = subprocess.run([sys.executable, str(HERE / ("build_dense.py" if "pages" in d else "build_deck.py")), str(tmp), "-o", str(dst)], capture_output=True, text=True, encoding="utf-8", errors="replace")
         tmp.unlink()
         if r.returncode: print(r.stderr[-800:]); sys.exit(1)
         made.append(dst); print(dst.name)

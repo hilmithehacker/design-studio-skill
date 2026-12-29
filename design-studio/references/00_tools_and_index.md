@@ -6,6 +6,8 @@ Contents: full visual engine · rich output · comic maps, photo carousels, conc
 
 ## Full visual engine (covers, charts, maps, templates, assets)
 
+Composable HTML parts (place anywhere on a page): `cover_kit.py`, `map_kit.py`, `chart_kit.py`; guide `29_visual_kit.md`; examples `python visual_kit_examples.py OUTDIR`.
+
 - Covers: `burst orbit cut port iso mosaic year notch glass`.
 - Extra blocks: `bubbles radial discs mosaic cards milestones hub waffle pictogram dumbbell lollipop radar treemap heatgrid waterfall scatter popyramid flow nav sitemap`. Each block's schema is in the docstrings of `scripts/visuals.py` and `scripts/maps.py`.
 - `sitemap` map: area layers (categories), lines, points/bubbles/icons, data cards with leader lines, legend, scale.
@@ -14,6 +16,7 @@ Contents: full visual engine · rich output · comic maps, photo carousels, conc
 - Variants: `python scripts/variants.py spec.yaml -o variants -n 6`, then show `pratinjau.jpg` so the user can pick.
 - Open assets: `python scripts/assets.py icon|photo|commons|boundary|osm` (needs internet). Read `references/16_asset_sources.md`.
 - Sample results: `assets/gallery/`.
+- Composable consulting parts (dense or clean, any palette): `scripts/consult_kit.py`; examples `python consult_examples.py out/`; how to compose: `references/28_consulting_craft.md`.
 - Finishing (ornaments, shadows, lines, gradients, fonts): read `references/15_ornaments_effects.md` before decorating.
 
 `[x]` values and data in recipes are placeholders: replace with the user's data, never with invented figures.

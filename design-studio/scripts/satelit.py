@@ -28,7 +28,7 @@ def ambil(bbox, keluar, mulai="2024-01-01", awan=8):
                 "crs": str(d.crs), "transform": list(d.window_transform(jendela))[:6]}
     im = np.clip(np.moveaxis(a, 0, 2) / 255.0, 0, 1) ** .85
     Image.fromarray((im * 255).astype("uint8")).save(keluar)
-    Path(keluar).with_suffix(".json").write_text(json.dumps(meta, indent=1))
+    Path(keluar).with_suffix(".json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     return meta
 
 def ke_piksel(lons, lats, meta):

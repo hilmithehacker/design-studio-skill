@@ -13,7 +13,7 @@ W, H, M = 1600, 900, 56
 Y0 = 180                      # content starts here; footer rule sits at H-64
 EX = ASET.parent / "examples"; D = EX / "consult"
 TMP = pathlib.Path(tempfile.mkdtemp())          # generated images go here: the skill folder may be read-only
-ST = json.loads((D / "stats.json").read_text()); META = json.loads((D / "meta.json").read_text())
+ST = json.loads((D / "stats.json").read_text(encoding="utf-8")); META = json.loads((D / "meta.json").read_text(encoding="utf-8"))
 C = S.C
 SECTIONS = ["Context", "Land", "Exposure", "Region", "Action"]
 SRC_MAP = "Sentinel-2 (Copernicus, 2026); ESA WorldCover 2021, CC BY 4.0; Copernicus DEM GLO-30 © DLR, Airbus DS, via EU/ESA; boundaries geoBoundaries/BPS"
