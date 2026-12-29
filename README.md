@@ -88,7 +88,7 @@ Text stays editable in PowerPoint; maps and charts are part of the page image. R
   - **Rich Editorial Web-to-PPTX (`web_render.py`, `demo_web.py`):** Builds ornate HTML/CSS posters and social carousels and exports them to crisp PNGs and editable-text PPTX.
 - **36 Curated Color Themes + Contrast Audit (`themes.json`, `themes.py`):** Ready-to-use palettes for consulting (`obsidian-crimson`, `navy-advisory`), public policy (`teknokrat-nusantara`), urban planning/GIS (`atlas-planner`, `cobalt-civic`, `studio-prisma`), climate/coastal (`pesisir-monsoon`), ESG (`mangrove-esg`), academia (`mono-akademik`), startups (`venture-electric`, `night-data`), and editorial print (`bauhaus-swiss`, `newsprint-editorial`).
 - **20+ Data & Visual Blocks (`visuals.py`, `diagrams.py`, `diagram_metode.py`):** Covers, `bubbles`, `radial`, `discs`, `mosaic`, `cards`, `milestones`, `hub`, `waffle`, `pictogram`, `dumbbell`, `lollipop`, `radar`, `treemap`, `heatgrid`, `waterfall`, `scatter`, `popyramid`, `flow`, `nav`, and research-method diagrams.
-- **Built-in GIS, Thematic Maps & Satellite Imagery (`maps.py`, `storymap.py`, `satelit.py`):** Supports choropleths, story maps, small multiples, flow maps (with legends, scale bars, and sources), plus open **Sentinel-2** satellite image acquisition by bounding box.
+- **Built-in GIS, Thematic Maps & Satellite Imagery (`maps.py`, `storymap.py`, `satelit.py`):** Supports choropleths, story maps, small multiples, flow maps (with legends, scale bars, and sources), standardized basemap thematic maps (`peta_dasar.py`), plus open **Sentinel-2** satellite image acquisition by bounding box.
 - **Automated Visual QA (`qa_check.py`, `slop_check.py`, `cek_pdf.py`):** Renders contact sheets of every page/slide to catch text overflow, overlapping elements, low contrast, and generic AI clichés.
 - **Open-Source Assets & Bundled Fonts (`assets.py`, `assets/fonts/`):** Fetches open icons, photos, boundaries, and OSM features, paired with bundled SIL OFL fonts (Inter, Plus Jakarta Sans, Poppins, Playfair Display, Lora, Space Grotesk, Oswald, DM Sans, and more).
 
@@ -130,6 +130,7 @@ pip install svgelements python-docx pdfplumber rasterio opencv-python-headless p
 - `pdfplumber` → `scripts/cek_pdf.py` (PDF inspection)
 - `rasterio` → `scripts/satelit.py` (Sentinel-2 imagery)
 - `opencv-python-headless`, `pyproj` → `scripts/web_fx.py`
+- `shapely`, `pyproj` → `scripts/peta_dasar.py` (needs network access to the basemap tile service)
 - **Optional CLI tools:** LibreOffice (`soffice`) and Poppler (`pdftoppm`) for rendering `.pptx`/`.pdf` QA contact sheets.
 
 ### 2. Example Commands
@@ -159,6 +160,9 @@ python design-studio/scripts/build_pages.py design-studio/assets/specs/sample_re
 # Fetch open Sentinel-2 satellite imagery for a bounding box
 python design-studio/scripts/satelit.py --bbox 110.30 -7.02 110.45 -6.92 -o satellite.png
 
+# Thematic maps on a basemap (spec format in the script docstring)
+python design-studio/scripts/peta_dasar.py spec.json -o maps/
+
 # Run visual QA and generate a contact sheet PNG
 python design-studio/scripts/qa_check.py deck.pptx --sheet qa.png
 ```
@@ -173,8 +177,8 @@ design-studio-skill/
 ├── README.md
 └── design-studio/
     ├── SKILL.md                 # Core workflow & agent instructions
-    ├── references/              # 24 modular reference guides (loaded on demand)
-    ├── scripts/                 # 36 Python scripts (PPTX/PDF builders, maps, diagrams, QA)
+    ├── references/              # 28 modular reference guides (loaded on demand)
+    ├── scripts/                 # 41 Python scripts (PPTX/PDF builders, maps, diagrams, QA)
     └── assets/
         ├── briefs/              # 6 brief templates (consulting, gov, pitch, report, poster, academic)
         ├── fonts/               # Bundled SIL OFL fonts + individual license files
@@ -188,10 +192,10 @@ design-studio-skill/
 ### Reference Guides (`design-studio/references/`)
 | Topic | Guides |
 | --- | --- |
-| **Workflow & Copywriting** | `00_tools_and_index.md`, `01_consulting_narrative.md`, `07_copywriting.md`, `10_qa.md`, `18_anti_ai_slop.md`, `23_flexible_workflow.md` |
+| **Workflow & Copywriting** | `00_tools_and_index.md`, `01_consulting_narrative.md`, `07_copywriting.md`, `10_qa.md`, `18_anti_ai_slop.md`, `23_flexible_workflow.md`, `25_color_cover_maps_revisions.md`, `27_deck_review_lessons.md` |
 | **Visuals, Color & Layout** | `02_charts_diagrams.md`, `03_typography_color.md`, `04_layout_principles.md`, `08_art_direction.md`, `15_ornaments_effects.md`, `19_open_vs_boxed.md`, `22_arrows_connectors.md` |
 | **Document Formats** | `05_format_playbook.md`, `13_editorial_blueprint.md`, `14_dense_composition.md`, `20_styles_from_references.md`, `21_editorial_web.md` |
-| **Maps & Spatial Planning** | `06_government_planning.md`, `17_styles_diagrams_maps.md` |
+| **Maps & Spatial Planning** | `06_government_planning.md`, `17_styles_diagrams_maps.md`, `26_basemap_maps.md` |
 | **Technical & Assets** | `09_inspiration_sources.md`, `11_backend_tools.md`, `12_spec_builder.md`, `16_asset_sources.md` |
 
 ---

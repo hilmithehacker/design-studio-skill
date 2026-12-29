@@ -1,5 +1,5 @@
 ---
-name: design-studio
+name: "design-studio"
 description: General-purpose design studio for any field. Use whenever the user wants to create or improve slides, presentations, reports, proposals, covers, posters, infographics, social carousels, diagrams, charts, maps or portfolios, including when the result should look tidy, engaging and not AI-made, even if the word "design" is never used. Use for any visual or document design request, in any field and language.
 ---
 
@@ -17,7 +17,7 @@ Use `scripts/build_consult.py` as the starting point when the user wants a consu
 
 - The title is a full finding of about two lines, with the implication ("..., so ...").
 - Every page carries narrative text beside the exhibits: what it shows, why it matters, what it cannot show.
-- Number exhibits, give units, and put a source line on every page.
+- Label sections with a short heading, give units, and put a source line on every page. Number exhibits only when the text refers to them.
 - Prefer real maps (`scripts/geodata.py`) and licensed photos. Label judgement and proposals as such.
 - Change the layout from page to page; do not repeat one grid.
 
@@ -54,11 +54,11 @@ Details and examples: `references/07_copywriting.md`.
 4. Build with the lightest tool that is enough. Tools, themes and references: `references/00_tools_and_index.md`. Read only what you need. A template from the user always comes first.
 5. Look at the render: no overflowing or overlapping text, lines connected, clear hierarchy, readable. Checklist: `references/10_qa.md`.
 
-Avoid generic output: more than 3 color families, decoration without a job, automatic boxes on every page, color stripes on box edges, slogan titles (`references/18_anti_ai_slop.md`). The user's request still comes first.
+Keep color roles fixed (primary, secondary, tertiary) and gradients within one hue. Avoid generic output: more than 3 color families, decoration without a job, automatic boxes on every page, color stripes on box edges, slogan titles (`references/18_anti_ai_slop.md`). The user's request still comes first.
 
 ## Add-on mode: maps and regional planning
 
-Only when the content involves location or the user asks (urban and regional planning, environment, logistics, branch networks, story maps). Available: `scripts/maps.py`, `scripts/storymap.py`, `scripts/satelit.py`, `references/06_government_planning.md`, `references/17_styles_diagrams_maps.md`, `references/20_styles_from_references.md`. Use real location data and include source, scale and legend.
+Only when the content involves location or the user asks (urban and regional planning, environment, logistics, branch networks, story maps). Available: `scripts/maps.py`, `scripts/storymap.py`, `scripts/satelit.py`, `references/06_government_planning.md`, `references/17_styles_diagrams_maps.md`, `references/20_styles_from_references.md`. Use real location data and include source, scale and legend. For maps of a real area on a basemap, use `scripts/peta_dasar.py` and follow `references/26_basemap_maps.md`: one frame and style for the whole set, natural map colours, halo labels, no boxes around north arrow or scale.
 
 ## Examples with real material
 
@@ -68,6 +68,8 @@ Only when the content involves location or the user asks (urban and regional pla
 
 **Workflow and content**
 - `references/23_flexible_workflow.md`: asking, mixing styles, revisions, options
+- `references/27_deck_review_lessons.md`: proposal and research decks, matching the source document, data pages
+- `references/25_color_cover_maps_revisions.md`: color roles, covers, maps, proposal page plan, revision rounds
 - `references/00_tools_and_index.md`: script commands, engines, themes
 - `references/01_consulting_narrative.md`: story structure
 - `references/07_copywriting.md`: titles and voice
@@ -93,6 +95,7 @@ Only when the content involves location or the user asks (urban and regional pla
 **Maps and planning**
 - `references/06_government_planning.md`: government and spatial planning decks
 - `references/17_styles_diagrams_maps.md`: page styles, diagrams, maps
+- `references/26_basemap_maps.md`: standard for thematic maps on a basemap
 
 **Technical**
 - `references/09_inspiration_sources.md`: references and data sources
@@ -109,4 +112,4 @@ pip install python-pptx pyyaml pillow playwright lxml numpy   # core
 playwright install chromium
 pip install svgelements python-docx pdfplumber rasterio opencv-python-headless pyproj   # optional
 ```
-Optional per script: `assets.py` (svgelements), `slop_check.py` on Word files (python-docx), `cek_pdf.py` (pdfplumber), `satelit.py` (rasterio), `web_fx.py` (opencv, pyproj). Extra programs: LibreOffice (`soffice`) and Poppler (`pdftoppm`) for contact sheets.
+Optional per script: `peta_dasar.py` (shapely, pyproj, network access to the tile service), `assets.py` (svgelements), `slop_check.py` on Word files (python-docx), `cek_pdf.py` (pdfplumber), `satelit.py` (rasterio), `web_fx.py` (opencv, pyproj). Extra programs: LibreOffice (`soffice`) and Poppler (`pdftoppm`) for contact sheets.
